@@ -12,9 +12,9 @@ router = admin_router()
 
 
 @router.get("/jobs/{job_id}")
-def job_progress(request: Request, job_id: int, db: Session = Depends(get_db)):
+def job_progress(request: Request, job_id: int, compact: bool = False, db: Session = Depends(get_db)):
     job = db.get(Job, job_id)
     if job is None:
         raise HTTPException(404, "That job no longer exists.")
     trigger = {"jobDone": {"id": job.id, "kind": job.kind}} if job.status == "done" else None
-    return render(request, "partials/job_progress.html", {"job": job}, trigger=trigger)
+    return render(request, "partials/job_progress.html", {"job": job, "compact": compact}, trigger=trigger)

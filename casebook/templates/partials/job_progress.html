@@ -1,49 +1,72 @@
-{# Polls itself while the job runs. Include with {% include "partials/job_progress.html" %}. #}
+{# Polls itself while the job runs. Include with {% include "partials/job_progress.html" %}.
+   Set `compact` to true for a one-line version (used inside cards and dialogs). #}
 {% set p = job.progress or {} %}
 {% set steps = p.get("steps", []) %}
+{% set details = p.get("details", {}) %}
 {% set keys = steps | map(attribute="key") | list %}
 {% set cur = keys.index(p.step) if p.get("step") in keys else -1 %}
+{% set result = job.result or {} %}
 <div id="job-{{ job.id }}" class="flex flex-col gap-4"
-  {% if job.is_active %}hx-get="/admin/jobs/{{ job.id }}" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
-  {% if steps %}
-  <ol class="flex flex-col gap-3">
+  {% if job.is_active %}hx-get="/admin/jobs/{{ job.id }}{{ '?compact=1' if compact }}" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  {% if steps and not compact %}
+  <section class="card px-5 py-2 md:px-6">
     {% for s in steps %}
+    {% set d = details.get(s.key, {}) %}
     {% set state = "done" if (job.status == "done" or loop.index0 < cur) else ("active" if loop.index0 == cur and job.status != "failed" else ("failed" if loop.index0 == cur else "todo")) %}
-    <li class="flex items-center gap-3 text-sm">
-      {% if state == "done" %}
-      <span class="flex size-6 items-center justify-center rounded-full bg-zinc-900 text-zinc-50">{{ icon("check", 14) }}</span>
-      <span>{{ s.label }}</span>
+    {% set warned = d.get("warnings", 0) > 0 and state == "done" %}
+    <div class="flex gap-3.5 py-4 {{ 'border-b border-zinc-200' if not loop.last }}">
+      {% if warned %}
+      <span class="flex size-6 flex-none items-center justify-center rounded-full bg-amber-100 text-[13px] font-bold text-amber-700">!</span>
+      {% elif state == "done" %}
+      <span class="flex size-6 flex-none items-center justify-center rounded-full bg-zinc-900 text-zinc-50">{{ icon("check", 14) }}</span>
       {% elif state == "active" %}
-      <span class="flex size-6 items-center justify-center rounded-full border border-zinc-300 text-zinc-900">{{ icon("loader", 14) }}</span>
-      <span class="font-medium">{{ s.label }}{% if p.get("total") %} <span class="font-normal text-zinc-500">· {{ p.done }} of {{ p.total }}</span>{% endif %}</span>
+      <span class="size-6 flex-none animate-spin rounded-full border-2 border-zinc-900 border-r-zinc-200"></span>
       {% elif state == "failed" %}
-      <span class="flex size-6 items-center justify-center rounded-full bg-red-50 text-red-700">{{ icon("x", 14) }}</span>
-      <span class="text-red-700">{{ s.label }}</span>
+      <span class="flex size-6 flex-none items-center justify-center rounded-full bg-red-50 text-red-700">{{ icon("x", 14) }}</span>
       {% else %}
-      <span class="size-6 rounded-full border border-zinc-200"></span>
-      <span class="text-zinc-500">{{ s.label }}</span>
+      <span class="size-6 flex-none rounded-full border-2 border-zinc-200"></span>
       {% endif %}
-    </li>
+      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+        {% if state == "active" and p.get("total") %}
+        <div class="flex justify-between gap-3"><span class="text-sm font-medium">{{ s.label }}</span><span class="text-[13px] text-zinc-500">{{ "{:,}".format(p.done or 0) }} of {{ "{:,}".format(p.total) }}</span></div>
+        <div class="bar my-1.5"><span style="width: {{ ((p.done or 0) * 100 / p.total) | round | int }}%"></span></div>
+        {% else %}
+        <span class="text-sm font-medium {{ 'text-zinc-500' if state == 'todo' }} {{ 'text-red-700' if state == 'failed' }}">{{ s.label }}</span>
+        {% endif %}
+        {% if state == "active" and p.get("message") and not d.get("text") %}
+        <span class="text-[13px] text-zinc-500">{{ p.message }}</span>
+        {% elif d.get("text") %}
+        <span class="text-[13px] text-zinc-500">{{ d.text }}</span>
+        {% elif state == "failed" %}
+        <span class="text-[13px] text-red-700">{{ job.error }}</span>
+        {% endif %}
+      </div>
+      {% if warned %}<span class="badge badge-amber self-start">{{ d.warnings }} warning{{ "s" if d.warnings > 1 }}</span>{% endif %}
+    </div>
     {% endfor %}
-  </ol>
-  {% elif job.is_active %}
-  <div class="flex items-center gap-2 text-sm">{{ icon("loader", 16) }}<span>{{ p.get("message") or "Working" }}{% if p.get("total") %} · {{ p.done }} of {{ p.total }}{% endif %}</span></div>
+  </section>
+  {% else %}
+  {% if job.is_active %}
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-3 text-sm">
+      <span class="flex items-center gap-2 font-medium">{{ icon("loader", 16) }}{{ p.get("title") or "Working" }}</span>
+      {% if p.get("total") %}<span class="text-[13px] text-zinc-500">{{ "{:,}".format(p.done or 0) }} of {{ "{:,}".format(p.total) }}</span>{% endif %}
+    </div>
+    {% if p.get("total") %}<div class="bar"><span style="width: {{ ((p.done or 0) * 100 / p.total) | round | int }}%"></span></div>{% endif %}
+    {% if p.get("message") %}<p class="text-[13px] text-zinc-500">{{ p.message }}</p>{% endif %}
+  </div>
   {% endif %}
-
-  {% if p.get("total") and job.is_active %}
-  <div class="bar"><span style="width: {{ ((p.done or 0) * 100 / p.total) | round | int }}%"></span></div>
   {% endif %}
-  {% if p.get("message") and steps and job.is_active %}<p class="text-[13px] text-zinc-500">{{ p.message }}</p>{% endif %}
 
   {% for w in p.get("warnings", []) %}
   <div class="alert alert-warn">{{ icon("alert") }}<span>{{ w }}</span></div>
   {% endfor %}
 
-  {% if job.status == "failed" %}
+  {% if job.status == "failed" and (compact or not steps) %}
   <div class="alert alert-error">{{ icon("x-circle") }}<span>{{ job.error }}</span></div>
   {% elif job.status == "done" %}
-  <div class="alert alert-success">{{ icon("check-circle") }}<span>{{ (job.result or {}).get("message") or "Done." }}</span>
-    {% if (job.result or {}).get("href") %}<a class="ml-auto font-medium underline underline-offset-3" href="{{ job.result.href }}">{{ job.result.get("label", "Open") }}</a>{% endif %}
+  <div class="alert alert-success">{{ icon("check-circle") }}<span>{{ result.get("message") or "Done." }}</span>
+    {% if result.get("href") %}<a class="ml-auto font-medium whitespace-nowrap underline underline-offset-3" href="{{ result.href }}">{{ result.get("link_label") or "Open" }}</a>{% endif %}
   </div>
   {% endif %}
 </div>

@@ -48,6 +48,20 @@ class JobContext:
             progress.update(fields)
             job.progress = progress
 
+    def detail(self, key: str, text: str, *, warnings: int = 0, step: str | None = None) -> None:
+        """Set the line shown under one step, and optionally move to the next step."""
+        with session_scope() as db:
+            job = db.get(Job, self.job_id)
+            if job is None:
+                return
+            progress = dict(job.progress or {})
+            details = dict(progress.get("details", {}))
+            details[key] = {"text": text, "warnings": warnings}
+            progress["details"] = details
+            if step:
+                progress["step"] = step
+            job.progress = progress
+
     def warn(self, message: str) -> None:
         with session_scope() as db:
             job = db.get(Job, self.job_id)

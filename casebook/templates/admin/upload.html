@@ -1,0 +1,128 @@
+{% extends "layouts/app.html" %}
+{% import "components/ui.html" as ui %}
+{% block title %}Upload syllabus{% endblock %}
+{% block content %}
+<div class="flex flex-col gap-1">
+  <nav aria-label="Breadcrumb" class="flex gap-1.5 text-[13px] text-zinc-500"><a href="/admin/syllabus" class="hover:text-zinc-900">Syllabus</a><span>/</span><span class="text-zinc-900">Upload</span></nav>
+  <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">Upload syllabus</h1>
+  <p class="text-sm text-zinc-500">We read the course design document, find every subject and day, then write cases for each day.</p>
+</div>
+
+{% for e in errors or [] %}
+<div class="alert alert-error">{{ icon("x-circle") }}<span>{{ e }}</span></div>
+{% endfor %}
+
+{% if job %}
+{# A run is in progress (or just finished): show the file and staged progress. #}
+<div class="flex flex-col items-center gap-2.5 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-5 text-center md:p-7">
+  <div class="flex w-full max-w-[560px] items-center gap-3 rounded-[10px] border border-zinc-200 bg-white px-3.5 py-2.5 text-left">
+    <span class="flex-none text-zinc-600">{{ icon("file-text", 18) }}</span>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <span class="truncate text-sm font-medium">{{ job.payload.get("filename") }}</span>
+      <span class="text-xs text-zinc-500">{{ job.payload.get("pages") }} pages · {{ "%.1f"|format((job.payload.get("size") or 0) / 1024) }} KB</span>
+    </div>
+    <span class="badge badge-green">Uploaded</span>
+  </div>
+</div>
+
+<div class="flex flex-wrap items-start gap-4">
+  <div class="min-w-0 flex-[2_1_460px]">
+    {% include "partials/job_progress.html" %}
+  </div>
+  <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-3 p-6">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-base font-semibold">Case settings</h2>
+      <p class="text-[13px] text-zinc-500">Used for every day of this syllabus.</p>
+    </div>
+    <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+      <dt class="text-zinc-500">Cases per day</dt><dd>{{ cfg.cases_per_day }}</dd>
+      <dt class="text-zinc-500">Questions</dt><dd>{{ cfg.questions_per_case }} × {{ cfg.marks_per_question }} marks</dd>
+      <dt class="text-zinc-500">Style sample</dt><dd class="truncate">{{ cfg.style_sample_name or "2.7 casebook (built in)" }}</dd>
+      <dt class="text-zinc-500">Saved rules</dt><dd>{{ "Applied" if cfg.apply_rules else "Not applied" }}</dd>
+      <dt class="text-zinc-500">Write cases for</dt><dd>{{ {"first": "First subject", "all": "All subjects", "none": "Not now"}[job.payload.get("write_cases", "first")] }}</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="flex flex-wrap justify-end gap-2">
+  {% if job.is_active %}<a href="/admin" class="btn btn-outline">Run in background</a>{% endif %}
+  <a href="/admin/syllabus" class="btn btn-primary">See what was found</a>
+</div>
+
+{% else %}
+<form method="post" action="/admin/syllabus/upload" enctype="multipart/form-data" class="flex flex-col gap-6">
+  {{ csrf_input }}
+  <label class="flex cursor-pointer flex-col items-center gap-2.5 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-6 text-center transition-colors hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 md:p-7">
+    <span class="flex size-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900">{{ icon("upload", 18) }}</span>
+    <span class="text-[15px] font-medium">Drop the syllabus PDF here, or <span class="underline underline-offset-3">browse</span></span>
+    <span class="text-[13px] text-zinc-500">PDF up to 50 MB · a course design document with day-by-day topics</span>
+    <input type="file" name="file" accept="application/pdf,.pdf" class="sr-only" data-file-label="syllabus-name" {% if not has_subjects %}required{% endif %}>
+    <span id="syllabus-name" class="text-sm font-medium text-zinc-900" data-empty=""></span>
+    {% if has_subjects %}<span class="text-[13px] text-zinc-500">Replacing keeps cases already written for days that still exist.</span>{% endif %}
+  </label>
+
+  <div class="flex flex-wrap items-start gap-4">
+    <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-base font-semibold">Case settings</h2>
+        <p class="text-[13px] text-zinc-500">Used for every day of this syllabus.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="perday" class="label">Cases per day</label>
+        <select id="perday" name="cases_per_day" class="select">
+          {% for n, text in [(10, "10 (maximum)"), (5, "5"), (3, "3")] %}
+          <option value="{{ n }}" {{ "selected" if cfg.cases_per_day == n }}>{{ text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="flex gap-3">
+        <div class="flex flex-1 flex-col gap-2">
+          <label for="qs" class="label">Questions</label>
+          <input id="qs" name="questions_per_case" type="number" min="1" max="9" value="{{ cfg.questions_per_case }}" class="input min-w-0">
+        </div>
+        <div class="flex flex-1 flex-col gap-2">
+          <label for="mq" class="label">Marks each</label>
+          <input id="mq" name="marks_per_question" type="number" min="1" max="50" value="{{ cfg.marks_per_question }}" class="input min-w-0">
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="label">Style sample <span class="font-normal text-zinc-500">(optional)</span></span>
+        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 hover:bg-zinc-50">
+          <span class="flex-none text-zinc-600">{{ icon("file", 16) }}</span>
+          <span id="style-name" class="min-w-0 flex-1 truncate text-[13px]" data-empty="{{ cfg.style_sample_name or 'Built in: 2.7 Strategic Reward casebook' }}">{{ cfg.style_sample_name or "Built in: 2.7 Strategic Reward casebook" }}</span>
+          <span class="text-[13px] font-medium underline underline-offset-3">Change</span>
+          <input type="file" name="style" accept="application/pdf,.pdf" class="sr-only" data-file-label="style-name">
+        </label>
+        <span class="text-[13px] leading-snug text-zinc-500">The AI copies this casebook’s layout: real company background, classroom situation, questions and a marking guide.</span>
+        {% if cfg.style_sample_name %}<label class="flex items-center gap-2 text-[13px]"><input type="checkbox" name="clear_style" value="true" class="checkbox">Go back to the built-in sample</label>{% endif %}
+      </div>
+      <label class="flex items-start gap-2.5 text-sm"><input type="checkbox" class="checkbox mt-0.5" checked disabled>Keep all cases for a day at the same difficulty</label>
+      <label class="flex items-start gap-2.5 text-sm"><input type="checkbox" name="apply_rules" value="true" class="checkbox mt-0.5" {{ "checked" if cfg.apply_rules }}>Apply my saved rules ({{ rule_count }})</label>
+    </section>
+
+    <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-base font-semibold">After reading</h2>
+        <p class="text-[13px] text-zinc-500">Writing 10 cases for 240 days is about 2,400 cases. Start with one subject to check the style, then write the rest from each subject page.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="write" class="label">Write cases for</label>
+        <select id="write" name="write_cases" class="select" {{ "disabled" if not ai_enabled }}>
+          <option value="first" selected>The first subject only</option>
+          <option value="all">All subjects</option>
+          <option value="none">Not now</option>
+        </select>
+        {% if not ai_enabled %}{{ ui.ai_off_note() }}<input type="hidden" name="write_cases" value="none">{% endif %}
+      </div>
+      <p class="text-[13px] text-zinc-500">We never invent a missing day. Gaps are flagged for you to fill.</p>
+    </section>
+  </div>
+
+  <div class="flex flex-wrap justify-end gap-2">
+    <a href="/admin/syllabus" class="btn btn-outline">Cancel</a>
+    {% if has_subjects %}<button class="btn btn-outline" name="settings_only" value="1" formnovalidate>Save settings only</button>{% endif %}
+    <button class="btn btn-primary">{{ icon("upload") }}Upload and read</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

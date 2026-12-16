@@ -22,8 +22,10 @@ from casebook.config import settings
 from casebook.db import session_scope
 from casebook.jobs.worker import JobContext
 from casebook.models import Activity, Course, Subject
-from casebook.services.day_types import classify
+from casebook.services.day_types import DAY_TYPES, classify
+from casebook.services.day_types import label as day_type_label
 from casebook.services.flags import course_warnings, subject_flags
+from casebook.services.pdf import page_texts
 from casebook.services.syllabus_parser import ParsedDay, ParsedSubject, ParsedSyllabus, extract, parse_rows
 from casebook.services.syllabus_store import save_syllabus
 
@@ -71,8 +73,9 @@ def _from_dict(data: dict[str, Any], text: str = "") -> ParsedSyllabus:
 
 def read(state: SyllabusState) -> dict[str, Any]:
     rows, text = extract(state["path"])
-    _ctx(state).update(step="subjects", message=f"Read {len(text):,} characters of typed text")
-    return {"rows": rows, "text": text, "warnings": [] if text.strip() else ["No text layer found. Is this a scan?"]}
+    pages = len(page_texts(state["path"]))
+    _ctx(state).detail("read", f"{pages} pages of typed text", step="subjects")
+    return {"rows": rows, "text": text}
 
 
 def find_subjects(state: SyllabusState) -> dict[str, Any]:
@@ -80,9 +83,9 @@ def find_subjects(state: SyllabusState) -> dict[str, Any]:
     if parsed.subjects:
         first, last = parsed.subjects[0], parsed.subjects[-1]
         msg = f"{len(parsed.subjects)} subjects, {first.code} {first.title} to {last.code} {last.title}"
+        _ctx(state).detail("subjects", msg, step="days")
     else:
-        msg = "No subject tables found"
-    _ctx(state).update(step="days", message=msg)
+        _ctx(state).detail("subjects", "No subject tables found. Asking the AI to read the text.")
     return {"parsed": parsed.to_dict()}
 
 
@@ -93,7 +96,6 @@ def route_after_subjects(state: SyllabusState) -> str:
 
 
 async def ai_structure(state: SyllabusState) -> dict[str, Any]:
-    _ctx(state).update(message="Tables not found, asking the AI to structure the text")
     result = await structured(SyllabusResult, SYLLABUS_SYSTEM, state.get("text", "")[:120_000])
     subjects = []
     for i, s in enumerate(result.subjects, start=1):
@@ -104,28 +106,36 @@ async def ai_structure(state: SyllabusState) -> dict[str, Any]:
             "assessment": [a.model_dump() for a in s.assessment], "textbook": "",
             "days": [{"n": d.n, "topic": d.topic, "day_type": classify(d.topic), "links": []} for d in s.days],
         })
+    if subjects:
+        first, last = subjects[0], subjects[-1]
+        _ctx(state).detail("subjects", f"{len(subjects)} subjects, {first['code']} {first['title']} to "
+                           f"{last['code']} {last['title']} (read by the AI)", step="days")
     return {"parsed": {"course_name": result.course_name, "total_hours": None, "ceus": None, "subjects": subjects}}
 
 
 def days(state: SyllabusState) -> dict[str, Any]:
     parsed = _from_dict(state.get("parsed", {}))
-    warnings = list(state.get("warnings", [])) + course_warnings(parsed)
+    if not parsed.subjects:
+        raise ValueError("No subjects or day-by-day topics were found in this PDF. Check that it is the course "
+                         "design document with a table per subject.")
     flags = subject_flags(parsed)
-    ctx = _ctx(state)
-    for w in warnings:
-        ctx.warn(w)
     gaps = [f"{code} has no topic for Day {f['day_n']}" for code, fl in flags.items() for f in fl if f["kind"] == "missing_day"]
     msg = f"{parsed.days_found} of {parsed.days_expected} days found."
     if gaps:
-        msg += " " + "; ".join(gaps) + ". You can add it later."
-    ctx.update(step="assessment", message=msg)
-    return {"flags": flags, "warnings": warnings}
+        msg += " " + "; ".join(gaps) + ". You can add " + ("it" if len(gaps) == 1 else "them") + " later."
+    _ctx(state).detail("days", msg, warnings=len(gaps), step="assessment")
+    return {"flags": flags, "warnings": course_warnings(parsed)}
 
 
 def assessment(state: SyllabusState) -> dict[str, Any]:
     parsed = state.get("parsed", {})
-    types = sorted({d["day_type"] for s in parsed.get("subjects", []) for d in s.get("days", [])})
-    _ctx(state).update(step="cases", message="Day types: " + ", ".join(t.replace("_", " ") for t in types))
+    found = {d["day_type"] for s in parsed.get("subjects", []) for d in s.get("days", [])}
+    types = [day_type_label(t).lower() for t in DAY_TYPES if t in found and t != "gap"]
+    schemes = sum(1 for s in parsed.get("subjects", []) if s.get("assessment"))
+    text = ", ".join(types).capitalize()
+    if schemes < len(parsed.get("subjects", [])):
+        text += f". {len(parsed['subjects']) - schemes} subjects have no marking scheme."
+    _ctx(state).detail("assessment", text, step="cases")
     return {}
 
 
@@ -146,8 +156,9 @@ async def cases(state: SyllabusState) -> dict[str, Any]:
     choice = state.get("write_cases", "first")
     ids = state.get("subject_ids", [])
     if choice == "none" or not ids or not settings.ai_enabled:
-        reason = "AI is off, so no cases were written." if not settings.ai_enabled and choice != "none" else "Cases not written yet."
-        ctx.update(step="ready", message=reason + " Use Write cases on each subject page.")
+        reason = "AI is off, so no cases were written." if not settings.ai_enabled and choice != "none" else "Not written yet."
+        ctx.detail("cases", reason + " Use Write cases on each subject page.", step="ready")
+        ctx.detail("ready", "Open each subject to review it.")
         return {}
     targets = ids if choice == "all" else ids[:1]
     with session_scope() as db:
@@ -161,7 +172,10 @@ async def cases(state: SyllabusState) -> dict[str, Any]:
             f"job-{state['job_id']}-subject-{sid}",
             max_concurrency=settings.ai_concurrency,
         )
-    ctx.update(step="ready", message="Each subject appears under Subjects as soon as its cases are done.")
+    with session_scope() as db:
+        written = sum(len(d.cases) for sid in targets for d in db.get(Subject, sid).days)
+    ctx.detail("cases", f"{written:,} cases written", step="ready")
+    ctx.detail("ready", "Each subject appears under Subjects as soon as its cases are done.")
     return {}
 
 

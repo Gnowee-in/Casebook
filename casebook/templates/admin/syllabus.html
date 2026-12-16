@@ -2,6 +2,95 @@
 {% import "components/ui.html" as ui %}
 {% block title %}Syllabus{% endblock %}
 {% block content %}
-{{ ui.page_header("Syllabus") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+{% call ui.page_header("Syllabus", subtitle="What the AI found in your course design document. Students move through subjects in this order.") %}
+<a href="/admin/syllabus/upload" class="btn btn-outline">{{ icon("upload") }}{{ "Replace syllabus" if rows else "Upload syllabus" }}</a>
+{% endcall %}
+
+{% if active_job %}
+<div class="alert alert-info">{{ icon("loader") }}<span>A syllabus upload is still running.</span><a class="ml-auto font-medium underline underline-offset-3" href="/admin/syllabus/upload?job={{ active_job.id }}">See progress</a></div>
+{% endif %}
+
+{% if not rows %}
+{% call ui.empty("No syllabus yet", "Upload the course design document. We find every subject and day, then write cases for each day.", "file-text") %}
+<a href="/admin/syllabus/upload" class="btn btn-primary">{{ icon("upload") }}Upload syllabus</a>
+{% endcall %}
+{% else %}
+<div class="flex flex-wrap gap-4">
+  <div class="card flex flex-[1_1_280px] items-center gap-3.5 px-5 py-4">
+    <span class="flex size-10 flex-none items-center justify-center rounded-lg bg-zinc-100 text-zinc-900">{{ icon("file-text", 18) }}</span>
+    <div class="flex min-w-0 flex-col gap-0.5">
+      <span class="text-sm font-medium">{{ course.name }}</span>
+      <span class="truncate text-[13px] text-zinc-500">{{ course.syllabus_filename or "Syllabus" }}{% if course.uploaded_at %} · uploaded {{ course.uploaded_at | date }}{% endif %}</span>
+    </div>
+  </div>
+  <div class="card flex flex-[1_1_280px] flex-wrap gap-x-8 gap-y-3 px-5 py-4">
+    {% for label, value in [("Subjects", rows|length), ("Days", total_days), ("Contact hours", total_hours), ("Cases", "{:,}".format(total_cases))] %}
+    <div class="flex flex-col gap-0.5"><span class="text-[13px] text-zinc-500">{{ label }}</span><span class="text-xl font-semibold">{{ value }}</span></div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if flags %}
+<div role="alert" class="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
+  <span class="flex-none pt-px text-amber-700">{{ icon("alert") }}</span>
+  <div class="flex flex-1 flex-col gap-2.5">
+    <span class="text-sm font-semibold text-amber-900">{{ plural(flags|length, "thing") }} in the syllabus {{ "looks" if flags|length == 1 else "look" }} off</span>
+    {% for f in flags %}
+    <div class="flex flex-wrap items-center gap-3 text-sm text-amber-900">
+      <span class="flex-[1_1_320px]">{{ f.text }}</span>
+      {% if f.href %}<button type="button" class="btn btn-sm border border-amber-300 bg-white text-amber-900 hover:bg-amber-100" hx-get="{{ f.href }}" hx-target="#modal">{{ f.action }}</button>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="table-wrap">
+  <table class="table min-w-[760px]">
+    <thead>
+      <tr>
+        <th scope="col" class="w-[6%]">No.</th>
+        <th scope="col" class="w-[32%]">Subject</th>
+        <th scope="col" class="w-[8%]">Days</th>
+        <th scope="col" class="w-[8%]">Cases</th>
+        <th scope="col" class="w-[26%]">Marking</th>
+        <th scope="col" class="w-[12%]">Status</th>
+        <th scope="col" class="w-[8%]"><span class="sr-only">Open</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      {% set s = r.subject %}
+      {% set dup = (s.flags or []) | selectattr("kind", "equalto", "duplicate_text") | list %}
+      {% set gaps = (s.flags or []) | selectattr("kind", "equalto", "missing_day") | list %}
+      <tr>
+        <td class="font-mono text-zinc-500">{{ s.code }}</td>
+        <th scope="row" class="font-medium">
+          <span class="flex flex-col gap-0.5">
+            <span>{{ s.title }}</span>
+            {% if r.is_current %}<span class="text-xs font-normal text-zinc-500">Students are on Day {{ r.current_day_n }} today</span>{% endif %}
+            {% for g in gaps %}<span class="text-xs font-normal text-amber-700">Day {{ g.day_n }} missing</span>{% endfor %}
+            {% if dup %}<span class="text-xs font-normal text-amber-700">Description copied from {{ dup[0].other }}</span>{% endif %}
+          </span>
+        </th>
+        <td>{% if r.days_found != r.days_total %}{{ r.days_found }} / {{ r.days_total }}{% else %}{{ r.days_total }}{% endif %}</td>
+        <td>{{ "{:,}".format(r.cases) }}</td>
+        <td class="text-[13px] text-zinc-600">{{ r.marking or "None found" }}</td>
+        <td>{{ ui.status_badge("live" if r.is_current and s.status == "approved" else s.status) }}</td>
+        <td><a href="/admin/subjects/{{ s.code }}" class="text-[13px] font-medium underline-offset-3 hover:underline">{{ "Review" if s.status in ("ready", "in_review") else "Open" }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+        <th scope="row" class="font-semibold">Total</th>
+        <td class="font-semibold">{{ total_days }}</td>
+        <td class="font-semibold">{{ "{:,}".format(total_cases) }}</td>
+        <td colspan="3" class="text-[13px] text-zinc-500">{{ total_hours }} contact hours · {{ total_ceus | round | int }} CEUs</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+{% endif %}
 {% endblock %}

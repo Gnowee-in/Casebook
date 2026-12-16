@@ -41,7 +41,10 @@
 
   // Dialogs ----------------------------------------------------------------
   function openDialogs(root) {
-    (root || document).querySelectorAll("dialog[data-open]").forEach(function (d) {
+    root = root || document;
+    var found = Array.prototype.slice.call(root.querySelectorAll("dialog[data-open]"));
+    if (root.matches && root.matches("dialog[data-open]")) found.unshift(root);
+    found.forEach(function (d) {
       d.removeAttribute("data-open");
       if (!d.open) d.showModal();
       d.addEventListener("close", function () { d.remove(); }, { once: true });

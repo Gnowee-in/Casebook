@@ -70,6 +70,9 @@ def save_syllabus(
         for leftover in current_days.values():
             leftover.is_gap = True
             leftover.day_type = "gap"
+        # A gap the admin already filled is no longer a problem.
+        filled = {d.n for d in subject.days if not d.is_gap}
+        subject.flags = [f for f in subject.flags if not (f["kind"] == "missing_day" and f.get("day_n") in filled)]
         saved.append(subject)
 
     db.flush()

@@ -1,0 +1,19 @@
+{% import "components/ui.html" as ui %}
+{% call ui.dialog("Add Day " ~ day.n ~ " topic", day.subject.label ~ ". The syllabus has no topic for this day, so it has no cases yet.") %}
+<form hx-post="/admin/syllabus/days/{{ day.id }}/topic" class="flex flex-col gap-4">
+  {{ csrf_input }}
+  <div class="flex flex-col gap-1.5 rounded-lg bg-zinc-50 p-3 text-[13px] text-zinc-600">
+    {% if prev %}<span><span class="font-medium text-zinc-900">Day {{ prev.n }}:</span> {{ prev.topic or "No topic" }}</span>{% endif %}
+    {% if next %}<span><span class="font-medium text-zinc-900">Day {{ next.n }}:</span> {{ next.topic or "No topic" }}</span>{% endif %}
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="topic" class="label">Topic for Day {{ day.n }}</label>
+    <input id="topic" name="topic" class="input" required minlength="3" autofocus value="{{ day.topic or '' }}" placeholder="e.g. Evaluating training with the Kirkpatrick model">
+    <p class="hint">Start with “Practical activity”, “Role play”, “Seminar” or “Revision” if it is that kind of day.</p>
+  </div>
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+    <button class="btn btn-primary">Save topic</button>
+  </div>
+</form>
+{% endcall %}
