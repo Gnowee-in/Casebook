@@ -39,6 +39,62 @@
     showToast("Can't reach the server. Check your connection.", "error");
   });
 
+  // Confirm marks: live totals, changed criteria and the rule prompt ----------
+  function fmtMark(v) {
+    return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  }
+
+  function updateMarks(form) {
+    var total = 0, ai = 0, aiKnown = true;
+    form.querySelectorAll("[data-q]").forEach(function (sec) {
+      var qt = 0, qai = 0, qaiKnown = true;
+      sec.querySelectorAll("[data-mark]").forEach(function (inp) {
+        var v = parseFloat(inp.value);
+        var a = inp.dataset.ai;
+        qt += isNaN(v) ? 0 : v;
+        if (a === "") qaiKnown = false; else qai += parseFloat(a);
+        var changed = a !== "" && !isNaN(v) && v !== parseFloat(a);
+        var row = inp.closest("[data-crit]");
+        row.dataset.changed = changed ? "true" : "false";
+        var struck = row.querySelector("[data-ai-struck]");
+        if (struck) struck.hidden = !changed;
+        var mark = row.querySelector(".crit-icon");
+        var max = parseFloat(inp.max);
+        if (mark && !isNaN(v)) {
+          mark.textContent = v >= max ? "\u2713" : v > 0 ? "\u00bd" : "\u2715";
+          mark.className = "crit-icon w-4 flex-none text-center " +
+            (v >= max ? "text-green-700" : v > 0 ? "text-amber-600" : "text-red-700");
+        }
+      });
+      var diff = qaiKnown && qt !== qai;
+      var qTotal = sec.querySelector("[data-q-total]");
+      if (qTotal) qTotal.textContent = fmtMark(qt);
+      var qAi = sec.querySelector("[data-q-ai]");
+      if (qAi) qAi.hidden = !diff;
+      sec.classList.toggle("q-changed", diff);
+      var prompt = sec.querySelector("[data-rule-prompt]");
+      if (prompt && !prompt.dataset.locked) {
+        prompt.hidden = !diff;
+        var dir = prompt.querySelector("[data-dir]");
+        if (dir) dir.textContent = qt > qai ? "more" : "less";
+      }
+      total += qt; ai += qai;
+      if (!qaiKnown) aiKnown = false;
+    });
+    form.querySelectorAll("[data-your-total]").forEach(function (el) { el.textContent = fmtMark(total); });
+    var aiEl = form.querySelector("[data-ai-total]");
+    if (aiEl) aiEl.classList.toggle("line-through", aiKnown && total !== ai);
+  }
+
+  document.addEventListener("input", function (e) {
+    if (e.target.matches && e.target.matches("[data-mark]")) updateMarks(e.target.closest("[data-marks-form]"));
+  });
+  document.addEventListener("htmx:load", function (e) {
+    var root = e.target;
+    var forms = root.matches && root.matches("[data-marks-form]") ? [root] : root.querySelectorAll("[data-marks-form]");
+    Array.prototype.forEach.call(forms, updateMarks);
+  });
+
   // Dialogs ----------------------------------------------------------------
   function openDialogs(root) {
     root = root || document;

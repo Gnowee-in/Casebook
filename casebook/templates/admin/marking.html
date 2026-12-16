@@ -2,6 +2,80 @@
 {% import "components/ui.html" as ui %}
 {% block title %}Marking{% endblock %}
 {% block content %}
-{{ ui.page_header("Marking") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">Marking</h1>
+    <p class="text-sm text-zinc-500">The AI marks every answer first. Students only see marks after you confirm them.</p>
+  </div>
+  {% if high %}
+  <button type="button" class="btn btn-outline" hx-get="/admin/marking/confirm-high?{{ {'subject': subject or '', 'day': day or ''} | urlencode }}" hx-target="#modal">{{ icon("check-check") }}Confirm {{ high }} high-confidence</button>
+  {% endif %}
+</div>
+
+<form class="flex flex-wrap items-center justify-between gap-3" action="/admin/marking" method="get"
+      hx-get="/admin/marking" hx-trigger="change" hx-target="#main" hx-select="#main" hx-swap="outerHTML" hx-push-url="true">
+  <nav class="tabs" aria-label="Marking status">
+    {% for key, (label, _s) in tabs.items() %}
+    <a href="{{ url(key) }}" class="tab" {% if key == tab %}aria-current="page"{% endif %} hx-boost="true" hx-target="#main" hx-select="#main" hx-swap="outerHTML">{{ label }} <span class="text-xs {{ 'text-red-700' if key == 'flagged' and counts[key] else 'text-zinc-500' }}">{{ counts[key] }}</span></a>
+    {% endfor %}
+  </nav>
+  <input type="hidden" name="tab" value="{{ tab }}">
+  <input type="hidden" name="subject_was" value="{{ subject or '' }}">
+  <div class="flex flex-wrap gap-2">
+    <select name="subject" aria-label="Subject" class="select h-9 text-[13px]">
+      <option value="">All subjects</option>
+      {% for s in subjects %}<option value="{{ s.code }}" {{ "selected" if s.code == subject }}>{{ s.code }} {{ s.title }}</option>{% endfor %}
+    </select>
+    {% if subject %}
+    <select name="day" aria-label="Day" class="select h-9 text-[13px]">
+      <option value="">All days</option>
+      {% for n in days | reverse %}<option value="{{ n }}" {{ "selected" if n == day }}>Day {{ n }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <noscript><button class="btn btn-outline btn-sm">Filter</button></noscript>
+  </div>
+</form>
+
+{% if not rows %}
+{% if tab == "confirm" %}{{ ui.empty("Nothing to confirm", "New answers appear here after the AI marks them.", "check") }}
+{% elif tab == "flagged" %}{{ ui.empty("Nothing flagged", "Answers the AI wasn’t sure about show up here.", "check") }}
+{% else %}{{ ui.empty("No confirmed marks yet", "Answers you confirm show up here.", "check") }}{% endif %}
+{% else %}
+<div class="table-wrap">
+  <table class="table min-w-[720px]">
+    <thead>
+      <tr>
+        <th scope="col" class="w-[22%]">Student</th>
+        <th scope="col" class="w-[30%]">Day · case</th>
+        <th scope="col" class="w-[13%]">{{ "Confirmed" if tab == "confirmed" else "Submitted" }}</th>
+        <th scope="col" class="w-[10%]">{{ "Mark" if tab == "confirmed" else "AI mark" }}</th>
+        <th scope="col" class="w-[15%]">AI confidence</th>
+        <th scope="col" class="w-[10%]"><span class="sr-only">Action</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in rows %}
+      {% set conf = confidence(s) %}
+      <tr>
+        <th scope="row"><span class="flex items-center gap-2.5"><span class="flex size-7 flex-none items-center justify-center rounded-full bg-zinc-100 text-[11px] font-semibold">{{ s.student.initials }}</span><span class="font-medium">{{ s.student.name }}</span></span></th>
+        <td>{% if not subject %}<span class="text-zinc-500">{{ s.day.subject.code }}</span> {% endif %}Day {{ s.day.n }} · {{ s.case.company }}</td>
+        <td class="text-zinc-600">{{ (s.confirmed_at if tab == "confirmed" else s.submitted_at) | timeago }}</td>
+        <td class="font-semibold">{% if s.status == "confirmed" %}{{ s.final_total | marks }}/{{ s.max_total }}{% if s.teacher_total is not none and s.ai_total is not none and s.teacher_total != s.ai_total %} <span class="text-xs font-normal text-zinc-500 line-through">{{ s.ai_total | marks }}</span>{% endif %}{% elif s.ai_total is not none %}{{ s.ai_total | marks }}/{{ s.max_total }}{% else %}<span class="font-normal text-zinc-500">-</span>{% endif %}</td>
+        <td>{% if s.status == "confirmed" %}<span class="badge badge-green">Confirmed</span>{% else %}<span class="badge {{ conf[1] }}">{{ conf[0] }}</span>{% endif %}</td>
+        <td class="text-right"><a href="/admin/submissions/{{ s.id }}" class="btn btn-sm {{ 'btn-primary' if s.status in ('flagged', 'submitted') else 'btn-outline' }}">{{ "Open" if s.status == "confirmed" else "Review" }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-zinc-500">
+  <span>Showing {{ start + 1 }} to {{ start + rows|length }} of {{ total }}</span>
+  {% if pages > 1 %}
+  <div class="flex gap-2">
+    {% if page > 1 %}<a class="btn btn-outline btn-sm" href="{{ url(tab, page - 1) }}">Previous</a>{% else %}<span class="btn btn-outline btn-sm pointer-events-none text-zinc-400">Previous</span>{% endif %}
+    {% if page < pages %}<a class="btn btn-outline btn-sm" href="{{ url(tab, page + 1) }}">Next</a>{% else %}<span class="btn btn-outline btn-sm pointer-events-none text-zinc-400">Next</span>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
 {% endblock %}

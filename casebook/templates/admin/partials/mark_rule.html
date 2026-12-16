@@ -1,0 +1,32 @@
+{# Marking-rule suggestion inside a question card on the confirm-marks screen.
+   States: prompt (hidden until marks differ from the AI), suggest, none,
+   error, saved, dismissed. #}
+{% if state == "prompt" %}
+<div id="rule-q{{ n }}" data-rule-prompt hidden class="mx-4 mb-4 flex flex-wrap items-center gap-3 rounded-[10px] border border-blue-200 bg-blue-50 px-3.5 py-3">
+  <span class="flex-[1_1_260px] text-[13px] text-blue-900">You gave <span data-dir>more</span> than the AI. Save what you changed as a marking rule?</span>
+  <div class="flex gap-2">
+    <button type="button" class="btn btn-sm border border-blue-200 bg-white text-blue-900 hover:bg-blue-100" onclick="var p=this.closest('[data-rule-prompt]'); p.dataset.locked='1'; p.hidden=true">Not now</button>
+    <button type="button" class="btn btn-primary btn-sm" hx-post="/admin/submissions/{{ sub.id }}/questions/{{ n }}/suggest" hx-target="#rule-q{{ n }}" hx-swap="outerHTML" hx-disabled-elt="this">{{ icon("sparkle", 14) }}<span class="hide-on-request">Suggest a rule</span><span class="htmx-indicator">Thinking…</span></button>
+  </div>
+</div>
+{% elif state == "suggest" %}
+<div id="rule-q{{ n }}" data-rule-prompt data-locked="1" class="mx-4 mb-4 flex flex-col gap-2.5 rounded-[10px] border border-blue-200 bg-blue-50 px-3.5 py-3">
+  <span class="text-xs font-medium text-blue-800">Suggested marking rule</span>
+  <textarea name="text_{{ rule.id }}" rows="2" class="textarea bg-white text-[13px] leading-normal text-blue-950" aria-label="Rule text">{{ rule.text }}</textarea>
+  <div class="flex flex-wrap items-center gap-2">
+    <select name="scope_{{ rule.id }}" class="select h-8 bg-white text-[13px]" aria-label="Applies to">
+      {% for value, label in scope_options %}<option value="{{ value }}" {{ "selected" if value == scope_value(rule) }}>{{ label }}</option>{% endfor %}
+    </select>
+    <span class="flex-1"></span>
+    <button type="button" class="btn btn-sm border border-blue-200 bg-white text-blue-900 hover:bg-blue-100" hx-post="/admin/submissions/{{ sub.id }}/rules/{{ rule.id }}" hx-vals='{"decision": "dismiss"}' hx-target="#rule-q{{ n }}" hx-swap="outerHTML">Not now</button>
+    <button type="button" class="btn btn-primary btn-sm" hx-post="/admin/submissions/{{ sub.id }}/rules/{{ rule.id }}" hx-vals='{"decision": "save"}' hx-target="#rule-q{{ n }}" hx-swap="outerHTML">Save rule</button>
+  </div>
+</div>
+{% else %}
+<div data-rule-prompt data-locked="1" class="mx-4 mb-4 rounded-[10px] border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[13px] font-medium text-blue-800">
+  {% if state == "saved" %}Rule saved. The AI uses it from the next answer it marks.
+  {% elif state == "dismissed" %}Okay, no rule saved.
+  {% elif state == "error" %}Couldn’t suggest a rule: {{ message }}
+  {% else %}This change looks specific to this answer, so there’s no general rule to save.{% endif %}
+</div>
+{% endif %}

@@ -220,6 +220,46 @@
     outline: 2px solid #a1a1aa;
   }
 
+  /* Tabs as links (segmented look) */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: #f4f4f5;
+    border-radius: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #52525b;
+    white-space: nowrap;
+  }
+  .tab:hover {
+    color: #09090b;
+  }
+  .tab[aria-current="page"] {
+    background: #ffffff;
+    color: #09090b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Confirm-marks screen: a question whose marks the teacher changed */
+  .q-card.q-changed {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px #dbeafe;
+  }
+  [data-crit][data-changed="true"] .crit-icon {
+    color: #1d4ed8;
+  }
+
   /* Switch */
   .switch {
     position: relative;

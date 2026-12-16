@@ -57,3 +57,4 @@ test:
 
 reset-db:
 	rm -f data/*.sqlite data/*.sqlite-wal data/*.sqlite-shm
+	rm -rf data/uploads/answers

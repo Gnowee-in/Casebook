@@ -93,3 +93,24 @@ async def regenerate_case(ctx: JobContext) -> dict:
             newest.idx = idx
         href = f"/admin/subjects/{day.subject.code}?day={day.n}&case={idx}"
     return {"message": "Case rewritten.", "href": href, "link_label": "Show it"}
+
+
+@handler("mark")
+async def mark(ctx: JobContext) -> dict:
+    """AI-mark one submission. A failure is kept on the submission so the
+    teacher can mark by hand or ask again."""
+    from casebook.ai.graphs import marking
+    from casebook.models import Submission
+
+    sub_id = int(ctx.payload["submission_id"])
+    ctx.update(message="Marking")
+    try:
+        await run_graph(marking.build(), {"submission_id": sub_id}, f"mark-{sub_id}-{ctx.job_id}",
+                        max_concurrency=settings.ai_concurrency)
+    except Exception as exc:
+        with session_scope() as db:
+            sub = db.get(Submission, sub_id)
+            if sub is not None and sub.status != "confirmed":
+                sub.error = f"The AI couldn't mark this answer: {exc}"[:500]
+        raise
+    return {"message": "Marked.", "href": f"/admin/submissions/{sub_id}", "link_label": "Check the marks"}

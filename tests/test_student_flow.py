@@ -60,8 +60,11 @@ def test_upload_states_and_submit_locks_day(student_client, tmp_path):
     token = r.text.split('name="token" value="')[1].split('"')[0]
     r = student_client.post(f"/student/cases/{case_id}/submit", data={"token": token, "name": "neha_day9.pdf"})
     assert "Answer received" in r.text
+    from casebook.models import User
+
     with session_scope() as db:
-        sub = db.scalar(select(Submission).where(Submission.case_id == case_id))
+        neha = db.scalar(select(User).where(User.email == "neha.pillai@casebook.local"))
+        sub = db.scalar(select(Submission).where(Submission.case_id == case_id, Submission.student_id == neha.id))
         assert sub.status == "submitted" and sub.pages == 1 and "8,900" in sub.extracted_text
 
     # The day is now locked.

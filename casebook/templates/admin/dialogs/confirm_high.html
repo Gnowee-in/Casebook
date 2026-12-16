@@ -1,0 +1,15 @@
+{% import "components/ui.html" as ui %}
+{% call ui.dialog("Confirm " ~ subs|length ~ " high-confidence answer" ~ ("s" if subs|length != 1 else "") ~ "?", "The AI was sure about every question in these. Students see their marks and feedback straight away.") %}
+<ul class="flex max-h-64 flex-col divide-y divide-zinc-200 overflow-y-auto rounded-lg border border-zinc-200 text-sm">
+  {% for s in subs %}
+  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="min-w-0 truncate">{{ s.student.name }} <span class="text-zinc-500">· Day {{ s.day.n }} · {{ s.case.company }}</span></span><span class="font-semibold">{{ s.ai_total | marks }}/{{ s.max_total }}</span></li>
+  {% endfor %}
+</ul>
+<p class="text-[13px] text-zinc-500">Flagged answers are left for you to check one by one.</p>
+<form hx-post="/admin/marking/confirm-high" class="flex justify-end gap-2">
+  {{ csrf_input }}
+  <input type="hidden" name="subject" value="{{ subject or '' }}"><input type="hidden" name="day" value="{{ day or '' }}">
+  <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+  <button class="btn btn-primary" {{ "disabled" if not subs }}>Confirm {{ subs|length }}</button>
+</form>
+{% endcall %}

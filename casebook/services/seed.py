@@ -1,4 +1,5 @@
-"""Demo data: the admin, a few students, the syllabus and the 2.7 casebook.
+"""Demo data: the admin, a few students, the syllabus, the 2.7 casebook and
+some marked answers.
 
 Safe to run more than once: existing rows are left alone.
 """
@@ -161,3 +162,6 @@ def run(db: Session) -> None:
     ensure_syllabus(db, course)
     ensure_casebook(db, course)
     ensure_rules(db)
+    from casebook.services.demo_marks import ensure_demo_submissions
+
+    ensure_demo_submissions(db)
