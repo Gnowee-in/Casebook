@@ -36,7 +36,9 @@ def low_questions(sub: Submission) -> list[str]:
 
 def confidence_label(sub: Submission) -> tuple[str, str]:
     if sub.status == "submitted":
-        return ("Marking", "badge-blue") if not sub.error else ("Not marked", "badge-red")
+        if sub.error:
+            return ("AI failed", "badge-red")
+        return ("Marking", "badge-blue") if settings.ai_enabled else ("Mark by hand", "badge-amber")
     low = low_questions(sub)
     if low:
         return (f"Low on {', '.join(low)}", "badge-red")
