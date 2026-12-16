@@ -22,3 +22,6 @@ casebook/static/css/app.css
 .idea/
 .vscode/
 .DS_Store
+
+# Vendored by `make setup`
+casebook/static/js/htmx.min.js
