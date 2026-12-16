@@ -46,7 +46,8 @@ def login(
         error = "That email and password don't match an account."
     elif (user.role == ROLE_ADMIN) != (role == "admin"):
         other = "Admin" if user.role == ROLE_ADMIN else "Student"
-        error = f"This is a {other.lower()} account. Switch to {other} to sign in."
+        article = "an" if other == "Admin" else "a"
+        error = f"This is {article} {other.lower()} account. Switch to {other} to sign in."
     if error:
         return render(
             request,
