@@ -14,7 +14,7 @@ from casebook.db import init_db
 from casebook.jobs.worker import worker
 from casebook.routers import auth, jobs
 from casebook.routers.admin import cases, marking, overview, rules, students, subjects, syllabus
-from casebook.routers.student import home, results
+from casebook.routers.student import cases as student_cases, home, results
 from casebook.web import BASE_DIR, is_htmx, render
 
 
@@ -39,7 +39,7 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 app.include_router(auth.router)
 app.include_router(jobs.router)
-for module in (overview, syllabus, subjects, cases, rules, marking, students, home, results):
+for module in (overview, syllabus, subjects, cases, rules, marking, students, home, student_cases, results):
     app.include_router(module.router)
 
 

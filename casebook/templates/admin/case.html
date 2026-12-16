@@ -165,7 +165,7 @@
           hx-post="/admin/cases/{{ case.id }}/chat" hx-include="#chat-message" hx-target="#main" hx-select="#main" hx-swap="outerHTML"
           hx-disabled-elt="this, #chat-message" hx-indicator="#chat-wait">{{ icon("send", 16) }}</button>
       </div>
-      <p id="chat-wait" class="htmx-indicator flex items-center gap-2 text-[13px] text-zinc-500">{{ icon("loader", 14) }}Changing the case. This takes a few seconds.</p>
+      <div id="chat-wait" class="htmx-indicator"><p class="flex items-center gap-2 text-[13px] text-zinc-500">{{ icon("loader", 14) }}Changing the case. This takes a few seconds.</p></div>
       {% if not ai_enabled %}{{ ui.ai_off_note() }}{% endif %}
     </div>
   </aside>

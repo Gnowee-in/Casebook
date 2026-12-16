@@ -1,0 +1,64 @@
+"""What a student can see: approved subjects up to today's, and days up to today."""
+
+from dataclasses import dataclass
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from casebook.models import Case, Course, Day, Submission, Subject, User
+
+VISIBLE_STATUSES = ("approved", "live")
+
+
+def visible_subjects(db: Session, course: Course) -> list[Subject]:
+    today = course.current_day
+    if today is None:
+        return []
+    order = today.subject.order
+    subjects = db.scalars(select(Subject).where(Subject.course_id == course.id, Subject.order <= order,
+                                                Subject.status.in_(VISIBLE_STATUSES)).order_by(Subject.order.desc()))
+    return list(subjects)
+
+
+def visible_days(subject: Subject, course: Course) -> list[Day]:
+    today = course.current_day
+    if today is None or subject.status not in VISIBLE_STATUSES:
+        return []
+    days = [d for d in sorted(subject.days, key=lambda d: d.n) if not d.is_gap and d.cases]
+    if subject.id == today.subject_id:
+        days = [d for d in days if d.n <= today.n]
+    elif subject.order > today.subject.order:
+        return []
+    return days
+
+
+def can_see_day(day: Day, course: Course) -> bool:
+    return day in visible_days(day.subject, course)
+
+
+def can_see_case(case: Case, course: Course) -> bool:
+    return can_see_day(case.day, course)
+
+
+def submissions_by_day(db: Session, student: User, day_ids: list[int] | None = None) -> dict[int, Submission]:
+    q = select(Submission).where(Submission.student_id == student.id)
+    if day_ids is not None:
+        q = q.where(Submission.day_id.in_(day_ids))
+    return {s.day_id: s for s in db.scalars(q)}
+
+
+@dataclass
+class Progress:
+    done: int
+    total: int
+    average: float | None
+    max_marks: int
+
+
+def subject_progress(subject: Subject, subs: dict[int, Submission]) -> Progress:
+    days = [d for d in subject.days if not d.is_gap]
+    mine = [subs[d.id] for d in days if d.id in subs]
+    confirmed = [s for s in mine if s.status == "confirmed" and s.final_total is not None]
+    avg = sum(s.final_total for s in confirmed) / len(confirmed) if confirmed else None
+    max_marks = confirmed[0].max_total if confirmed else 20
+    return Progress(done=len(mine), total=len(days), average=avg, max_marks=max_marks)

@@ -2,6 +2,102 @@
 {% import "components/ui.html" as ui %}
 {% block title %}Home{% endblock %}
 {% block content %}
-{{ ui.page_header("Home") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-col gap-1">
+    <p class="text-[13px] text-zinc-500">{{ now.strftime("%A, %-d %B %Y") }}{% if today %} · Today’s topic is Day {{ today.n }}{% endif %}</p>
+    <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ greeting }}</h1>
+  </div>
+  {% if subject and not is_today and today %}
+  <a href="/student" class="btn btn-outline">{{ icon("arrow-left") }}Back to today’s topic</a>
+  {% endif %}
+</div>
+
+{% if not subject %}
+{{ ui.empty("Nothing to work on yet", "Your teacher hasn’t opened a subject yet. Cases appear here when the class reaches them.", "book") }}
+{% else %}
+<form class="flex flex-wrap items-end gap-3" action="/student" method="get">
+  <div class="flex max-w-[340px] min-w-0 flex-[1_1_260px] flex-col gap-1.5">
+    <label for="subject" class="text-[13px] font-medium text-zinc-600">Subject</label>
+    <select id="subject" name="subject" class="select" onchange="this.form.submit()">
+      {% for s in subjects %}<option value="{{ s.code }}" {{ "selected" if s.id == subject.id }}>{{ s.code }} {{ s.title }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn btn-outline btn-sm">Show</button></noscript>
+  </div>
+
+  {% if day %}
+  <div class="listbox flex max-w-[560px] min-w-0 flex-[2_1_360px] flex-col gap-1.5" data-listbox>
+    <span id="topic-label" class="text-[13px] font-medium text-zinc-600">Topic</span>
+    <button type="button" class="select flex items-center gap-2.5 text-left" data-listbox-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="topic-label topic-value">
+      <span class="flex-none font-mono text-xs text-zinc-500">Day {{ day.n }}</span>
+      <span id="topic-value" class="min-w-0 flex-1 truncate">{{ day.topic }}</span>
+      {% if chip %}<span class="badge {{ chip[1] }} flex-none">{{ chip[0] }}</span>{% endif %}
+    </button>
+    <div class="listbox-panel max-h-[380px] overflow-y-auto" role="listbox" aria-labelledby="topic-label" hidden>
+      {% for o in options %}
+      <a href="{{ o.href }}" role="option" class="listbox-option" aria-selected="{{ 'true' if o.selected else 'false' }}" {% if o.selected %}data-active="true"{% endif %}>
+        <span class="w-5 flex-none font-mono text-xs text-zinc-500">{{ o.n }}</span>
+        <span class="min-w-0 flex-1 text-[13px] leading-snug">{{ o.label }}</span>
+        {% if o.chip %}<span class="badge {{ o.chip[1] }} flex-none">{{ o.chip[0] }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <span class="flex-[1_1_160px] pb-2.5 text-[13px] text-zinc-500">{{ progress.done }} of {{ progress.total }} done{% if progress.average is not none %} · average {{ "%.1f"|format(progress.average) }} / {{ progress.max_marks }}{% endif %}</span>
+</form>
+
+{% if not day %}
+{{ ui.empty("No topics open yet", "Cases for this subject appear when the class reaches them.", "book") }}
+{% else %}
+<div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-3 rounded-xl bg-zinc-900 p-5 text-zinc-50 md:p-6">
+    <span class="text-[13px] text-zinc-400">{% if is_today %}Today’s topic · Day {{ day.n }} of {{ progress.total }}{% else %}Day {{ day.n }} of {{ progress.total }}{% endif %}</span>
+    <h2 class="text-[22px] leading-tight font-semibold tracking-tight md:text-[26px]">{{ day.topic }}</h2>
+    <div class="flex flex-wrap gap-2">
+      <span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium">{{ day_type_label(day.day_type) }} day</span>
+      {% if cases %}<span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium">{{ cases[0].questions|length }} questions · {{ cases[0].total_marks }} marks</span>{% endif %}
+      {% if sub and sub.status == "confirmed" %}<span class="rounded-full bg-green-500/15 px-2.5 py-0.5 text-xs font-medium text-green-300">Marked · {{ sub.final_total | marks }} / {{ sub.max_total }}</span>
+      {% elif sub %}<span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">Submitted · being marked</span>
+      {% else %}<span class="rounded-full bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-900">Not started</span>{% endif %}
+    </div>
+  </div>
+
+  {% if not sub %}
+  <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-0.5">
+      <h2 class="text-lg font-semibold">Choose your case</h2>
+      <p class="text-sm text-zinc-500">{% if cases|length > 1 %}All {{ cases|length }} are the same difficulty. {% endif %}You can switch until you submit.</p>
+    </div>
+    <div class="grid gap-3 lg:grid-cols-2">
+      {% for c in cases %}
+      {% set calc = c.questions | selectattr("qtype", "equalto", "calculation") | list %}
+      <a href="/student/cases/{{ c.id }}" class="card flex flex-col gap-1.5 p-4 transition-colors hover:border-zinc-400 md:p-5">
+        <span class="flex justify-between gap-2"><span class="text-[13px] text-zinc-500">{{ c.company }}</span>{% if calc %}<span class="text-xs font-medium text-blue-700">Has a calculation</span>{% endif %}</span>
+        <span class="text-[15px] leading-snug font-semibold">{{ c.title }}</span>
+        {% if c.hook %}<span class="text-[13px] leading-normal text-zinc-600">{{ c.hook }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="card flex flex-col gap-4 p-5 md:p-6">
+    <div class="flex flex-wrap items-start gap-3.5">
+      <span class="flex size-10 flex-none items-center justify-center rounded-full {{ 'bg-green-50 text-green-700' if sub.status == 'confirmed' else 'bg-amber-50 text-amber-700' }}">{{ icon("check" if sub.status == "confirmed" else "clock", 18) }}</span>
+      <div class="flex flex-[1_1_260px] flex-col gap-1">
+        <span class="text-base font-semibold">{{ "You’ve finished this topic" if sub.status == "confirmed" else "Your answer is in" }}</span>
+        <span class="text-sm text-zinc-600">{{ sub.case.company }} · {{ sub.case.title }}</span>
+      </div>
+      {% if sub.status == "confirmed" %}<span class="text-[28px] font-semibold tracking-tight">{{ sub.final_total | marks }}<span class="text-[15px] font-medium text-zinc-500"> / {{ sub.max_total }}</span></span>{% endif %}
+    </div>
+    <p class="text-sm leading-relaxed text-zinc-600">You can do one case per topic, so the other cases for this day are closed. {% if sub.status == "confirmed" %}Your marks were confirmed by your teacher.{% else %}You’ll see your marks once your teacher confirms them.{% endif %}</p>
+    {% if sub.status == "confirmed" %}
+    <a href="/student/results/{{ sub.id }}" class="btn btn-primary self-start">See marks and feedback</a>
+    {% else %}
+    <a href="/student/cases/{{ sub.case_id }}" class="btn btn-outline self-start">See your submission</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
 {% endblock %}

@@ -1,0 +1,101 @@
+{# Step 2 of "Submit your answer" in every state: empty, rejected, scanned,
+   missing, ready, submitted, locked. #}
+<div id="upload-panel" class="flex flex-col gap-5">
+  {% if state == "submitted" %}
+  {% set s = sub %}
+  <div class="flex flex-col gap-1.5 rounded-[10px] border border-green-200 bg-green-50 p-3.5">
+    <span class="text-sm font-semibold">Submitted at {{ s.submitted_at | datetime }}</span>
+    <span class="text-[13px] leading-normal">{% if s.status == "confirmed" %}Your marks are ready.{% else %}The AI marks it first. You’ll see your marks once your teacher confirms them.{% endif %}</span>
+  </div>
+  {% set steps = [("Answer received", true), ("Marked by AI", s.status in ("ai_marked", "flagged", "confirmed")), ("Teacher is checking the marks", s.status == "confirmed"), ("Marks and feedback ready", s.status == "confirmed")] %}
+  <ol class="flex flex-col gap-3">
+    {% for label, done in steps %}
+    {% set active = not done and (loop.first or steps[loop.index0 - 1][1]) %}
+    <li class="flex items-center gap-3 text-sm">
+      {% if done %}<span class="flex size-6 items-center justify-center rounded-full bg-zinc-900 text-zinc-50">{{ icon("check", 14) }}</span><span>{{ label }}</span>
+      {% elif active %}<span class="size-6 animate-spin rounded-full border-2 border-zinc-900 border-r-zinc-200"></span><span class="font-medium">{{ label }}</span>
+      {% else %}<span class="size-6 rounded-full border-2 border-zinc-200"></span><span class="text-zinc-500">{{ label }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="flex flex-wrap gap-2">
+    {% if s.status == "confirmed" %}<a href="/student/results/{{ s.id }}" class="btn btn-primary">See marks and feedback</a>{% endif %}
+    <a href="/student/submissions/{{ s.id }}/pdf" class="btn btn-outline" hx-boost="false">{{ icon("file") }}{{ s.pdf_name }}</a>
+  </div>
+  <p class="text-xs text-zinc-500">Day {{ case.day.n }} is locked to this case.</p>
+
+  {% elif state == "locked" %}
+  <div class="alert alert-info">{{ icon("lock") }}<span>You’ve already submitted an answer for Day {{ case.day.n }}.</span></div>
+  <a href="/student/cases/{{ case.id }}" class="btn btn-outline">Refresh</a>
+
+  {% else %}
+  <div class="flex gap-3">
+    <span class="flex size-6 flex-none items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-zinc-50">2</span>
+    <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+      <span class="text-sm font-medium">Upload your typed PDF</span>
+
+      {% if state == "empty" %}
+      <form hx-post="/student/cases/{{ case.id }}/check" hx-encoding="multipart/form-data" hx-trigger="change" hx-target="#upload-panel" hx-swap="outerHTML" hx-indicator="#checking">
+        <label class="relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-5 text-center hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 [.htmx-request_&]:hidden">
+          <span class="text-zinc-600">{{ icon("upload", 20) }}</span>
+          <span class="text-sm font-medium">Drop your PDF here or <span class="underline underline-offset-3">browse</span></span>
+          <span class="text-xs text-zinc-500">Typed PDF · up to {{ settings.max_upload_mb }} MB</span>
+          <input type="file" name="file" accept="application/pdf,.pdf" class="absolute inset-0 cursor-pointer opacity-0" aria-label="Upload your answer PDF">
+        </label>
+        <div id="checking" class="htmx-indicator w-full"><div class="flex w-full flex-col gap-1 rounded-[10px] border border-zinc-200 p-4">
+          <span class="flex items-center gap-2 text-sm font-medium">{{ icon("loader", 16) }}Reading your file…</span>
+          <span class="text-[13px] text-zinc-500">Checking for typed text and the Q1–Q{{ qn }} headings</span>
+        </div></div>
+      </form>
+
+      {% elif state in ("scanned", "rejected") %}
+      <div class="flex flex-col gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3.5">
+        <span class="flex items-center gap-2 text-sm font-semibold text-red-800">{{ icon("x-circle", 16) }}We can’t read this PDF</span>
+        <span class="text-[13px] leading-normal text-red-800">{% if state == "scanned" %}{{ name }} looks like a scan or photo. Type your answers in the template and save it as a PDF.{% else %}{{ reason }}{% endif %}</span>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="/student/cases/{{ case.id }}/template.docx" class="btn btn-outline btn-sm bg-white" hx-boost="false">Get template</a>
+          <button type="button" class="btn btn-outline btn-sm bg-white" hx-get="/student/cases/{{ case.id }}/panel" hx-target="#upload-panel" hx-swap="outerHTML">Try another file</button>
+        </div>
+      </div>
+
+      {% else %}
+      <div class="flex flex-col gap-2 rounded-[10px] border border-zinc-200 p-3">
+        <div class="flex items-center gap-2.5">
+          <span class="flex-none text-zinc-600">{{ icon("file-text", 18) }}</span>
+          <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-sm font-medium">{{ name }}</span><span class="text-xs text-zinc-500">{{ pages }} page{{ "s" if pages != 1 }} · {{ human_size(size) }}</span></span>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Remove file" hx-get="/student/cases/{{ case.id }}/panel" hx-target="#upload-panel" hx-swap="outerHTML">{{ icon("x", 16) }}</button>
+        </div>
+        {% if state == "ready" %}
+        <span class="flex items-center gap-1.5 text-[13px] text-green-700">{{ icon("check", 14) }}Typed text found · {% for n in found %}Q{{ n }}{{ ", " if not loop.last }}{% endfor %} found</span>
+        {% endif %}
+      </div>
+      {% if state == "missing" %}
+      <div class="flex flex-col gap-1.5 rounded-[10px] border border-amber-200 bg-amber-50 p-3.5 text-amber-900">
+        <span class="flex items-center gap-2 text-sm font-semibold">{{ icon("alert", 16) }}We couldn’t find {% for n in missing %}Q{{ n }}{{ " and " if loop.revindex == 2 else (", " if not loop.last) }}{% endfor %}</span>
+        <span class="text-[13px] leading-normal">{% if found %}{% for n in found %}Q{{ n }}{{ " and " if loop.revindex == 2 else (", " if not loop.last) }}{% endfor %} {{ "is" if found|length == 1 else "are" }} there. {% endif %}Check the heading{{ "s match" if missing|length > 1 else " matches" }} the template. If you submit anyway, {% for n in missing %}Q{{ n }}{{ " and " if loop.revindex == 2 else (", " if not loop.last) }}{% endfor %} get{{ "s" if missing|length == 1 }} 0.</span>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <ul class="flex flex-col gap-2 rounded-[10px] bg-zinc-50 p-3.5 text-[13px] text-zinc-600">
+    <li>• Keep the Q1–Q{{ qn }} headings from the template</li>
+    <li>• Typed only. Scans and photos can’t be read</li>
+    <li>• One PDF for all {{ qn }} answers</li>
+  </ul>
+
+  {% if state in ("ready", "missing") %}
+  <form hx-post="/student/cases/{{ case.id }}/submit" hx-target="#upload-panel" hx-swap="outerHTML" hx-disabled-elt="find button" class="flex flex-col gap-2">
+    <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="name" value="{{ name }}">
+    <div class="flex gap-2">
+      {% if state == "missing" %}<button type="button" class="btn btn-outline h-11 flex-1" hx-get="/student/cases/{{ case.id }}/panel" hx-target="#upload-panel" hx-swap="outerHTML">Replace file</button>{% endif %}
+      <button class="btn btn-primary h-11 flex-1">{{ "Submit anyway" if state == "missing" else "Submit answer" }}</button>
+    </div>
+  </form>
+  {% else %}
+  <button type="button" class="btn h-11 cursor-not-allowed bg-zinc-100 text-zinc-400" disabled>Submit answer</button>
+  {% endif %}
+  <p class="text-xs leading-normal text-zinc-500">Once you submit, Day {{ case.day.n }} is locked to this case.</p>
+  {% endif %}
+</div>
