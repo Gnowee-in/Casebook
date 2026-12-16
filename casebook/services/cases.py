@@ -68,3 +68,47 @@ def new_case(day: Day, data: dict[str, Any], *, idx: int, origin: str = "ai", st
 
 def criteria_total(criteria: list[dict[str, Any]]) -> int:
     return sum(int(c.get("marks", 0)) for c in criteria)
+
+
+FIELD_LABELS = {
+    "company": "Company", "industry": "Industry", "title": "Title", "hook": "Hook", "background": "Background",
+    "source": "Source", "situation": "Situation", "task": "Task", "marking_note": "Marking note",
+}
+QUESTION_LABELS = {"text": "text", "type": "type", "criteria": "marks", "suggested_answer": "suggested answer",
+                   "expected": "checked numbers"}
+
+
+def _criteria_text(criteria: list[dict[str, Any]]) -> str:
+    return ", ".join(f"{c.get('label')} {c.get('marks')}" for c in criteria or [])
+
+
+def _expected_text(expected: Any) -> str:
+    values = (expected or {}).get("values", []) if isinstance(expected, dict) else (expected or [])
+    return ", ".join(f"{v.get('label')} {v.get('value')} {v.get('unit', '')}".strip() for v in values)
+
+
+def diff_cases(before: dict[str, Any], after: dict[str, Any]) -> list[dict[str, str]]:
+    """Field-by-field changes as {label, before, after} with readable text."""
+    changes: list[dict[str, str]] = []
+    for f, label in FIELD_LABELS.items():
+        if (before.get(f) or "") != (after.get(f) or ""):
+            changes.append({"label": label, "before": before.get(f) or "", "after": after.get(f) or ""})
+    bq = {q["n"]: q for q in before.get("questions", [])}
+    aq = {q["n"]: q for q in after.get("questions", [])}
+    for n in sorted(set(bq) | set(aq)):
+        b, a = bq.get(n, {}), aq.get(n, {})
+        for key, label in QUESTION_LABELS.items():
+            bv, av = b.get(key), a.get(key)
+            if key == "criteria":
+                bv, av = _criteria_text(bv), _criteria_text(av)
+            elif key == "expected":
+                bv, av = _expected_text(bv), _expected_text(av)
+            else:
+                bv, av = bv or "", av or ""
+            if bv != av:
+                changes.append({"label": f"Q{n} {label}", "before": str(bv), "after": str(av)})
+    return changes
+
+
+def change_summary(changes: list[dict[str, str]]) -> str:
+    return ", ".join(c["label"] for c in changes)

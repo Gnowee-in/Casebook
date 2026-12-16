@@ -1,0 +1,178 @@
+{% extends "layouts/app.html" %}
+{% import "components/ui.html" as ui %}
+{% block title %}Edit case · {{ case.company }}{% endblock %}
+{% block content %}
+{% set back = "/admin/subjects/" ~ subject.code ~ "?day=" ~ day.n ~ "&case=" ~ case.idx %}
+<form id="case-form" hx-post="/admin/cases/{{ case.id }}" hx-target="#main" hx-select="#main" hx-swap="outerHTML" hx-disabled-elt="find button[type=submit]" class="flex flex-col gap-6">
+{{ csrf_input }}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex min-w-0 flex-col gap-1.5">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap gap-1.5 text-[13px] text-zinc-500">
+      <a href="/admin/subjects/{{ subject.code }}" class="hover:text-zinc-900">{{ subject.label }}</a><span>/</span>
+      <a href="/admin/subjects/{{ subject.code }}?day={{ day.n }}" class="hover:text-zinc-900">Day {{ day.n }}</a><span>/</span>
+      <span class="text-zinc-900">Case {{ pos + 1 }} of {{ siblings|length }}</span>
+    </nav>
+    <h1 class="text-[22px] font-semibold tracking-tight md:text-2xl">{{ case.company }} · {{ case.title }}</h1>
+    <div class="flex flex-wrap gap-1.5">
+      {% if case.origin == "casebook" %}<span class="badge badge-blue">From your casebook</span>{% else %}{{ ui.status_badge(case.status) }}{% endif %}
+      <span class="badge badge-outline">{{ day_type_label(day.day_type) }} day</span>
+      <span class="badge badge-outline">{{ case.questions|length }} questions · {{ case.total_marks }} marks</span>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    {% if prev_case %}<a href="/admin/cases/{{ prev_case.id }}" class="btn btn-outline btn-icon" aria-label="Previous case">{{ icon("chevron-left") }}</a>{% else %}<span class="btn btn-outline btn-icon opacity-40" aria-hidden="true">{{ icon("chevron-left") }}</span>{% endif %}
+    {% if next_case %}<a href="/admin/cases/{{ next_case.id }}" class="btn btn-outline btn-icon" aria-label="Next case">{{ icon("chevron-right") }}</a>{% else %}<span class="btn btn-outline btn-icon opacity-40" aria-hidden="true">{{ icon("chevron-right") }}</span>{% endif %}
+    <a href="{{ back }}" class="btn btn-ghost">Done</a>
+    <button type="submit" class="btn btn-primary">Save case</button>
+  </div>
+</div>
+
+<div class="flex flex-wrap items-start gap-5">
+  <div class="flex min-w-0 flex-[2_1_520px] flex-col gap-4">
+    <section class="card flex flex-col gap-3.5 p-4 md:p-5">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="company" class="label">Company</label>
+          <input id="company" name="company" value="{{ d.company }}" class="input {{ 'border-red-500' if errors.company }}">
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="industry" class="label">Industry</label>
+          <input id="industry" name="industry" value="{{ d.industry }}" class="input">
+        </div>
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="title" class="label">Title</label>
+          <input id="title" name="title" value="{{ d.title }}" class="input {{ 'border-red-500' if errors.title }}">
+        </div>
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="hook" class="label">One line students see when choosing</label>
+          <input id="hook" name="hook" value="{{ d.hook }}" class="input">
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="bg" class="label">Real company background</label>
+        <textarea id="bg" name="background" rows="3" class="textarea">{{ d.background }}</textarea>
+        <div class="flex items-center gap-2 text-[13px] text-zinc-500"><span>Source:</span><input aria-label="Source" name="source" value="{{ d.source }}" class="input input-sm min-w-0 flex-1"></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="sit" class="label">Classroom situation</label>
+        <textarea id="sit" name="situation" rows="5" class="textarea {{ 'border-red-500' if errors.situation }}">{{ d.situation }}</textarea>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="task" class="label">Task for students</label>
+        <input id="task" name="task" value="{{ d.task }}" class="input">
+      </div>
+    </section>
+
+    <section class="card overflow-hidden p-0">
+      <div class="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-3.5 md:px-5">
+        <h2 class="text-sm font-semibold">Questions and marking guide</h2>
+        <span class="text-[13px] text-zinc-500">Total {{ case.total_marks }} marks</span>
+      </div>
+      {% for q in d.questions %}
+      {% set n = q.n %}
+      {% set err = errors.get("q" ~ n) %}
+      {% set mark = changed.get(n) %}
+      <details class="group border-b border-zinc-200 last:border-b-0 open:bg-[#fcfcfd]" {{ "open" if err or mark }}>
+        <summary class="flex cursor-pointer list-none items-start gap-3 px-4 py-3.5 md:px-5 [&::-webkit-details-marker]:hidden">
+          <span class="pt-0.5 font-mono text-[13px] text-zinc-500">Q{{ n }}</span>
+          <span class="flex-1 text-sm leading-normal">{{ q.text }}</span>
+          {% if mark %}<span class="badge badge-blue flex-none">{{ mark }}</span>{% endif %}
+          <span class="badge {{ 'badge-blue' if q.type == 'calculation' else 'badge-outline' }} flex-none">{{ q.type|capitalize }} · {{ q.marks }}</span>
+          <span class="flex-none pt-0.5 text-zinc-400 transition-transform group-open:rotate-180">{{ icon("chevron-down", 16) }}</span>
+        </summary>
+        <div class="flex flex-col gap-3.5 px-4 pb-4 md:pl-14 md:pr-5">
+          {% if err %}<div class="alert alert-error">{{ icon("x-circle") }}<span>{{ err }}</span></div>{% endif %}
+          <div class="flex flex-wrap items-start gap-3">
+            <textarea aria-label="Question {{ n }}" name="q{{ n }}_text" rows="3" class="textarea min-w-0 flex-[1_1_280px]">{{ q.text }}</textarea>
+            <select aria-label="Question {{ n }} type" name="q{{ n }}_type" class="select w-auto flex-none">
+              <option value="open" {{ "selected" if q.type == "open" }}>Open</option>
+              <option value="calculation" {{ "selected" if q.type == "calculation" }}>Calculation</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="q{{ n }}_answer" class="text-[13px] font-medium text-zinc-600">Suggested answer</label>
+            <textarea id="q{{ n }}_answer" name="q{{ n }}_answer" rows="3" class="textarea">{{ q.suggested_answer }}</textarea>
+          </div>
+          <fieldset class="flex flex-col gap-1.5">
+            <legend class="mb-1.5 text-[13px] font-medium text-zinc-600">Marks <span class="font-normal text-zinc-500">(must add up to {{ q.marks }})</span></legend>
+            {% for i in range(criteria_rows) %}
+            {% set c = q.criteria[i] if i < q.criteria|length else {} %}
+            <div class="flex gap-2">
+              <input aria-label="Criterion {{ i + 1 }}" name="q{{ n }}_c{{ i }}_label" value="{{ c.get('label', '') }}" placeholder="{{ 'Add a criterion' if not c }}" class="input input-sm min-w-0 flex-1">
+              <input aria-label="Marks for criterion {{ i + 1 }}" name="q{{ n }}_c{{ i }}_marks" value="{{ c.get('marks', '') }}" inputmode="numeric" class="input input-sm w-16 text-center">
+              <input type="hidden" name="q{{ n }}_c{{ i }}_kind" value="{{ c.get('kind', 'other') }}">
+            </div>
+            {% endfor %}
+          </fieldset>
+          {% if q.type == "calculation" %}
+          {% set ev = (q.expected or {}).get("values", []) %}
+          <fieldset class="flex flex-col gap-1.5">
+            <legend class="mb-1.5 flex items-center gap-1.5 text-[13px] font-medium text-green-700">{{ icon("calculator", 14) }}Numbers checked in code</legend>
+            {% for i in range(expected_rows) %}
+            {% set e = ev[i] if i < ev|length else {} %}
+            <div class="flex flex-wrap gap-2">
+              <input aria-label="What number {{ i + 1 }} is" name="q{{ n }}_e{{ i }}_label" value="{{ e.get('label', '') }}" placeholder="{{ 'e.g. Bonus' if not e }}" class="input input-sm min-w-0 flex-[2_1_140px]">
+              <input aria-label="Value {{ i + 1 }}" name="q{{ n }}_e{{ i }}_value" value="{{ e.get('value', '') }}" placeholder="8900" class="input input-sm min-w-0 flex-[1_1_80px]">
+              <input aria-label="Unit {{ i + 1 }}" name="q{{ n }}_e{{ i }}_unit" value="{{ e.get('unit', '') }}" placeholder="Rs, %, points" class="input input-sm w-24">
+              <input aria-label="Allowed difference {{ i + 1 }}" name="q{{ n }}_e{{ i }}_tol" value="{{ e.get('tolerance', '') }}" placeholder="±" class="input input-sm w-16">
+            </div>
+            {% endfor %}
+          </fieldset>
+          {% else %}
+          {% for i in range(expected_rows) %}{% set e = ((q.expected or {}).get("values", []))[i] if i < ((q.expected or {}).get("values", []))|length else {} %}{% if e %}<input type="hidden" name="q{{ n }}_e{{ i }}_label" value="{{ e.label }}"><input type="hidden" name="q{{ n }}_e{{ i }}_value" value="{{ e.value }}"><input type="hidden" name="q{{ n }}_e{{ i }}_unit" value="{{ e.unit }}"><input type="hidden" name="q{{ n }}_e{{ i }}_tol" value="{{ e.tolerance }}">{% endif %}{% endfor %}
+          {% endif %}
+        </div>
+      </details>
+      {% endfor %}
+    </section>
+
+    <section class="card flex flex-col gap-2 p-4 md:p-5">
+      <label for="note" class="label">How the AI marks this case</label>
+      <textarea id="note" name="marking_note" rows="3" class="textarea">{{ d.marking_note }}</textarea>
+      <p class="hint">Shown to you on the subject page and to students as “How you’ll be marked”.</p>
+    </section>
+  </div>
+
+  <aside aria-label="Ask AI" class="card flex min-w-0 flex-[1_1_320px] flex-col overflow-hidden p-0 lg:sticky lg:top-6">
+    <div class="flex flex-col gap-0.5 border-b border-zinc-200 px-4 py-3.5">
+      <span class="flex items-center gap-2 text-sm font-semibold">{{ icon("sparkle", 16) }}Ask AI</span>
+      <span class="text-xs text-zinc-500">Changes this case. Saved rules change future cases.</span>
+    </div>
+    <div class="flex max-h-[560px] flex-col gap-3.5 overflow-y-auto p-4" id="chat-log">
+      {% if not messages %}
+      <p class="text-[13px] text-zinc-500">Ask for a change in plain words, for example “Make Q3 a calculation about bonus cost”. Save your own edits first: the AI works on the saved case.</p>
+      {% endif %}
+      {% for m in messages %}
+      {% if m.role == "user" %}
+      <div class="max-w-[85%] self-end rounded-xl rounded-br-sm bg-zinc-900 px-3 py-2.5 text-sm leading-normal text-zinc-50">{{ m.content }}</div>
+      {% else %}
+      <div class="max-w-[90%] self-start rounded-xl rounded-bl-sm bg-zinc-100 px-3 py-2.5 text-sm leading-normal">{{ m.content }}</div>
+      {% set r = rules.get(m.rule_id) %}
+      {% if r %}{% include "admin/partials/rule_card.html" %}{% endif %}
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="mt-auto flex flex-col gap-2.5 border-t border-zinc-200 p-3">
+      <div class="flex flex-wrap gap-1.5">
+        {% for chip in ["Shorter background", "Use an Indian company", "Add a calculation question", "Rewrite Q2"] %}
+        <button type="button" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-600 hover:bg-zinc-50" onclick="var t=document.getElementById('chat-message'); t.value=this.textContent; t.focus()">{{ chip }}</button>
+        {% endfor %}
+      </div>
+      <div class="flex items-end gap-2">
+        <textarea id="chat-message" aria-label="Message" name="message" rows="2" placeholder="Ask AI to change this case…" class="textarea min-w-0 flex-1 resize-none" {{ "disabled" if not ai_enabled }}
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();document.getElementById('chat-send').click()}"></textarea>
+        <button type="button" id="chat-send" class="btn btn-primary btn-icon flex-none" aria-label="Send" {{ "disabled" if not ai_enabled }}
+          hx-post="/admin/cases/{{ case.id }}/chat" hx-include="#chat-message" hx-target="#main" hx-select="#main" hx-swap="outerHTML"
+          hx-disabled-elt="this, #chat-message" hx-indicator="#chat-wait">{{ icon("send", 16) }}</button>
+      </div>
+      <p id="chat-wait" class="htmx-indicator flex items-center gap-2 text-[13px] text-zinc-500">{{ icon("loader", 14) }}Changing the case. This takes a few seconds.</p>
+      {% if not ai_enabled %}{{ ui.ai_off_note() }}{% endif %}
+    </div>
+  </aside>
+</div>
+</form>
+
+{% if suggest_revision %}
+<div hx-post="/admin/cases/{{ case.id }}/revisions/{{ suggest_revision }}/suggest" hx-trigger="load" hx-target="#modal" hx-swap="innerHTML"></div>
+{% endif %}
+{% endblock %}

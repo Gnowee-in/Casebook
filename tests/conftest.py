@@ -49,3 +49,40 @@ def seeded():
     with session_scope() as db:
         seed.run(db)
     return True
+
+
+def _csrf(html: str) -> str:
+    import re
+
+    m = re.search(r'name="csrf_token" value="([^"]+)"', html)
+    return m.group(1) if m else ""
+
+
+@pytest.fixture(scope="session")
+def admin_client(seeded):
+    from fastapi.testclient import TestClient
+
+    from casebook.main import app
+
+    with TestClient(app) as client:
+        token = _csrf(client.get("/login").text)
+        r = client.post("/login", data={"email": "admin@casebook.local", "password": "admin12345", "role": "admin",
+                                        "csrf_token": token}, follow_redirects=False)
+        assert r.status_code == 303
+        client.headers["X-CSRF-Token"] = _csrf(client.get("/admin/rules").text)
+        yield client
+
+
+@pytest.fixture(scope="session")
+def student_client(seeded):
+    from fastapi.testclient import TestClient
+
+    from casebook.main import app
+
+    with TestClient(app) as client:
+        token = _csrf(client.get("/login").text)
+        r = client.post("/login", data={"email": "neha.pillai@casebook.local", "password": "student123",
+                                        "role": "student", "csrf_token": token}, follow_redirects=False)
+        assert r.status_code == 303
+        client.headers["X-CSRF-Token"] = _csrf(client.get("/student").text)
+        yield client

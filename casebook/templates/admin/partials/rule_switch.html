@@ -1,0 +1,2 @@
+<button type="button" role="switch" aria-checked="{{ 'true' if r.active else 'false' }}" aria-label="Use this rule" class="switch"
+  hx-post="/admin/rules/{{ r.id }}/toggle" hx-swap="outerHTML"></button>

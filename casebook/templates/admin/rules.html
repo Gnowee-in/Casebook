@@ -2,6 +2,56 @@
 {% import "components/ui.html" as ui %}
 {% block title %}AI rules{% endblock %}
 {% block content %}
-{{ ui.page_header("AI rules") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+{% call ui.page_header("AI rules", subtitle="What the AI follows when it writes cases and when it marks answers. If two rules clash, the narrower one wins: one subject beats a day type, and both beat all subjects.") %}
+<button type="button" class="btn btn-primary" hx-get="/admin/rules/new" hx-target="#modal">{{ icon("plus") }}Add rule</button>
+{% endcall %}
+
+{% for r in pending %}
+<form class="flex flex-col gap-3 rounded-xl border border-blue-200 bg-blue-50/60 p-4 md:flex-row md:items-center md:p-5" hx-post="/admin/rules/{{ r.id }}/accept">
+  {{ csrf_input }}<input type="hidden" name="close" value="1">
+  <span class="flex size-8 flex-none items-center justify-center rounded-full bg-white text-blue-700">{{ icon("sparkle", 16) }}</span>
+  <div class="flex min-w-0 flex-1 flex-col gap-1">
+    <span class="text-[13px] text-blue-800">Suggested {{ r.kind }} rule · from {{ r.source_label|replace("Your ", "your ")|replace("AI chat", "your AI chat") }}</span>
+    <span class="text-sm font-medium">{{ r.text }}</span>
+  </div>
+  <select name="scope" aria-label="Applies to" class="select h-9 w-full text-[13px] md:w-56">
+    {% for value, text in options_for(r) %}<option value="{{ value }}" {{ "selected" if value == scope_value(r) }}>{{ text }}</option>{% endfor %}
+  </select>
+  <div class="flex flex-none gap-2">
+    <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/rules/{{ r.id }}/discard" hx-vals='{"close": "1"}'>Dismiss</button>
+    <button class="btn btn-primary btn-sm">Save rule</button>
+  </div>
+</form>
+{% endfor %}
+
+{% for title, sub, items, kind in [("Writing rules", "Used when cases are written", writing, "writing"), ("Marking rules", "Used when answers are marked", marking, "marking")] %}
+<section class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-base font-semibold">{{ title }}</h2>
+    <span class="text-[13px] text-zinc-500">{{ sub }} · {{ items | selectattr("active") | list | length }} of {{ items|length }} on</span>
+  </div>
+  {% if items %}
+  <div class="table-wrap">
+    <table class="table min-w-[680px]">
+      <thead><tr><th scope="col" class="w-[46%]">Rule</th><th scope="col">Applies to</th><th scope="col">Came from</th><th scope="col" class="w-16">On</th><th scope="col" class="w-12"><span class="sr-only">Edit</span></th></tr></thead>
+      <tbody>
+        {% for r in items %}
+        <tr class="{{ 'text-zinc-400' if not r.active }}">
+          <td class="{{ 'text-zinc-400' if not r.active }}">{{ r.text }}</td>
+          <td class="text-[13px] text-zinc-600">{{ scope_label(r) }}</td>
+          <td class="text-[13px] text-zinc-500">{{ r.source_label or "Written by you" }} · {{ (r.decided_at or r.created_at) | date("%-d %b") }}</td>
+          <td>{% include "admin/partials/rule_switch.html" %}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Edit rule" hx-get="/admin/rules/{{ r.id }}/edit" hx-target="#modal">{{ icon("pencil", 14) }}</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  {% call ui.empty("No " ~ title|lower ~ " yet", "Rules come from your edits, your AI chats and your mark changes. You can also add one yourself.", "rules") %}
+  <button type="button" class="btn btn-outline btn-sm" hx-get="/admin/rules/new?kind={{ kind }}" hx-target="#modal">{{ icon("plus", 14) }}Add a {{ kind }} rule</button>
+  {% endcall %}
+  {% endif %}
+</section>
+{% endfor %}
 {% endblock %}

@@ -1,0 +1,37 @@
+{% import "components/ui.html" as ui %}
+{% call ui.dialog("Save this as a rule?", "You edited " ~ (change.label.split(" ")[0] if change.label.startswith("Q") else change.label|lower) ~ " of " ~ case.company ~ " · Day " ~ case.day.n ~ " by hand. Here’s the rule the AI took from it.", wide=True) %}
+{% if change.before or change.after %}
+<div class="flex flex-col gap-1 rounded-lg border border-zinc-200 p-3 font-mono text-[13px] leading-relaxed">
+  {% if change.before %}<p class="rounded bg-red-50 px-2 py-1 text-red-800">− {{ change.before }}</p>{% endif %}
+  <p class="rounded bg-green-50 px-2 py-1 text-green-800">+ {{ change.after }}</p>
+</div>
+{% endif %}
+<form hx-post="/admin/rules/{{ rule.id }}/accept" class="flex flex-col gap-4">
+  {{ csrf_input }}
+  <input type="hidden" name="close" value="1">
+  <div class="flex flex-col gap-2">
+    <label for="rule-text" class="label">Rule</label>
+    <textarea id="rule-text" name="text" rows="2" class="textarea">{{ rule.text }}</textarea>
+  </div>
+  <div class="flex flex-wrap items-end gap-4">
+    <fieldset class="flex flex-col gap-2">
+      <legend class="label mb-2">Used when</legend>
+      <div class="segmented inline-flex rounded-lg bg-zinc-100 p-1">
+        {% for value, text in [("writing", "Writing rule"), ("marking", "Marking rule")] %}
+        <label class="segment relative px-3"><input type="radio" name="kind" value="{{ value }}" class="absolute inset-0 cursor-pointer opacity-0" {{ "checked" if rule.kind == value }}>{{ text }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="flex min-w-[220px] flex-1 flex-col gap-2">
+      <label for="rule-scope" class="label">Applies to</label>
+      <select id="rule-scope" name="scope" class="select">
+        {% for value, text in scope_options %}<option value="{{ value }}" {{ "selected" if value == scope_value(rule) }}>{{ text }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-outline" hx-post="/admin/rules/{{ rule.id }}/discard" hx-vals='{"close": "1"}'>Discard</button>
+    <button class="btn btn-primary">Save rule</button>
+  </div>
+</form>
+{% endcall %}

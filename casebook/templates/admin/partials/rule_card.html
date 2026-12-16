@@ -1,0 +1,21 @@
+{# A suggested rule with scope and Save / Not now. Needs: r (Rule), scope_options, scope_value. #}
+<div id="rule-card-{{ r.id }}" class="flex flex-col gap-2.5 rounded-[10px] border border-zinc-200 bg-white p-3.5">
+  <span class="flex items-center gap-1.5 text-xs font-medium tracking-wide text-zinc-500 uppercase">{{ icon("sparkle", 13) }}Suggested {{ r.kind }} rule</span>
+  <span class="text-sm leading-snug font-medium">{{ r.text }}</span>
+  {% if r.status == "pending" %}
+  <div class="flex flex-col gap-1.5">
+    <label for="scope-{{ r.id }}" class="text-xs text-zinc-500">Applies to</label>
+    <select id="scope-{{ r.id }}" name="scope" class="select h-9 text-[13px]">
+      {% for value, text in scope_options %}<option value="{{ value }}" {{ "selected" if value == scope_value(r) }}>{{ text }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="flex gap-2">
+    <button type="button" class="btn btn-primary btn-sm" hx-post="/admin/rules/{{ r.id }}/accept" hx-include="#scope-{{ r.id }}" hx-params="scope" hx-target="#rule-card-{{ r.id }}" hx-swap="outerHTML">Save rule</button>
+    <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/rules/{{ r.id }}/discard" hx-params="none" hx-target="#rule-card-{{ r.id }}" hx-swap="outerHTML">Not now</button>
+  </div>
+  {% elif r.status == "accepted" %}
+  <span class="flex items-center gap-1.5 text-[13px] text-green-700">{{ icon("check-circle", 14) }}Saved · used from the next {{ "case written" if r.kind == "writing" else "answer marked" }}</span>
+  {% else %}
+  <span class="text-[13px] text-zinc-500">Not saved.</span>
+  {% endif %}
+</div>

@@ -131,9 +131,33 @@ def ensure_casebook(db: Session, course: Course) -> None:
     db.flush()
 
 
+DEMO_RULES = [
+    ("writing", "all", None, "Use Indian companies when a reliable public source exists."),
+    ("writing", "all", None, "Write amounts in ₹ using lakh and crore."),
+    ("writing", "day_type", "practical", "On practical days, ask for the full document (letter, checklist, calendar), "
+                                         "not questions about it."),
+    ("marking", "all", None, "Don't take marks off for spelling or grammar unless the meaning is unclear."),
+    ("marking", "day_type", "seminar", "On seminar days, mark the proposal's reasoning, not presentation style."),
+]
+
+
+def ensure_rules(db: Session) -> None:
+    from casebook.models import Rule
+    from casebook.services.rules import bump_version
+
+    if db.scalar(select(Rule.id).limit(1)):
+        return
+    for kind, scope, ref, text in DEMO_RULES:
+        db.add(Rule(text=text, kind=kind, scope=scope, scope_ref=ref, source="manual", source_label="Written by you",
+                    status="accepted", active=True, decided_at=utcnow()))
+    db.flush()
+    bump_version(db, "Starter rules")
+
+
 def run(db: Session) -> None:
     course = get_course(db)
     ensure_admin(db)
     ensure_demo_students(db)
     ensure_syllabus(db, course)
     ensure_casebook(db, course)
+    ensure_rules(db)
