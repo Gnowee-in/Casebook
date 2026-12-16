@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="flex min-h-screen flex-wrap">
+  <div class="flex flex-[1_1_480px] flex-col justify-between gap-6 bg-zinc-900 p-6 text-zinc-50 md:gap-12 md:p-10">
+    <div class="flex items-center gap-2.5 text-base font-semibold">
+      <span class="flex size-8 items-center justify-center rounded-lg bg-zinc-50 text-zinc-900">{{ icon("logo", 18) }}</span>
+      <span>Casebook</span>
+    </div>
+    <div class="flex max-w-[520px] flex-col gap-5">
+      <p class="text-sm text-zinc-400">PG Diploma in Human Resource Management</p>
+      <h1 class="text-[26px] leading-tight font-semibold tracking-tight md:text-[40px]">Today's subject, real company cases, and marks your teacher confirms.</h1>
+      <ul class="hidden flex-col gap-3 text-[15px] text-zinc-300 md:flex">
+        <li class="flex items-center gap-2.5">{{ icon("check") }}One subject a day, straight from the syllabus</li>
+        <li class="flex items-center gap-2.5">{{ icon("check") }}Up to 10 cases a day. Pick the one you like</li>
+        <li class="flex items-center gap-2.5">{{ icon("check") }}Feedback on every question, not just a total</li>
+      </ul>
+    </div>
+    <p class="hidden text-[13px] text-zinc-400 md:block">Casebook · PGD HRM</p>
+  </div>
+
+  <div class="flex flex-[999_1_560px] items-center justify-center px-6 py-12">
+    <form method="post" action="/login" class="group flex w-full max-w-[380px] flex-col gap-6">
+      {{ csrf_input }}
+      <div class="flex flex-col gap-1.5">
+        <h2 class="text-2xl font-semibold tracking-tight">Sign in</h2>
+        <p class="text-sm text-zinc-500">Use the email your institute gave you.</p>
+      </div>
+
+      <fieldset class="flex flex-col gap-3">
+        <legend class="sr-only">I am signing in as</legend>
+        <div class="grid grid-cols-2 gap-1 rounded-[10px] bg-zinc-100 p-1">
+          <label class="segment">
+            <input class="sr-only" type="radio" name="role" value="student" id="role-student" {% if role != "admin" %}checked{% endif %}>Student
+          </label>
+          <label class="segment">
+            <input class="sr-only" type="radio" name="role" value="admin" id="role-admin" {% if role == "admin" %}checked{% endif %}>Admin
+          </label>
+        </div>
+        <p class="text-[13px] text-zinc-500 group-has-[#role-admin:checked]:hidden">See today's subject, pick a case and submit your answer.</p>
+        <p class="hidden text-[13px] text-zinc-500 group-has-[#role-admin:checked]:block">Review cases, manage rules and confirm marks.</p>
+      </fieldset>
+
+      {% if error %}
+      <div class="alert alert-error" role="alert">{{ icon("alert") }}<span>{{ error }}</span></div>
+      {% endif %}
+
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
+          <label for="email" class="label">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required class="input" value="{{ email or '' }}" placeholder="you@yourschool.edu">
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex items-baseline justify-between">
+            <label for="password" class="label">Password</label>
+            <details class="relative text-[13px]">
+              <summary class="cursor-pointer list-none underline underline-offset-3">Forgot password?</summary>
+              <p class="absolute right-0 z-10 mt-2 w-60 rounded-lg border border-zinc-200 bg-white p-3 text-zinc-600 shadow-md">Ask your admin to reset it. They can send you a new invite.</p>
+            </details>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="current-password" required class="input">
+        </div>
+        <button type="submit" class="btn btn-primary h-11 w-full">Sign in</button>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-zinc-400">
+        <span class="h-px flex-1 bg-zinc-200"></span><span>NO ACCOUNT?</span><span class="h-px flex-1 bg-zinc-200"></span>
+      </div>
+      <p class="text-center text-[13px] leading-normal text-zinc-500">Student accounts are created by your institute's admin. Ask them to add you to the batch.</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

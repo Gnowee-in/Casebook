@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ status }}{% endblock %}
+{% block body %}
+<main class="flex min-h-screen items-center justify-center p-6">
+  <div class="flex max-w-md flex-col items-center gap-3 text-center">
+    <span class="text-sm text-zinc-500">Error {{ status }}</span>
+    <h1 class="text-2xl font-semibold tracking-tight">{{ message }}</h1>
+    <a class="btn btn-outline mt-2" href="/">Back to Casebook</a>
+  </div>
+</main>
+{% endblock %}

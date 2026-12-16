@@ -1,0 +1,61 @@
+"""FastAPI app: middleware, static files, routers and the job worker."""
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import HTTPException
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
+
+from casebook.auth import AuthRedirect
+from casebook.config import settings
+from casebook.db import init_db
+from casebook.routers import auth
+from casebook.web import BASE_DIR, is_htmx, render
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Casebook", lifespan=lifespan, docs_url=None, redoc_url=None)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.secret_key,
+    session_cookie="casebook_session",
+    same_site="lax",
+    max_age=14 * 24 * 3600,
+    https_only=settings.base_url.startswith("https"),
+)
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+app.include_router(auth.router)
+
+
+@app.exception_handler(AuthRedirect)
+async def _auth_redirect(request: Request, exc: AuthRedirect) -> Response:
+    if is_htmx(request):
+        return Response(status_code=200, headers={"HX-Redirect": exc.url})
+    return RedirectResponse(exc.url, status_code=303)
+
+
+@app.exception_handler(HTTPException)
+async def _http_error(request: Request, exc: HTTPException) -> Response:
+    message = exc.detail if isinstance(exc.detail, str) else "Something went wrong."
+    if is_htmx(request):
+        import json
+
+        return HTMLResponse(
+            "",
+            status_code=exc.status_code,
+            headers={"HX-Trigger": json.dumps({"toast": {"message": message, "kind": "error"}})},
+        )
+    return render(
+        request,
+        "error.html",
+        {"status": exc.status_code, "message": message},
+        status_code=exc.status_code,
+    )
