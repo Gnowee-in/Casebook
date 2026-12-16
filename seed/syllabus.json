@@ -1,0 +1,1834 @@
+{
+  "course_name": "Post Graduate Diploma in Human Resource Management",
+  "total_hours": 480,
+  "ceus": 48.0,
+  "subjects": [
+    {
+      "code": "2.1",
+      "title": "Organizational Behaviour",
+      "order": 1,
+      "duration_hours": 50,
+      "session_hours": 2,
+      "ceus": 5.0,
+      "description": "Build better relationships by achieving human objectives, organizational objectives, and social objectives.",
+      "learning_outcome": "Learners are able to identify personal dimensions of personality, job satisfaction, motivation and learning.",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Organizational Behavior - Dr. Dur Khan",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Evolution of Management Thought: Industrial Revolution, Scientific Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Human Relations/ Behavioral Movement",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Principles of Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Introduction to OB: Levels of OB, Contributing Disciplines to OB",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Personality and Theories",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Role of Personality in OB: Practical Activity - Personality Test",
+          "day_type": "practical",
+          "links": [
+            "https://www.youtube.com/watch?v=aEZ3GRGvozg"
+          ]
+        },
+        {
+          "n": 7,
+          "topic": "Perception: Process, Perceptual Biases",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Perception and Decision Making",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Attitudes: Components and Work-Related Attitudes",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Values and types of Values",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Motivation: Theories - Early Theories",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Contemporary Theories",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Job Characteristics Model (JCM)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Leadership: Difference between Leadership and Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Types of Leadership",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Organizational Structure, Design and Mitzberg’s Organizational Configuration",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Organizational Culture and Characteristics",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Types of Culture",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Group and Group Dynamics, Stages of Group Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Conflict and Conflict Management: Role play on conflict management",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 21,
+          "topic": "Organizational Change, Resistance to Change",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 22,
+          "topic": "John Kotters’s 8 step process for Organizational Change",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 23,
+          "topic": "Organizational Development (OD), Practical Activity: Discuss and find out new trends in OD strategies",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 24,
+          "topic": "Seminar",
+          "day_type": "seminar",
+          "links": []
+        },
+        {
+          "n": 25,
+          "topic": "Assessment",
+          "day_type": "assessment",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.2",
+      "title": "Recruitment and Selection",
+      "order": 2,
+      "duration_hours": 50,
+      "session_hours": 2,
+      "ceus": 5.0,
+      "description": "The recruitment is the process of searching the candidates for employment and stimulating them to apply for jobs in the organization Whereas selection involves the series of steps by which the candidates are screened for choosing the most suitable persons for vacant posts.",
+      "learning_outcome": "Learners are able to employ the skills and knowledge needed to conduct full and fair recruitment and selection",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Recruitment and Selection - Dr Dur Khan",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Introduction to Recruitment and Selection",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Process of Recruitment and Selection",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Difference between Recruitment & Selection",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Human Resource Planning (HRP)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Job Design",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Job Analysis",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Sources of Recruitment - Internal and External Recruitment",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Sourcing Methods",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Sourcing Strategies",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Steps and techniques in Screening and Selection",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Methods of Interview",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Types of Interviews",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Selection Process: Practical Activity -prepare an offer letter",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Background Investigation: Role play on background investigation",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Onboarding Checklist – Practical Activity: prepare an onboarding check list",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Induction and Placement Practical Activity: Role play on onboarding and induction",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Organization’s Socialization efforts and tactics for new employees",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Van Maanen and Schein Model – 1979",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Jone's Model Employee adjustment Role clarity",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Self-Efficacy Social Acceptance",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 21,
+          "topic": "Executive Onboarding- Practical Activity -prepare an appointment letter",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 22,
+          "topic": "Case Study",
+          "day_type": "case_study",
+          "links": []
+        },
+        {
+          "n": 23,
+          "topic": "Revision",
+          "day_type": "revision",
+          "links": []
+        },
+        {
+          "n": 24,
+          "topic": "Seminar",
+          "day_type": "seminar",
+          "links": []
+        },
+        {
+          "n": 25,
+          "topic": "Assessment 1",
+          "day_type": "assessment",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.3",
+      "title": "Modern HR practices in Hiring",
+      "order": 3,
+      "duration_hours": 40,
+      "session_hours": 2,
+      "ceus": 4.0,
+      "description": "The recruitment is the process of searching the candidates for employment and stimulating them to apply for jobs in the organization Whereas selection involves the series of steps by which the candidates are screened for choosing the most suitable persons for vacant posts.",
+      "learning_outcome": "Learners are able to employ the skills and knowledge needed to conduct full and fair recruitment and selection",
+      "assessment_text": "Formative:\n4. Two (2) Assignment (20 Marks)\n5. One (1) Seminar (15 Marks)\n6. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Recruitment and Selection - Dr Dur Khan",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Practical Activity – Job posting on Online job portals",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Personnel Psychology",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Diversity and Inclusion",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "RPO and its benefits",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Purple Squirrel Online Vetting",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Employer Branding",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Applicant Tracking System and its benefits",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Candidate Submittal",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Dismissal of Employment: practical activity – prepare a termination letter, relieving letter and experience certificate",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Discriminatory and Retaliatory Termination",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Alternatives to hiring Permanent Employees",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Employee Retention strategies – Practical Activity: Discuss and find out new trends in employee retention",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Employee Engagement – Practical Activity – Discuss and find out modern employee engagement activities",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Salary Negotiation – Practical Activity -Role play on salary negotiation",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Exit Interview – Role play on exit interview",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Current Trends in Recruitment and Selection Strategies",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Job Description of HR Recruiter",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Case Study",
+          "day_type": "case_study",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Role Play on conducting HR Interviews",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Mock Interview",
+          "day_type": "mock",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.4",
+      "title": "Training and Development",
+      "order": 4,
+      "duration_hours": 40,
+      "session_hours": 2,
+      "ceus": 4.0,
+      "description": "Training and development describe the formal, ongoing efforts that are made within organizations to improve the performance and self-fulfillment of their employees through a variety of educational methods and programs.",
+      "learning_outcome": "Learners are able to explain the role of training and development in human resources management. Learners can assess, design, access and implement various methods, techniques and sources of training.",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Training and development - Dr Dur Khan",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Introduction and History of Training and Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Difference between Training and Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Need for Training and Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Benefits of Training and Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Types of training and development programs, Education and Training",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Introduction and The Strategic Training and Development Process",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "The Strategic Training of Employees Model (STEM)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "STEM Application Example",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Training Design, ADDIE Method",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Training Need Analysis, Benefits",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Levels of Analysis in TNA – Prepare a training need analysis for a company",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Techniques for Determining Specific Training Needs",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Training methods; - On the Job Training, Job Instructional Technique (JIT)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Coaching and mentoring",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Apprenticeships, Understudy, Internships",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Simulation (Video), Job Rotation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Off the job Training; Group Discussions & Tutorials, Role-Playing, Lectures",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Demonstrations, Games Case study, Outdoor Training, Team-Building Exercises",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Case Study -Role on different off the job training methods",
+          "day_type": "case_study",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Prepare a training calendar for a IT company.",
+          "day_type": "practical",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.5",
+      "title": "Advanced Concept in Training, Learning and Evaluation",
+      "order": 5,
+      "duration_hours": 40,
+      "session_hours": 2,
+      "ceus": 4.0,
+      "description": "Training and development describe the formal, ongoing efforts that are made within organizations to improve the performance and self-fulfillment of their employees through a variety of educational methods and programs.",
+      "learning_outcome": "Learners are able to explain the role of training and development in human resources management. Learners can assess, design, access and implement various methods, techniques and sources of training.",
+      "assessment_text": "Formative:\n4. Two (2) Assignment (20 Marks)\n5. One (1) Seminar (15 Marks)\n6. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Training and development - Dr Dur Khan",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Behavioral vs. Cognitive Approach to Training",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "The Kirkpatrick Evaluation Model",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Assessments for Training Evaluation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Summative assessments & Case study",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Before the Training",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "During the Training",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "After the Training",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Introduction to Learning, Theories of Learning - Behavioristic Theory of learning",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Classical Conditioning Theory",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Operant Conditioning Theory",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Social Learning Theories",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Kolb's Learning Cycles",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Kolb's Learning Styles and Educational Implications",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Adult Learning, Principles of Adult Learning",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Factors affecting learning",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Learned vs. Innate Knowledge",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Augmented Learning – Practical Activity – Debate on Augmented learning",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Role of HR in Training and Development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Seminar, assessment",
+          "day_type": "seminar",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.6",
+      "title": "Compensation and Reward Management",
+      "order": 6,
+      "duration_hours": 40,
+      "session_hours": 2,
+      "ceus": 4.0,
+      "description": "Compensation/salary and other monetary and non-monetary benefits passed on by a firm to its employees. Compensation and benefits is an important aspect of HRM as it helps to keep the workforce motivated. It helps give benefits to employees based on their performance and actions and brings the best out the employees at workplace.",
+      "learning_outcome": "Learners are able to identify and describe a variety of reward systems used to determine individual pay levels and identify and describe typical employee benefits components and systems",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Compensation Management - Rai Technology University",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Definition of Compensation and Rewards, Classification of Direct and Indirect Compensation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Objectives of Compensation, Compensation Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Principles of Compensation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Compensation Policy, Executive Compensation Policy",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Labor Market and its Characteristics",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Reservation Wage Levels, Efficiency Wage Levels",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Labor Market Relationships",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Labor Market Characteristics",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Labor Theory of Value",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Factors Influencing or determining Wage Rates",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Methods of Compensation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Wage levels",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Factors Influencing Wage and Salary Structure",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "A Sound Wage Policy",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Principles of Wages and Salary Administration",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Bare or Basic Minimum Wage, Fair Wage, Living Wage",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Money/Nominal and Real Wages",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Wage differentials - Personal Wage Differentials, Occupational Differentials and Sectoral Differentials",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Collective Bargaining, Productivity Bargaining",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Practical Activity – Prepare promotion letter and salary increment letter",
+          "day_type": "practical",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.7",
+      "title": "Strategic Reward and Incentive Management",
+      "order": 7,
+      "duration_hours": 40,
+      "session_hours": 2,
+      "ceus": 4.0,
+      "description": "Compensation/salary and other monetary and non-monetary benefits passed on by a firm to its employees. Compensation and benefits is an important aspect of HRM as it helps to keep the workforce motivated. It helps give benefits to employees based on their performance and actions and brings the best out the employees at workplace.",
+      "learning_outcome": "Learners are able to identify and describe a variety of reward systems used to determine individual pay levels and identify and describe typical employee benefits components and systems",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Compensation Management - Rai Technology University",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Rewards and Recognitions",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Aims of Reward Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Incentives: Monetary & non-monetary",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Guidelines for an effective Incentive Plans",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Incentive Plans for White Collar Workers/ Salesmen",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Incentives For Management Employees",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Time based and Output based Incentive Plan",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Types of Incentives",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "The concept of Performance - Linked Incentives (PLI)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Fringe Benefits – Practical Activity – Discuss and find out new trends in fringe benefits",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Perk and Perquisites",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Cafeteria Plan and Types",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Employee Stock Option Plan (ESOP) and Profit-Sharing Plans",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Reward Management as a Retention Strategy",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Role of HR in Reward Management System",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Latest Trends in Reward Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Case Study",
+          "day_type": "case_study",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Revision",
+          "day_type": "revision",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Seminar",
+          "day_type": "seminar",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Assessment",
+          "day_type": "assessment",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.8",
+      "title": "Labor Legislations",
+      "order": 8,
+      "duration_hours": 50,
+      "session_hours": 2,
+      "ceus": 5.0,
+      "description": "This module is aimed at developing an understanding of the Labor Laws and its distinctive features and impart knowledge of the various enactments.",
+      "learning_outcome": "Learners can: Discuss the establishment of ILO and International Labor Standards. Understand the nature of labor legislation. Analyze statutory and non-statutory welfare measures. Learn different statutes pertaining to labor and their welfare",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Labour Legislations - Lovely Professional University",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Introduction to Labour Legislations, Indian Constitution and Labour Laws",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Objectives of the Labour Legislations",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "The concept of Labour Welfare and Principles",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Statutory Welfare Schemes",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Non-statutory Welfare Facilities – Practical Activity – discuss and find out",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Labour Welfare Officers: Role and Responsibilities of Welfare Officer",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Origin and Establishment of International Labour Organization (ILO) and Objectives of ILO",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "International Labour Standards",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "The Workmen's Compensation Act, 1923",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Trade Union Act, 1926",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "The Payment of Wages Act, 1936",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Industrial Employment (standing order) Act, 1946",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Industrial Disputes Act, 1947",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "The concept of Domestic Enquiry and its Process",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Cause Notice – Practical Activity -Prepare a Warning Letter (Pink Slips), Charge Sheet, Show Cause Notice,",
+          "day_type": "practical",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Role Play on Domestic Enquiry",
+          "day_type": "role_play",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "The Factories Act, 1948",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "The Minimum Wages Act, 1948",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "The Employee State Insurance Act, 1948",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "The Employee’s Provident Fund and Miscellaneous Provision Act, 1952",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 21,
+          "topic": "The Maternity Benefit Act, 1961",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 22,
+          "topic": "The Payment of Bonus Act, 1965",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 23,
+          "topic": "The Payment of Gratuity Act, 1972",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 24,
+          "topic": "Seminar",
+          "day_type": "seminar",
+          "links": []
+        },
+        {
+          "n": 25,
+          "topic": "Assessment",
+          "day_type": "assessment",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.9",
+      "title": "Performance Management",
+      "order": 9,
+      "duration_hours": 50,
+      "session_hours": 2,
+      "ceus": 5.0,
+      "description": "Performance management is a system designed to identify the ways to achieve organizational goals through constant assessment and feedback leading to improvement of employee performance.",
+      "learning_outcome": "Learners can explain different methods of performance management and performance appraisal",
+      "assessment_text": "Formative:\n1. Two (2) Assignment (20 Marks)\n2. One (1) Seminar (15 Marks)\n3. Attendance %\n• 90% to 100%: 05 Marks\n• 80% to 90%: 04 Marks\n• 70% to 80%: 03 Marks\n• 60% to 70%: 02 Marks\n• 50% to 60%: 01 Marks\n• Less than 50: 0 Marks\nSummative:\nMCQ Exam (60 Marks)",
+      "assessment": [
+        {
+          "component": "2 assignments",
+          "marks": 20
+        },
+        {
+          "component": "Seminar",
+          "marks": 15
+        },
+        {
+          "component": "MCQ Exam",
+          "marks": 60
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "Performance management system - Payal Anand",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Introduction to Performance Management System: Introduction and Importance of Performance Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Overview of Performance Management Process",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Organizational Context in PMS: Organizational Structure, Core Values",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Implications of Structure and Values, Case Study",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Defining Performance: Defining Performance Measuring Performance and Developing Objectives",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Goals vs. Objectives, Goal Setting (MBO)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "A goals grid created for strategic planning (Nickols & Ledgerwood, 2006)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Job Analysis: Job Description and Job Specification",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Features of a strong Performance Management System",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Performance-based Compensation: Compensation strategies in Indian organizations; Public vs Private",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Benefits of Performance-based Compensation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Challenges of Performance-based Compensation, Individual vs. Team Performance",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Elements of Performance System: Performance Evaluation Parameters - In-role Performance, Contextual Performance, Extra-role Performance",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Measuring Extra - Role Performance: Organizational Citizenship Behaviors (OCB)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Organizational Citizenship Behaviors for Individuals (OCBI) and Organizational Citizenship Behaviors for Organizations (OCBO)",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Characteristics of an effective Performance Objectives: KRAs and KPIs",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Measuring Performance: Performance Appraisal Methods - Critical Incident Technique (CIT), Balance Scorecard",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Behaviorally Anchored Rating Scale (BARS), 360 Degree Appraisal",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Review and Feedback: Steps for conducting a Performance Appraisal Meeting",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Performance Improvement Plan",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 21,
+          "topic": "Current Trends in Performance Appraisal Systems",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 22,
+          "topic": "Role of HR in Performance Management",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 23,
+          "topic": "Case Study and Revision",
+          "day_type": "case_study",
+          "links": []
+        },
+        {
+          "n": 24,
+          "topic": "Seminar",
+          "day_type": "seminar",
+          "links": []
+        },
+        {
+          "n": 25,
+          "topic": "Assessment",
+          "day_type": "assessment",
+          "links": []
+        }
+      ]
+    },
+    {
+      "code": "2.10",
+      "title": "Corporate Communication and Business Etiquette",
+      "order": 10,
+      "duration_hours": 80,
+      "session_hours": 2,
+      "ceus": 8.0,
+      "description": "This module provides a comprehensive understanding of the principles and practices of effective corporate communication and business etiquette in professional settings. Participants will learn essential communication skills, strategies for building strong professional relationships, and the importance of adhering to proper business etiquette.",
+      "learning_outcome": "Learners will demonstrate the ability to effectively communicate and interact in professional settings, applying principles of corporate communication and business etiquette to build strong relationships, navigate diverse cultural contexts, and contribute to organizational success.",
+      "assessment_text": "Formative:\n1. Speaking (45 Marks)\n2. Writing (30 Marks)\n3. Listening (10 Marks)\n4. Reading (10 Marks)\n5. Attendance %\na. 90% to 100%: 05 Marks\nb. 80% to 90%: 04 Marks\nc. 70% to 80%: 03 Marks\nd. 60% to 70%: 02 Marks\ne. 50% to 60%: 01 Marks\nf. Less than 50: 0 Marks",
+      "assessment": [
+        {
+          "component": "Speaking",
+          "marks": 45
+        },
+        {
+          "component": "Writing",
+          "marks": 30
+        },
+        {
+          "component": "Listening",
+          "marks": 10
+        },
+        {
+          "component": "Reading",
+          "marks": 10
+        },
+        {
+          "component": "Attendance",
+          "marks": 5
+        }
+      ],
+      "textbook": "https://learnenglish.britishcouncil.org/skills/speakin g/a1-speaking/meeting-new-people https://in.indeed.com/career-advice/interviewing/grooming-for-interview 15 Types of Professional Soft Skills (With Definitions) | Indeed.com LinkedIn 101 | From Beginner to All-Star in 9 easy steps! | November 2020 5 Steps to Achieve Teamwork Success (Plus Tips) | Indeed.com What Is Organizational Behaviour? (Examples And Advantages) | Indeed.com India 31 Situational Interview Questions (With Example Answers) | Indeed.com",
+      "days": [
+        {
+          "n": 1,
+          "topic": "Introduction to Corporate Communication",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 2,
+          "topic": "Interview Preparation – Meetings, Greetings and Self introduction",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 3,
+          "topic": "Interview Preparation – Body language, grooming and presentation",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 4,
+          "topic": "Interview Preparation – Common Interview questions",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 5,
+          "topic": "Workshop- Personal development, Job description, Meetings and Group discussion, Interview Time and Management, Career development, interview assessment, job seeker help",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 6,
+          "topic": "Mock session",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 7,
+          "topic": "Business English - Crafting an Impressive Resume",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 8,
+          "topic": "Business English - Writing clear and concise business emails.",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 9,
+          "topic": "Business English - Talking about your professional skills +Questions to ask at the interview Difficult interview questions and model answers.",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 10,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 11,
+          "topic": "Business Etiquette - Active Listening and Responding, Telephone Etiquette/text,",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 12,
+          "topic": "Mock Session",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 13,
+          "topic": "Emotional Intelligence - Essentials of Negotiation + Emotional Intelligence",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 14,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 15,
+          "topic": "Emotional Intelligence - Handling Situations, Relationship Building Skills",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 16,
+          "topic": "Networking - Professional Platforms",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 17,
+          "topic": "Mock Session",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 18,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 19,
+          "topic": "Relationship Building - Teamwork/Adaptability Skills/Conflict Resolution",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 20,
+          "topic": "Organizational Behavior – Overview of OB",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 21,
+          "topic": "Organizational Behavior – Individual Behaviour in organization",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 22,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 23,
+          "topic": "Organizational Behavior – Group Dynamics and Teamwork",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 24,
+          "topic": "Mock",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 25,
+          "topic": "Organizational Behavior – Organization culture and leadership",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 26,
+          "topic": "Organizational Behavior – Organizational change and development",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 27,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 28,
+          "topic": "Situational Interview – STAR Method",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 29,
+          "topic": "Mock session",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 30,
+          "topic": "Starting a new job - 30-60-90 Day Plan",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 31,
+          "topic": "Emotional Intelligence – Empathy in the workplace",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 32,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 33,
+          "topic": "Leadership - How to find your own leadership style.",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 34,
+          "topic": "Mock session",
+          "day_type": "mock",
+          "links": []
+        },
+        {
+          "n": 35,
+          "topic": "Future of Work – Preparing for future environment",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 36,
+          "topic": "Company Research -Job Market Research",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 37,
+          "topic": "Workshop",
+          "day_type": "workshop",
+          "links": []
+        },
+        {
+          "n": 38,
+          "topic": "Post Recruitment – Understanding employee benefits.",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 39,
+          "topic": "Career Development – Career paths",
+          "day_type": "topic",
+          "links": []
+        },
+        {
+          "n": 40,
+          "topic": "Final Mock",
+          "day_type": "mock",
+          "links": []
+        }
+      ]
+    }
+  ],
+  "flags": {
+    "2.1": [],
+    "2.2": [],
+    "2.3": [
+      {
+        "kind": "duplicate_text",
+        "field": "description",
+        "other": "2.2",
+        "message": "Description is the same as 2.2 Recruitment and Selection.",
+        "action": "Edit description"
+      },
+      {
+        "kind": "duplicate_text",
+        "field": "learning_outcome",
+        "other": "2.2",
+        "message": "Learning outcome is the same as 2.2 Recruitment and Selection.",
+        "action": "Edit learning outcome"
+      }
+    ],
+    "2.4": [],
+    "2.5": [
+      {
+        "kind": "missing_day",
+        "day_n": 16,
+        "message": "Day 16 has no topic. The syllabus jumps from Day 15 to Day 17.",
+        "action": "Add Day 16 topic"
+      },
+      {
+        "kind": "duplicate_text",
+        "field": "description",
+        "other": "2.4",
+        "message": "Description is the same as 2.4 Training and Development.",
+        "action": "Edit description"
+      },
+      {
+        "kind": "duplicate_text",
+        "field": "learning_outcome",
+        "other": "2.4",
+        "message": "Learning outcome is the same as 2.4 Training and Development.",
+        "action": "Edit learning outcome"
+      }
+    ],
+    "2.6": [],
+    "2.7": [
+      {
+        "kind": "duplicate_text",
+        "field": "description",
+        "other": "2.6",
+        "message": "Description is the same as 2.6 Compensation and Reward Management.",
+        "action": "Edit description"
+      },
+      {
+        "kind": "duplicate_text",
+        "field": "learning_outcome",
+        "other": "2.6",
+        "message": "Learning outcome is the same as 2.6 Compensation and Reward Management.",
+        "action": "Edit learning outcome"
+      }
+    ],
+    "2.8": [],
+    "2.9": [],
+    "2.10": []
+  },
+  "warnings": [
+    "239 of 240 days found."
+  ],
+  "source": "docs/HRM_2B__310725_2_1.pdf"
+}

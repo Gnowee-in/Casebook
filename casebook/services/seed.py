@@ -3,16 +3,20 @@
 Safe to run more than once: existing rows are left alone.
 """
 
+import json
 import logging
+from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from casebook.auth import hash_password
 from casebook.config import settings
-from casebook.models import ROLE_ADMIN, ROLE_STUDENT, Course, User
+from casebook.models import ROLE_ADMIN, ROLE_STUDENT, Course, Subject, User
 
 log = logging.getLogger("casebook.seed")
+
+SEED_DIR = Path(__file__).resolve().parent.parent.parent / "seed"
 
 COURSE_NAME = "PG Diploma in Human Resource Management"
 DEFAULT_COURSE_SETTINGS = {
@@ -76,7 +80,27 @@ def ensure_demo_students(db: Session) -> list[User]:
     return students
 
 
+def ensure_syllabus(db: Session, course: Course) -> None:
+    """Load seed/syllabus.json (made by the parser from docs/) once."""
+    has_subjects = db.scalar(select(func.count()).select_from(Subject).where(Subject.course_id == course.id))
+    if has_subjects:
+        return
+    from casebook.services.syllabus_store import save_syllabus
+
+    data = json.loads((SEED_DIR / "syllabus.json").read_text())
+    save_syllabus(
+        db,
+        course,
+        data,
+        data.get("flags", {}),
+        source_path=data.get("source"),
+        filename=Path(data.get("source", "syllabus.pdf")).name,
+    )
+    log.info("Loaded syllabus: %d subjects", len(data["subjects"]))
+
+
 def run(db: Session) -> None:
-    get_course(db)
+    course = get_course(db)
     ensure_admin(db)
     ensure_demo_students(db)
+    ensure_syllabus(db, course)
