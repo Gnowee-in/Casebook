@@ -1,0 +1,62 @@
+{% extends "layouts/app.html" %}
+{% block title %}Day {{ day.n }} result{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex min-w-0 flex-col gap-1.5">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap gap-1.5 text-[13px] text-zinc-500">
+      <a href="/student/results?subject={{ day.subject.code }}" class="hover:text-zinc-900">Results</a><span>/</span><span class="text-zinc-900">Day {{ day.n }}</span>
+    </nav>
+    <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ case.title }}</h1>
+    <p class="text-sm text-zinc-500">{{ case.company }} · Day {{ day.n }} · {{ day.topic }}</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {% if sub.pdf_path %}<a href="/student/submissions/{{ sub.id }}/pdf" target="_blank" rel="noopener" class="btn btn-outline" hx-boost="false">{{ icon("file-text") }}My answer (PDF)</a>{% endif %}
+    {% if show_today %}<a href="/student" class="btn btn-primary">Go to today’s case</a>{% endif %}
+  </div>
+</div>
+
+<div class="flex flex-wrap items-start gap-5">
+  <div class="flex min-w-0 flex-[2_1_520px] flex-col gap-3.5">
+    {% for q in questions %}
+    {% set got = q.criteria | map(attribute="marks") | map("default", 0, true) | sum %}
+    <section class="flex flex-col gap-3 rounded-xl border border-zinc-200 px-5 py-4.5">
+      <div class="flex items-start gap-3">
+        <span class="pt-0.5 font-mono text-[13px] text-zinc-500">Q{{ q.n }}</span>
+        <span class="flex-1 text-[15px] leading-snug font-medium">{{ q.text }}</span>
+        <span class="flex-none text-base font-semibold">{{ got | marks }}<span class="text-sm font-medium text-zinc-500">/{{ q.max }}</span></span>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[13px] md:ml-8">
+        {% for c in q.criteria %}
+        {% set m = c.marks or 0 %}
+        {% if m >= c.max %}<span class="rounded-full bg-green-50 px-2.5 py-1 text-green-800">✓ {{ c.label }} {{ c.max }}</span>
+        {% elif m > 0 %}<span class="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800">◐ {{ c.label }} {{ m | marks }} of {{ c.max }}</span>
+        {% else %}<span class="rounded-full bg-red-50 px-2.5 py-1 text-red-800">✕ {{ c.label }} 0 of {{ c.max }}</span>{% endif %}
+        {% endfor %}
+      </div>
+      {% if q.feedback %}<p class="text-sm leading-normal text-zinc-700 md:ml-8">{{ q.feedback }}</p>{% endif %}
+      {% if q.calc_summary %}<p class="flex items-center gap-1.5 text-[13px] text-zinc-500 md:ml-8">{{ icon("calculator", 14) }}{{ q.calc_summary | replace("Checked in code: expected", "Numbers checked: expected") }}</p>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+
+  <aside class="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
+    <section class="card flex flex-col gap-4 p-6 shadow-sm">
+      <span class="badge badge-green self-start">Confirmed by your teacher · {{ sub.confirmed_at | date("%d %b") }}</span>
+      <div class="flex items-baseline gap-1.5"><span class="text-5xl leading-none font-semibold tracking-tight">{{ sub.final_total | marks }}</span><span class="text-lg font-medium text-zinc-500">/ {{ sub.max_total }}</span></div>
+      <div class="flex flex-col gap-2">
+        {% for q in questions %}
+        {% set got = q.criteria | map(attribute="marks") | map("default", 0, true) | sum %}
+        <div class="flex items-center gap-2.5 text-[13px]"><span class="w-[22px] text-zinc-500">Q{{ q.n }}</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100" role="img" aria-label="Q{{ q.n }}: {{ got | marks }} of {{ q.max }}"><div class="h-full bg-zinc-900" style="width: {{ (got / q.max * 100) | round(0) }}%"></div></div><span class="w-6 text-right">{{ got | marks }}</span></div>
+        {% endfor %}
+      </div>
+    </section>
+    {% if sub.feedback %}
+    <section class="card flex flex-col gap-2.5 p-5">
+      <div class="flex items-center gap-2.5"><span class="flex size-7 items-center justify-center rounded-full bg-zinc-200 text-[11px] font-semibold">{{ icon("message", 14) }}</span><span class="text-sm font-semibold">Teacher’s note</span></div>
+      <p class="text-sm leading-relaxed text-zinc-700">{{ sub.feedback }}</p>
+    </section>
+    {% endif %}
+    <p class="text-[13px] leading-normal text-zinc-500">Marks were suggested by AI against the marking guide, then checked and confirmed by your teacher.</p>
+  </aside>
+</div>
+{% endblock %}

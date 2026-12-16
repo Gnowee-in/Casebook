@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from casebook.auth import (
     get_current_user,
+    hash_password,
     home_url,
     login_user,
     logout_user,
@@ -63,3 +64,40 @@ def login(
 def logout(request: Request):
     logout_user(request)
     return redirect(request, "/login")
+
+
+def _invited(db: Session, token: str) -> User | None:
+    from casebook.services.mail import read_invite
+
+    data = read_invite(token)
+    if not data:
+        return None
+    user = db.get(User, data.get("uid"))
+    if user is None or not user.active or user.password_hash[-12:] != data.get("h"):
+        return None
+    return user
+
+
+@router.get("/invite/{token}")
+def invite_page(request: Request, token: str, db: Session = Depends(get_db)):
+    user = _invited(db, token)
+    return render(request, "auth/invite.html", {"invitee": user, "token": token},
+                  status_code=200 if user else 410)
+
+
+@router.post("/invite/{token}", dependencies=[Depends(verify_csrf)])
+def invite_set_password(request: Request, token: str, password: str = Form(""), confirm: str = Form(""),
+                        db: Session = Depends(get_db)):
+    user = _invited(db, token)
+    if user is None:
+        return render(request, "auth/invite.html", {"invitee": None, "token": token}, status_code=410)
+    error = None
+    if len(password) < 8:
+        error = "Use at least 8 characters."
+    elif password != confirm:
+        error = "The two passwords don't match."
+    if error:
+        return render(request, "auth/invite.html", {"invitee": user, "token": token, "error": error}, status_code=400)
+    user.password_hash = hash_password(password)
+    login_user(request, db, user)
+    return redirect(request, home_url(user), toast=f"Welcome, {user.name.split(' ')[0]}. Your password is set.")

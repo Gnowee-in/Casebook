@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Set your password{% endblock %}
+{% block body %}
+<div class="flex min-h-screen items-center justify-center bg-zinc-50 px-6 py-12">
+  <div class="card flex w-full max-w-[400px] flex-col gap-6 p-6 md:p-8">
+    <div class="flex items-center gap-2.5 text-base font-semibold">
+      <span class="flex size-8 items-center justify-center rounded-lg bg-zinc-900 text-zinc-50">{{ icon("logo", 18) }}</span>
+      <span>Casebook</span>
+    </div>
+    {% if not invitee %}
+    <div class="flex flex-col gap-1.5">
+      <h1 class="text-2xl font-semibold tracking-tight">This link has expired</h1>
+      <p class="text-sm text-zinc-500">Invite links work for 7 days and only once. Ask your admin to send you a new one.</p>
+    </div>
+    <a href="/login" class="btn btn-outline">Go to sign in</a>
+    {% else %}
+    <form method="post" action="/invite/{{ token }}" class="flex flex-col gap-5">
+      {{ csrf_input }}
+      <div class="flex flex-col gap-1.5">
+        <h1 class="text-2xl font-semibold tracking-tight">Welcome, {{ invitee.name.split(" ")[0] }}</h1>
+        <p class="text-sm text-zinc-500">Set a password for {{ invitee.email }}. You’ll use it to sign in on the Student tab.</p>
+      </div>
+      {% if error %}<div class="alert alert-error" role="alert">{{ icon("alert") }}<span>{{ error }}</span></div>{% endif %}
+      <div class="flex flex-col gap-2">
+        <label for="password" class="label">New password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required class="input" aria-describedby="pw-hint">
+        <span id="pw-hint" class="text-[13px] text-zinc-500">At least 8 characters.</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="confirm" class="label">Type it again</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required class="input">
+      </div>
+      <button class="btn btn-primary h-11">Set password and sign in</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

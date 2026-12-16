@@ -1,0 +1,11 @@
+{% import "components/ui.html" as ui %}
+{% set i = invites[0] %}
+{% call ui.dialog("New invite for " ~ i.name, "The link lets them set a new password and sign in.") %}
+{% if i.sent %}
+<div class="alert alert-success">{{ icon("check-circle") }}<span>Sent to {{ i.email }}.</span></div>
+{% else %}
+<p class="text-sm text-zinc-600">Email isn’t set up{% if i.error %} ({{ i.error }}){% endif %}, so share this link with {{ i.name.split(" ")[0] }}. It works for 7 days.</p>
+<input readonly value="{{ i.link }}" aria-label="Invite link" class="input font-mono text-xs" onfocus="this.select()">
+{% endif %}
+<div class="flex justify-end"><button type="button" class="btn btn-primary" data-close-dialog>Done</button></div>
+{% endcall %}

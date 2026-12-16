@@ -2,6 +2,64 @@
 {% import "components/ui.html" as ui %}
 {% block title %}Results{% endblock %}
 {% block content %}
-{{ ui.page_header("Results") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+<div class="flex flex-col gap-1">
+  <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">Results</h1>
+  <p class="text-sm text-zinc-500">Your mark and your teacher’s feedback for every case you’ve done.</p>
+</div>
+
+{% if not subject %}
+{{ ui.empty("No results yet", "Your marks appear here once your teacher confirms them.", "chart") }}
+{% else %}
+<form class="flex flex-wrap items-end gap-4" action="/student/results" method="get">
+  <div class="flex max-w-[380px] min-w-0 flex-[1_1_280px] flex-col gap-1.5">
+    <label for="subject" class="text-[13px] font-medium text-zinc-600">Subject</label>
+    <select id="subject" name="subject" class="select" onchange="this.form.submit()">
+      {% for s in subjects %}<option value="{{ s.code }}" {{ "selected" if s.id == subject.id }}>{{ s.code }} {{ s.title }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn btn-outline btn-sm">Show</button></noscript>
+  </div>
+  <div class="flex flex-[2_1_420px] flex-wrap gap-x-8 gap-y-3 pb-1">
+    <div class="flex flex-col gap-0.5"><span class="text-[13px] text-zinc-500">Done in this subject</span><span class="text-xl font-semibold">{{ rows|length }} <span class="text-sm font-medium text-zinc-500">of {{ total_days }} topics</span></span></div>
+    <div class="flex flex-col gap-0.5"><span class="text-[13px] text-zinc-500">Subject average</span><span class="text-xl font-semibold">{% if subject_avg is not none %}{{ "%.1f"|format(subject_avg) }} <span class="text-sm font-medium text-zinc-500">/ {{ max_total }}</span>{% else %}-{% endif %}</span></div>
+    <div class="flex flex-col gap-0.5"><span class="text-[13px] text-zinc-500">Course average</span><span class="text-xl font-semibold">{% if course_avg is not none %}{{ "%.1f"|format(course_avg) }} <span class="text-sm font-medium text-zinc-500">/ {{ max_total }}</span>{% else %}-{% endif %}</span></div>
+  </div>
+</form>
+
+{% if rows %}
+<div class="table-wrap">
+  <table class="table min-w-[680px]">
+    <thead>
+      <tr>
+        <th scope="col" class="w-[7%]">Day</th>
+        <th scope="col" class="w-[31%]">Topic</th>
+        <th scope="col" class="w-[32%]">Your case</th>
+        <th scope="col" class="w-[12%]">Mark</th>
+        <th scope="col" class="w-[18%]">Feedback</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in rows %}
+      <tr>
+        <td class="font-mono text-zinc-500">{{ s.day.n }}</td>
+        <th scope="row" class="font-medium">{{ s.day.topic }}</th>
+        <td><span class="flex flex-col"><span class="text-[13px] text-zinc-500">{{ s.case.company }}</span><span>{{ s.case.title }}</span></span></td>
+        <td class="font-semibold">{% if s.status == "confirmed" %}{{ s.final_total | marks }}/{{ s.max_total }}{% else %}<span class="badge badge-amber">Marking</span>{% endif %}</td>
+        <td>{% if s.status != "confirmed" %}<span class="text-[13px] text-zinc-500">Not ready yet</span>
+          {% elif not s.seen_at %}<a href="/student/results/{{ s.id }}" class="badge badge-blue">New · read</a>
+          {% else %}<a href="/student/results/{{ s.id }}" class="text-[13px] font-medium underline-offset-3 hover:underline">Read feedback</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+{{ ui.empty("Nothing done in this subject yet", "Pick a case on Home to get started.", "chart") }}
+{% endif %}
+{% if left > 0 %}
+<div class="flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-600">
+  <span>{{ plural(left, "topic") }} in this subject {{ "isn’t" if left == 1 else "aren’t" }} done yet{% if today_open %}, including today’s (Day {{ today.n }}){% endif %}.</span>
+  <a href="/student" class="btn btn-outline btn-sm">Go to Home</a>
+</div>
+{% endif %}
+{% endif %}
 {% endblock %}

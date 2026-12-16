@@ -1,0 +1,16 @@
+{% import "components/ui.html" as ui %}
+{% call ui.dialog("Import students", "Upload a CSV with one student per row: name, email and, if you like, batch.") %}
+<pre class="rounded-lg bg-zinc-50 p-3 font-mono text-xs leading-relaxed text-zinc-700">name,email,batch
+Rohan Das,rohan.das@yourschool.edu,2026 batch
+Meera Iyer,meera.iyer@yourschool.edu</pre>
+<form hx-post="/admin/students/import" hx-encoding="multipart/form-data" hx-target="#main" hx-select="#main" hx-swap="outerHTML"
+      hx-on::after-request="if (event.detail.successful) this.closest('dialog').close()" class="flex flex-col gap-4">
+  {{ csrf_input }}
+  <input type="file" name="file" accept=".csv,text/csv" required class="input py-1.5 text-sm" aria-label="CSV file">
+  <p class="text-[13px] text-zinc-500">Everyone new gets an invite. Rows with an email that already has an account are skipped.</p>
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+    <button class="btn btn-primary">Import</button>
+  </div>
+</form>
+{% endcall %}

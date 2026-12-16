@@ -1,0 +1,10 @@
+{% extends "layouts/app.html" %}
+{% import "components/ui.html" as ui %}
+{% block title %}Day {{ day.n }}{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="flex flex-wrap gap-1.5 text-[13px] text-zinc-500">
+  <a href="/student/results?subject={{ day.subject.code }}" class="hover:text-zinc-900">Results</a><span>/</span><span class="text-zinc-900">Day {{ day.n }}</span>
+</nav>
+{{ ui.empty("Your marks aren’t ready yet", "Your teacher is checking the marks for " ~ case.company ~ ". You’ll see them here once they’re confirmed.", "clock") }}
+<a href="/student/cases/{{ case.id }}" class="btn btn-outline self-start">See your submission</a>
+{% endblock %}

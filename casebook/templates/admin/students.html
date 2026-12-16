@@ -2,6 +2,113 @@
 {% import "components/ui.html" as ui %}
 {% block title %}Students{% endblock %}
 {% block content %}
-{{ ui.page_header("Students") }}
-{{ ui.empty("Coming soon", "This page is being built.") }}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">Students</h1>
+    <p class="text-sm text-zinc-500">{{ main_batch }} · {{ plural(all_count, "student") }} · {{ plural(open_days, "day") }} of cases so far</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <form class="relative flex items-center" action="/admin/students" method="get" role="search"
+          hx-get="/admin/students" hx-trigger="input changed delay:300ms from:find input, search from:find input" hx-target="#students-list" hx-select="#students-list" hx-swap="outerHTML" hx-push-url="true">
+      <span class="pointer-events-none absolute left-2.5 flex text-zinc-500">{{ icon("search", 16) }}</span>
+      <input type="search" name="q" value="{{ q }}" aria-label="Search students" placeholder="Search by name or email" class="input w-full pl-8.5 sm:w-60">
+    </form>
+    <button type="button" class="btn btn-outline" hx-get="/admin/students/import" hx-target="#modal">{{ icon("upload") }}Import CSV</button>
+  </div>
+</div>
+
+{% if invites %}
+<div class="alert {{ 'alert-success' if invites | selectattr('sent') | list | length == invites|length else 'alert-info' }}" role="status">
+  {{ icon("mail") }}
+  <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+    {% set unsent = invites | rejectattr("sent") | list %}
+    {% if not unsent %}
+    <span class="font-medium">Invite{{ "s" if invites|length > 1 }} sent to {{ invites | map(attribute="email") | join(", ") }}.</span>
+    {% else %}
+    <span class="font-medium">{% if imported is defined %}Added {{ plural(imported, "student") }}. {% endif %}Email isn’t set up{% if unsent[0].error %} ({{ unsent[0].error }}){% endif %}, so share {{ "this link" if unsent|length == 1 else "these links" }} with the student{{ "s" if unsent|length > 1 }}. Each works for 7 days.</span>
+    <ul class="flex flex-col gap-1">
+      {% for i in unsent[:20] %}<li class="flex min-w-0 flex-wrap items-center gap-2 text-[13px]"><span class="font-medium">{{ i.name }}</span><input readonly value="{{ i.link }}" aria-label="Invite link for {{ i.name }}" class="input h-8 min-w-0 flex-1 font-mono text-xs" onfocus="this.select()"></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% if problems %}
+<div class="alert alert-warn" role="status">{{ icon("alert") }}<div class="flex flex-col gap-1"><span class="font-medium">Some rows were skipped</span>{% for p in problems[:12] %}<span class="text-[13px]">{{ p }}</span>{% endfor %}{% if problems|length > 12 %}<span class="text-[13px]">and {{ problems|length - 12 }} more</span>{% endif %}</div></div>
+{% endif %}
+
+<div class="flex flex-wrap items-start gap-5">
+  <div id="students-list" class="flex min-w-0 flex-[999_1_600px] flex-col gap-3">
+    {% if students %}
+    <div class="table-wrap">
+      <table class="table min-w-[700px]">
+        <thead>
+          <tr>
+            <th scope="col" class="w-[28%]">Student</th>
+            <th scope="col" class="w-[28%]">Email</th>
+            <th scope="col" class="w-[14%]">Days submitted</th>
+            <th scope="col" class="w-[10%]">Average</th>
+            <th scope="col" class="w-[16%]">Last answer</th>
+            <th scope="col" class="w-[4%]"><span class="sr-only">Invite</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          {% set st = stats[s.id] %}
+          <tr>
+            <th scope="row"><span class="flex items-center gap-2.5"><span class="flex size-7 flex-none items-center justify-center rounded-full bg-zinc-100 text-[11px] font-semibold">{{ s.initials }}</span><span class="font-medium">{{ s.name }}</span>{% if s.invited_at and not s.last_login_at %}<span class="badge">Invited</span>{% endif %}</span></th>
+            <td class="text-zinc-600">{{ s.email }}</td>
+            <td>{{ st.count }} / {{ open_days }}</td>
+            <td class="font-medium">{{ "%.1f"|format(st.avg) if st.avg is not none else "-" }}</td>
+            <td class="whitespace-nowrap text-zinc-600">{% if st.last %}Day {{ st.last.day.n }} · {{ st.last.submitted_at | timeago }}{% else %}-{% endif %}</td>
+            <td class="text-right"><button type="button" class="btn btn-ghost btn-sm btn-icon" title="Send a new invite" aria-label="Send {{ s.name }} a new invite" hx-post="/admin/students/{{ s.id }}/invite" hx-target="#modal">{{ icon("mail", 16) }}</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-zinc-500">
+      <span>Showing {{ start + 1 }} to {{ start + students|length }} of {{ total }} · averages are out of 20, confirmed marks only</span>
+      {% if pages > 1 %}
+      <div class="flex gap-2">
+        {% set base = "/admin/students?" ~ ({"q": q} | urlencode) %}
+        {% if page > 1 %}<a class="btn btn-outline btn-sm" href="{{ base }}&page={{ page - 1 }}">Previous</a>{% else %}<span class="btn btn-outline btn-sm pointer-events-none text-zinc-400">Previous</span>{% endif %}
+        {% if page < pages %}<a class="btn btn-outline btn-sm" href="{{ base }}&page={{ page + 1 }}">Next</a>{% else %}<span class="btn btn-outline btn-sm pointer-events-none text-zinc-400">Next</span>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% elif q %}
+    {{ ui.empty("No one matches “" ~ q ~ "”", "Try part of a name or email.", "search") }}
+    {% else %}
+    {{ ui.empty("No students yet", "Add students one by one or import a CSV.", "users") }}
+    {% endif %}
+  </div>
+
+  <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-5 md:p-6">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-base font-semibold">Add a student</h2>
+      <p class="text-[13px] leading-normal text-zinc-500">They’ll get an email to set a password, then sign in on the Student tab.</p>
+    </div>
+    <form class="flex flex-col gap-4" action="/admin/students" method="post" hx-post="/admin/students" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
+      {{ csrf_input }}
+      <div class="flex flex-col gap-2">
+        <label for="nm" class="label">Full name</label>
+        <input id="nm" name="name" class="input" placeholder="e.g. Rohan Das" value="{{ form.name if form else '' }}" required {% if errors and errors.name %}aria-invalid="true" aria-describedby="nm-err"{% endif %}>
+        {% if errors and errors.name %}<span id="nm-err" class="text-[13px] text-red-700">{{ errors.name }}</span>{% endif %}
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="em" class="label">Email</label>
+        <input id="em" name="email" type="email" class="input" placeholder="name@yourschool.edu" value="{{ form.email if form else '' }}" required {% if errors and errors.email %}aria-invalid="true" aria-describedby="em-err"{% endif %}>
+        {% if errors and errors.email %}<span id="em-err" class="text-[13px] text-red-700">{{ errors.email }}</span>{% endif %}
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="bt" class="label">Batch</label>
+        <select id="bt" name="batch" class="select">
+          {% for b in batches %}<option {{ "selected" if (form and form.batch == b) or (not form and b == main_batch) }}>{{ b }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-primary">Add and send invite</button>
+    </form>
+  </section>
+</div>
 {% endblock %}
