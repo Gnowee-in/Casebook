@@ -37,3 +37,15 @@ def make_pdf(path: Path, pages: list[str] | None = None, image_only: bool = Fals
             pdf.multi_cell(0, 8, body)
     pdf.output(str(path))
     return path
+
+
+@pytest.fixture(scope="session")
+def seeded():
+    """A database with the seed data loaded (admin, students, syllabus, 2.7 cases)."""
+    from casebook.db import init_db, session_scope
+    from casebook.services import seed
+
+    init_db()
+    with session_scope() as db:
+        seed.run(db)
+    return True

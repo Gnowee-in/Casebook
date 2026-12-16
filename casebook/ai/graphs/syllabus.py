@@ -1,0 +1,185 @@
+"""Syllabus upload pipeline.
+
+read -> find_subjects -> (ai_structure if the tables gave nothing) -> days
+-> assessment -> save -> cases -> END
+
+PDF text extraction comes first. The model is only used when the table
+parser finds no subjects, and it is told never to invent missing days.
+"""
+
+from typing import Any, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import RetryPolicy
+from sqlalchemy import select
+
+from casebook.ai.checkpoint import run_graph
+from casebook.ai.graphs import casegen
+from casebook.ai.llm import structured
+from casebook.ai.prompts import SYLLABUS_SYSTEM
+from casebook.ai.schemas import SyllabusResult
+from casebook.config import settings
+from casebook.db import session_scope
+from casebook.jobs.worker import JobContext
+from casebook.models import Activity, Course, Subject
+from casebook.services.day_types import classify
+from casebook.services.flags import course_warnings, subject_flags
+from casebook.services.syllabus_parser import ParsedDay, ParsedSubject, ParsedSyllabus, extract, parse_rows
+from casebook.services.syllabus_store import save_syllabus
+
+STEPS = [
+    ("read", "Read the PDF"),
+    ("subjects", "Find subjects"),
+    ("days", "Pull out day-by-day topics"),
+    ("assessment", "Pull out marking schemes and day types"),
+    ("cases", "Write cases"),
+    ("ready", "Ready for your review"),
+]
+
+
+class SyllabusState(TypedDict, total=False):
+    job_id: int
+    path: str
+    filename: str
+    write_cases: str  # all | first | none
+    rows: list[list[str]]
+    text: str
+    parsed: dict[str, Any]
+    flags: dict[str, list[dict[str, Any]]]
+    warnings: list[str]
+    subject_ids: list[int]
+
+
+def _ctx(state: SyllabusState) -> JobContext:
+    return JobContext(state["job_id"], "parse_syllabus", {})
+
+
+def _from_dict(data: dict[str, Any], text: str = "") -> ParsedSyllabus:
+    subjects = []
+    for sd in data.get("subjects", []):
+        days = [ParsedDay(**d) for d in sd.get("days", [])]
+        fields = {k: v for k, v in sd.items() if k != "days" and k in ParsedSubject.__dataclass_fields__}
+        subjects.append(ParsedSubject(**fields, days=days))
+    return ParsedSyllabus(
+        course_name=data.get("course_name", ""),
+        total_hours=data.get("total_hours"),
+        ceus=data.get("ceus"),
+        subjects=subjects,
+        text=text,
+    )
+
+
+def read(state: SyllabusState) -> dict[str, Any]:
+    rows, text = extract(state["path"])
+    _ctx(state).update(step="subjects", message=f"Read {len(text):,} characters of typed text")
+    return {"rows": rows, "text": text, "warnings": [] if text.strip() else ["No text layer found. Is this a scan?"]}
+
+
+def find_subjects(state: SyllabusState) -> dict[str, Any]:
+    parsed = parse_rows(state.get("rows", []), state.get("text", ""))
+    if parsed.subjects:
+        first, last = parsed.subjects[0], parsed.subjects[-1]
+        msg = f"{len(parsed.subjects)} subjects, {first.code} {first.title} to {last.code} {last.title}"
+    else:
+        msg = "No subject tables found"
+    _ctx(state).update(step="days", message=msg)
+    return {"parsed": parsed.to_dict()}
+
+
+def route_after_subjects(state: SyllabusState) -> str:
+    if state.get("parsed", {}).get("subjects"):
+        return "days"
+    return "ai_structure" if settings.ai_enabled else "days"
+
+
+async def ai_structure(state: SyllabusState) -> dict[str, Any]:
+    _ctx(state).update(message="Tables not found, asking the AI to structure the text")
+    result = await structured(SyllabusResult, SYLLABUS_SYSTEM, state.get("text", "")[:120_000])
+    subjects = []
+    for i, s in enumerate(result.subjects, start=1):
+        subjects.append({
+            "code": s.code, "title": s.title, "order": i, "duration_hours": s.duration_hours,
+            "session_hours": 2, "ceus": s.ceus, "description": s.description,
+            "learning_outcome": s.learning_outcome, "assessment_text": "",
+            "assessment": [a.model_dump() for a in s.assessment], "textbook": "",
+            "days": [{"n": d.n, "topic": d.topic, "day_type": classify(d.topic), "links": []} for d in s.days],
+        })
+    return {"parsed": {"course_name": result.course_name, "total_hours": None, "ceus": None, "subjects": subjects}}
+
+
+def days(state: SyllabusState) -> dict[str, Any]:
+    parsed = _from_dict(state.get("parsed", {}))
+    warnings = list(state.get("warnings", [])) + course_warnings(parsed)
+    flags = subject_flags(parsed)
+    ctx = _ctx(state)
+    for w in warnings:
+        ctx.warn(w)
+    gaps = [f"{code} has no topic for Day {f['day_n']}" for code, fl in flags.items() for f in fl if f["kind"] == "missing_day"]
+    msg = f"{parsed.days_found} of {parsed.days_expected} days found."
+    if gaps:
+        msg += " " + "; ".join(gaps) + ". You can add it later."
+    ctx.update(step="assessment", message=msg)
+    return {"flags": flags, "warnings": warnings}
+
+
+def assessment(state: SyllabusState) -> dict[str, Any]:
+    parsed = state.get("parsed", {})
+    types = sorted({d["day_type"] for s in parsed.get("subjects", []) for d in s.get("days", [])})
+    _ctx(state).update(step="cases", message="Day types: " + ", ".join(t.replace("_", " ") for t in types))
+    return {}
+
+
+def save(state: SyllabusState) -> dict[str, Any]:
+    with session_scope() as db:
+        course = db.scalar(select(Course).order_by(Course.id).limit(1))
+        subjects = save_syllabus(
+            db, course, state["parsed"], state.get("flags", {}),
+            source_path=state["path"], filename=state.get("filename"),
+        )
+        db.add(Activity(actor="Admin", text=f"Uploaded syllabus {state.get('filename', '')}", kind="syllabus",
+                        link="/admin/syllabus"))
+        return {"subject_ids": [s.id for s in subjects]}
+
+
+async def cases(state: SyllabusState) -> dict[str, Any]:
+    ctx = _ctx(state)
+    choice = state.get("write_cases", "first")
+    ids = state.get("subject_ids", [])
+    if choice == "none" or not ids or not settings.ai_enabled:
+        reason = "AI is off, so no cases were written." if not settings.ai_enabled and choice != "none" else "Cases not written yet."
+        ctx.update(step="ready", message=reason + " Use Write cases on each subject page.")
+        return {}
+    targets = ids if choice == "all" else ids[:1]
+    with session_scope() as db:
+        per_day = int(casegen.course_settings(db)["cases_per_day"])
+        total = sum(casegen.cases_needed(db, d, per_day) for sid in targets for d in db.get(Subject, sid).days)
+    ctx.update(total=total, done=0)
+    for sid in targets:
+        await run_graph(
+            casegen.build(),
+            {"job_id": state["job_id"], "subject_id": sid, "mode": "fill", "own_progress": False},
+            f"job-{state['job_id']}-subject-{sid}",
+            max_concurrency=settings.ai_concurrency,
+        )
+    ctx.update(step="ready", message="Each subject appears under Subjects as soon as its cases are done.")
+    return {}
+
+
+def build() -> StateGraph:
+    g = StateGraph(SyllabusState)
+    g.add_node("read", read)
+    g.add_node("find_subjects", find_subjects)
+    g.add_node("ai_structure", ai_structure, retry_policy=RetryPolicy(max_attempts=2))
+    g.add_node("days", days)
+    g.add_node("assessment", assessment)
+    g.add_node("save", save)
+    g.add_node("cases", cases)
+    g.add_edge(START, "read")
+    g.add_edge("read", "find_subjects")
+    g.add_conditional_edges("find_subjects", route_after_subjects, ["ai_structure", "days"])
+    g.add_edge("ai_structure", "days")
+    g.add_edge("days", "assessment")
+    g.add_edge("assessment", "save")
+    g.add_edge("save", "cases")
+    g.add_edge("cases", END)
+    return g
