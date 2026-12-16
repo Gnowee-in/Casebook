@@ -1,0 +1,111 @@
+{# Shared UI macros. Import with: {% import "components/ui.html" as ui %} #}
+
+{% set STATUS = {
+  "ready": ("Ready", ""),
+  "in_review": ("In review", "badge-amber"),
+  "approved": ("Approved", "badge-green"),
+  "live": ("Live", "badge-dark"),
+  "ai_draft": ("AI draft", "badge-blue"),
+  "edited": ("Edited by you", "badge-blue"),
+  "submitted": ("Marking", ""),
+  "ai_marked": ("To confirm", "badge-amber"),
+  "flagged": ("Flagged", "badge-red"),
+  "confirmed": ("Confirmed", "badge-green"),
+  "pending": ("Suggested", "badge-amber"),
+  "accepted": ("Active", "badge-green"),
+  "discarded": ("Discarded", ""),
+  "queued": ("Queued", ""),
+  "running": ("Running", "badge-blue"),
+  "done": ("Done", "badge-green"),
+  "failed": ("Failed", "badge-red"),
+} %}
+
+{% macro badge(text, tone="") -%}
+<span class="badge {{ tone }}">{{ text }}</span>
+{%- endmacro %}
+
+{% macro status_badge(status) -%}
+{%- set s = STATUS.get(status, (status|replace("_", " ")|capitalize, "")) -%}
+<span class="badge {{ s[1] }}">{{ s[0] }}</span>
+{%- endmacro %}
+
+{% macro page_header(title, eyebrow=None, subtitle=None) -%}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex min-w-0 flex-col gap-1">
+    {% if eyebrow %}<p class="text-[13px] text-zinc-500">{{ eyebrow }}</p>{% endif %}
+    <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ title }}</h1>
+    {% if subtitle %}<p class="text-sm text-zinc-500">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if caller is defined %}<div class="flex flex-wrap gap-2">{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro stat(label, value, suffix=None, sub=None, sub_class="text-zinc-500", bar=None) -%}
+<div class="card flex flex-[1_1_200px] flex-col gap-1.5 p-5">
+  <span class="text-[13px] font-medium text-zinc-500">{{ label }}</span>
+  <span class="stat-value">{{ value }}{% if suffix %} <span class="text-base font-medium text-zinc-500">{{ suffix }}</span>{% endif %}</span>
+  {% if bar is not none %}<div class="bar"><span style="width: {{ bar }}%"></span></div>{% endif %}
+  {% if sub %}<span class="text-[13px] {{ sub_class }}">{{ sub }}</span>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro empty(title, text=None, icon_name="info") -%}
+<div class="flex flex-col items-center gap-2 rounded-xl border border-dashed border-zinc-200 px-6 py-12 text-center">
+  <span class="flex size-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-500">{{ icon(icon_name, 18) }}</span>
+  <p class="text-[15px] font-medium">{{ title }}</p>
+  {% if text %}<p class="max-w-md text-sm text-zinc-500">{{ text }}</p>{% endif %}
+  {% if caller is defined %}<div class="mt-2 flex flex-wrap justify-center gap-2">{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro ai_off_note() -%}
+<p class="flex items-center gap-1.5 text-[13px] text-zinc-500">{{ icon("info", 14) }}AI is off. Add OPENAI_API_KEY and OPENAI_MODEL to .env and restart.</p>
+{%- endmacro %}
+
+{# A dialog fetched by HTMX into #modal. app.js opens it on load and removes it on close. #}
+{% macro dialog(title, description=None, wide=False) -%}
+<dialog class="dialog {{ 'dialog-wide' if wide }}" data-open aria-labelledby="dlg-title">
+  <div class="flex flex-col gap-5 p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <h2 id="dlg-title" class="text-lg font-semibold">{{ title }}</h2>
+        {% if description %}<p class="text-sm text-zinc-500">{{ description }}</p>{% endif %}
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm btn-icon -mt-1 -mr-2" data-close-dialog aria-label="Close">{{ icon("x") }}</button>
+    </div>
+    {{ caller() }}
+  </div>
+</dialog>
+{%- endmacro %}
+
+{#
+  Custom dropdown that shows chips per option. options: list of dicts with
+  href, label, sub (optional), chips (list of (text, tone)), selected (bool).
+#}
+{% macro listbox(id, label, current, options, sublabel=None) -%}
+<div class="listbox" data-listbox>
+  <span class="label mb-2 block" id="{{ id }}-label">{{ label }}</span>
+  <button type="button" class="select flex items-center text-left" data-listbox-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="{{ id }}-label {{ id }}-value">
+    <span id="{{ id }}-value" class="truncate">{{ current }}</span>
+    {% if sublabel %}<span class="ml-2 hidden shrink-0 text-zinc-500 sm:inline">{{ sublabel }}</span>{% endif %}
+  </button>
+  <div class="listbox-panel" role="listbox" aria-labelledby="{{ id }}-label" hidden>
+    {% for o in options %}
+    <a href="{{ o.href }}" role="option" class="listbox-option" aria-selected="{{ 'true' if o.selected else 'false' }}" {% if o.selected %}data-active="true"{% endif %}>
+      <span class="flex size-4 shrink-0 items-center justify-center">{% if o.selected %}{{ icon("check", 14) }}{% endif %}</span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate">{{ o.label }}</span>
+        {% if o.sub %}<span class="block truncate text-xs text-zinc-500">{{ o.sub }}</span>{% endif %}
+      </span>
+      {% for chip in o.chips or [] %}<span class="badge {{ chip[1] }}">{{ chip[0] }}</span>{% endfor %}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro mark_chips(criteria) -%}
+<span class="flex flex-wrap gap-1.5">
+{% for c in criteria %}<span class="chip">{{ c.label }} <span class="font-medium text-zinc-900">{{ c.marks }}</span></span>{% endfor %}
+</span>
+{%- endmacro %}
