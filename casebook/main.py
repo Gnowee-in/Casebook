@@ -12,6 +12,8 @@ from casebook.auth import AuthRedirect
 from casebook.config import settings
 from casebook.db import init_db
 from casebook.routers import auth
+from casebook.routers.admin import marking, overview, rules, students, subjects, syllabus
+from casebook.routers.student import home, results
 from casebook.web import BASE_DIR, is_htmx, render
 
 
@@ -33,6 +35,8 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 app.include_router(auth.router)
+for module in (overview, syllabus, subjects, rules, marking, students, home, results):
+    app.include_router(module.router)
 
 
 @app.exception_handler(AuthRedirect)

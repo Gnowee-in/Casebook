@@ -1,0 +1,58 @@
+{% set counts = nav_counts() %}
+{% set p = path %}
+{% set active =
+  "overview" if p == "/admin" else
+  "syllabus" if p.startswith("/admin/syllabus") else
+  "subjects" if p.startswith("/admin/subjects") or p.startswith("/admin/cases") else
+  "rules" if p.startswith("/admin/rules") else
+  "marking" if p.startswith("/admin/marking") or p.startswith("/admin/submissions") else
+  "students" if p.startswith("/admin/students") else
+  "results" if p.startswith("/student/results") else
+  "home" if p.startswith("/student") else "" %}
+{% macro item(key, href, label, icon_name, current) -%}
+<a href="{{ href }}" class="nav-item" {% if current == key %}aria-current="page"{% endif %}>{{ icon(icon_name) }}<span class="flex-1">{{ label }}</span>{{ caller() if caller is defined }}</a>
+{%- endmacro %}
+<nav aria-label="{{ 'Admin' if user.is_admin else 'Student' }}" class="no-scrollbar flex items-center gap-1 overflow-x-auto px-3 py-2 md:h-full md:flex-col md:items-stretch md:gap-5 md:overflow-visible md:py-4">
+  <a href="/" class="flex shrink-0 items-center gap-2.5 pr-1 no-underline md:px-1.5 md:py-1">
+    <span class="flex size-8 items-center justify-center rounded-lg bg-zinc-900 text-zinc-50">{{ icon("logo", 18) }}</span>
+    <span class="hidden min-w-0 flex-col md:flex">
+      <span class="text-sm font-semibold text-zinc-950">Casebook</span>
+      <span class="text-xs text-zinc-500">PGD HRM · {{ "Admin" if user.is_admin else (user.batch or "Student") }}</span>
+    </span>
+  </a>
+
+  {% if user.is_admin %}
+  <div class="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5">
+    <span class="hidden px-2.5 pb-1.5 text-xs font-medium text-zinc-500 md:block">Course</span>
+    {% call item("overview", "/admin", "Overview", "overview", active) %}{% endcall %}
+    {% call item("syllabus", "/admin/syllabus", "Syllabus", "book", active) %}{% endcall %}
+    {% call item("subjects", "/admin/subjects", "Subjects", "list-checks", active) %}{% if counts.review %}<span class="text-xs text-zinc-500">{{ counts.review }} to review</span>{% endif %}{% endcall %}
+  </div>
+  <div class="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5">
+    <span class="hidden px-2.5 pb-1.5 text-xs font-medium text-zinc-500 md:block">Quality</span>
+    {% call item("rules", "/admin/rules", "AI rules", "rules", active) %}{% endcall %}
+    {% call item("marking", "/admin/marking", "Marking", "clipboard-check", active) %}{% if counts.marking %}<span class="pill">{{ counts.marking }}</span>{% endif %}{% endcall %}
+  </div>
+  <div class="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5">
+    <span class="hidden px-2.5 pb-1.5 text-xs font-medium text-zinc-500 md:block">People</span>
+    {% call item("students", "/admin/students", "Students", "users", active) %}{% endcall %}
+  </div>
+  {% else %}
+  <div class="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5">
+    {% call item("home", "/student", "Home", "home", active) %}{% endcall %}
+    {% call item("results", "/student/results", "Results", "chart", active) %}{% if counts.results_new %}<span class="pill pill-blue">{{ counts.results_new }} new</span>{% endif %}{% endcall %}
+  </div>
+  {% endif %}
+
+  <div class="ml-auto flex shrink-0 items-center gap-2.5 md:mt-auto md:ml-0 md:border-t md:border-zinc-200 md:pt-4">
+    <span class="hidden size-8 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-900 md:flex">{{ user.initials }}</span>
+    <span class="hidden min-w-0 flex-1 flex-col md:flex">
+      <span class="text-[13px] font-medium">{{ user.name }}</span>
+      <span class="truncate text-xs text-zinc-500">{{ user.email }}</span>
+    </span>
+    <form method="post" action="/logout" hx-boost="false">
+      {{ csrf_input }}
+      <button type="submit" class="btn btn-ghost btn-sm btn-icon text-zinc-600" aria-label="Sign out" title="Sign out">{{ icon("log-out") }}</button>
+    </form>
+  </div>
+</nav>
