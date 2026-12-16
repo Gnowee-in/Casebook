@@ -1,0 +1,49 @@
+{# Polls itself while the job runs. Include with {% include "partials/job_progress.html" %}. #}
+{% set p = job.progress or {} %}
+{% set steps = p.get("steps", []) %}
+{% set keys = steps | map(attribute="key") | list %}
+{% set cur = keys.index(p.step) if p.get("step") in keys else -1 %}
+<div id="job-{{ job.id }}" class="flex flex-col gap-4"
+  {% if job.is_active %}hx-get="/admin/jobs/{{ job.id }}" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  {% if steps %}
+  <ol class="flex flex-col gap-3">
+    {% for s in steps %}
+    {% set state = "done" if (job.status == "done" or loop.index0 < cur) else ("active" if loop.index0 == cur and job.status != "failed" else ("failed" if loop.index0 == cur else "todo")) %}
+    <li class="flex items-center gap-3 text-sm">
+      {% if state == "done" %}
+      <span class="flex size-6 items-center justify-center rounded-full bg-zinc-900 text-zinc-50">{{ icon("check", 14) }}</span>
+      <span>{{ s.label }}</span>
+      {% elif state == "active" %}
+      <span class="flex size-6 items-center justify-center rounded-full border border-zinc-300 text-zinc-900">{{ icon("loader", 14) }}</span>
+      <span class="font-medium">{{ s.label }}{% if p.get("total") %} <span class="font-normal text-zinc-500">· {{ p.done }} of {{ p.total }}</span>{% endif %}</span>
+      {% elif state == "failed" %}
+      <span class="flex size-6 items-center justify-center rounded-full bg-red-50 text-red-700">{{ icon("x", 14) }}</span>
+      <span class="text-red-700">{{ s.label }}</span>
+      {% else %}
+      <span class="size-6 rounded-full border border-zinc-200"></span>
+      <span class="text-zinc-500">{{ s.label }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% elif job.is_active %}
+  <div class="flex items-center gap-2 text-sm">{{ icon("loader", 16) }}<span>{{ p.get("message") or "Working" }}{% if p.get("total") %} · {{ p.done }} of {{ p.total }}{% endif %}</span></div>
+  {% endif %}
+
+  {% if p.get("total") and job.is_active %}
+  <div class="bar"><span style="width: {{ ((p.done or 0) * 100 / p.total) | round | int }}%"></span></div>
+  {% endif %}
+  {% if p.get("message") and steps and job.is_active %}<p class="text-[13px] text-zinc-500">{{ p.message }}</p>{% endif %}
+
+  {% for w in p.get("warnings", []) %}
+  <div class="alert alert-warn">{{ icon("alert") }}<span>{{ w }}</span></div>
+  {% endfor %}
+
+  {% if job.status == "failed" %}
+  <div class="alert alert-error">{{ icon("x-circle") }}<span>{{ job.error }}</span></div>
+  {% elif job.status == "done" %}
+  <div class="alert alert-success">{{ icon("check-circle") }}<span>{{ (job.result or {}).get("message") or "Done." }}</span>
+    {% if (job.result or {}).get("href") %}<a class="ml-auto font-medium underline underline-offset-3" href="{{ job.result.href }}">{{ job.result.get("label", "Open") }}</a>{% endif %}
+  </div>
+  {% endif %}
+</div>

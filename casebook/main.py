@@ -11,7 +11,8 @@ from starlette.middleware.sessions import SessionMiddleware
 from casebook.auth import AuthRedirect
 from casebook.config import settings
 from casebook.db import init_db
-from casebook.routers import auth
+from casebook.jobs.worker import worker
+from casebook.routers import auth, jobs
 from casebook.routers.admin import marking, overview, rules, students, subjects, syllabus
 from casebook.routers.student import home, results
 from casebook.web import BASE_DIR, is_htmx, render
@@ -20,7 +21,9 @@ from casebook.web import BASE_DIR, is_htmx, render
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
+    await worker.start()
     yield
+    await worker.stop()
 
 
 app = FastAPI(title="Casebook", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -35,6 +38,7 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 app.include_router(auth.router)
+app.include_router(jobs.router)
 for module in (overview, syllabus, subjects, rules, marking, students, home, results):
     app.include_router(module.router)
 
