@@ -1,0 +1,2168 @@
+{
+  "subject": "2.7",
+  "source": "docs/Strategic_Reward_and_Incentive_Management_20_Day_.pdf",
+  "cases": [
+    {
+      "day": 1,
+      "topic": "Rewards and Recognitions",
+      "company": "Infosys",
+      "industry": "IT services",
+      "title": "Who deserves appreciation?",
+      "hook": "Imagine an IT project team of 12 people.",
+      "background": "Infosys describes a peer appreciation platform called Gracias and periodic awards that recognise contributions across teams and business units in its 2025–26 ESG report.",
+      "source": "Infosys ESG Report 2025–26: employees",
+      "situation": "Imagine an IT project team of 12 people. Anjali solves a major client problem, Rahul quietly helps new employees, and Meera completes the most tasks. The manager can give only one formal award this month. Other team members also deserve appreciation. You are the HR officer who must advise the manager.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Who should receive the formal award? Give two reasons.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Justified winner",
+              "marks": 2
+            },
+            {
+              "label": "Evidence and comparison",
+              "marks": 2
+            },
+            {
+              "label": "Clear trade-off",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Choose using evidence of impact, quality and contribution, not popularity. Any of the three can win if justified; explain the trade-off.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "How can the other two employees be recognised without spending much money?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two suitable methods",
+              "marks": 2
+            },
+            {
+              "label": "Match to contributions",
+              "marks": 2
+            },
+            {
+              "label": "Low cost",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Use a personal thank-you, peer nomination or team meeting appreciation. Explain why each matches the contribution.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "What could go wrong if the manager always rewards the most visible employee?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Identifies bias",
+              "marks": 2
+            },
+            {
+              "label": "Explains effects",
+              "marks": 2
+            },
+            {
+              "label": "Case link",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Quiet contributors may feel ignored; perceived favouritism may reduce cooperation. Explain how this affects morale.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Create a fair method to choose next month’s winner.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Clear criteria",
+              "marks": 2
+            },
+            {
+              "label": "Evidence and panel",
+              "marks": 2
+            },
+            {
+              "label": "Consistency",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Use published criteria (impact, quality, teamwork), documented nominations and a review by more than one person.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "topic": "Aims of Reward Management",
+      "company": "Costco",
+      "industry": "Retail",
+      "title": "Spend more on pay or save money?",
+      "hook": "Imagine a retail branch with 40 employees.",
+      "background": "Costco reports in its FY2025 annual filing that competitive wages, benefits and internal career development support its retention approach. It reports an average US hourly wage of about $32 at the end of FY2025.",
+      "source": "Costco FY2025 Form 10-K",
+      "situation": "Imagine a retail branch with 40 employees. Six experienced employees left in three months. A competitor offers slightly higher pay. The finance manager wants to control costs, while the store manager wants to retain skilled staff. There is a monthly budget of ₹40,000 for improvements (a classroom example in Indian currency).",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "What are the two most important aims of reward management here? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two relevant aims",
+              "marks": 2
+            },
+            {
+              "label": "Case reasons",
+              "marks": 2
+            },
+            {
+              "label": "Prioritisation",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Retention and attraction are immediate aims; motivation, customer service and cost control also matter. Link each aim to the case.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "How would you spend the ₹40,000? Explain your choice.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Budget allocation",
+              "marks": 2
+            },
+            {
+              "label": "Rationale",
+              "marks": 2
+            },
+            {
+              "label": "Within limit",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "For example ₹25,000 targeted pay adjustments, ₹10,000 training and ₹5,000 recognition; total ₹40,000. Base decisions on pay comparisons and exit feedback.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Why might a salary increase alone fail to stop resignations?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two non-pay causes",
+              "marks": 2
+            },
+            {
+              "label": "Reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Investigation",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Poor shifts, weak supervision or lack of promotion may remain. Suggest checking exit interviews and working conditions.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How will you know after three months whether your reward plan works?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Relevant measures",
+              "marks": 2
+            },
+            {
+              "label": "Baseline and timing",
+              "marks": 2
+            },
+            {
+              "label": "Cost check",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Track resignations, absenteeism, service scores and cost per retained employee; compare with the starting period.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "topic": "Incentives: Monetary & non-monetary",
+      "company": "SAP",
+      "industry": "Enterprise software",
+      "title": "Cash or career opportunities?",
+      "hook": "Imagine a software support team has ₹30,000 for an incentive pilot.",
+      "background": "SAP’s careers website describes employee recognition through its Appreciate programme, flexible work, family support and an employee share purchase plan. These are different parts of a wider reward offer.",
+      "source": "SAP Careers: benefits",
+      "situation": "Imagine a software support team has ₹30,000 for an incentive pilot. Some employees prefer cash, some want a training course, and others want flexibility. A team leader proposes giving the entire budget to the highest ticket closer, although some difficult tickets take much longer.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Suggest one cash incentive and two non-cash incentives that suit this team.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three incentives",
+              "marks": 2
+            },
+            {
+              "label": "Explain fit",
+              "marks": 2
+            },
+            {
+              "label": "Feasibility",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Cash bonus for verified service results; training opportunity and flexible scheduling, where feasible. Explain the different needs served.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Is giving all the money to the fastest employee a good idea? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Decision",
+              "marks": 2
+            },
+            {
+              "label": "Quality/complexity reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Alternative",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "No, speed alone may ignore complexity and quality; use customer feedback and resolution quality as well.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Design a plan within ₹30,000 that motivates different employees.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Budget split",
+              "marks": 2
+            },
+            {
+              "label": "Employee needs",
+              "marks": 2
+            },
+            {
+              "label": "Within limit",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example ₹18,000 cash awards and ₹12,000 learning budget, with no-cost recognition and schedule choices subject to staffing.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "What would you measure to check whether non-cash incentives really help?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Useful measures",
+              "marks": 2
+            },
+            {
+              "label": "Comparison",
+              "marks": 2
+            },
+            {
+              "label": "Employee feedback",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Compare engagement, learning completion, quality and retention before and after; ask employees what they value.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "topic": "Guidelines for an effective Incentive Plans",
+      "company": "Wells Fargo",
+      "industry": "Banking",
+      "title": "When targets become dangerous",
+      "hook": "You are part of an independent HR review team looking back at this real incident.",
+      "background": "In September 2016, the US Consumer Financial Protection Bureau found that Wells Fargo’s sales goals and financial incentives encouraged employees to open accounts without customers’ approval. In February 2020, the bank agreed to a $3 billion resolution of criminal and civil investigations into sales practices.",
+      "source": "CFPB enforcement announcement, 8 September 2016; US Department of Justice, 21 February 2020",
+      "situation": "You are part of an independent HR review team looking back at this real incident. Your task is to propose a safer plan for a similar bank. It still needs to increase business, but it must protect customers and employees from unfair pressure.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Why did the incentive plan create a serious problem?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Identifies incentives",
+              "marks": 2
+            },
+            {
+              "label": "Links to harm",
+              "marks": 2
+            },
+            {
+              "label": "Controls",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "It rewarded sales volume and encouraged pressure to meet goals, while customer consent and controls were inadequate. Connect the incentive to the harm.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Should the bank remove every sales incentive? Give reasons.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Position",
+              "marks": 2
+            },
+            {
+              "label": "Risks/benefits",
+              "marks": 2
+            },
+            {
+              "label": "Conditions",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Not necessarily; legitimate sales can be rewarded if verified and suitable. Explain benefits and risks of retaining incentives.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Suggest three rules to make a new incentive plan safe and fair.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three rules",
+              "marks": 2
+            },
+            {
+              "label": "Protective reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Practicality",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Realistic targets, documented consent, quality checks; alternatives include clear payout rules, independent audit and protected reporting.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How can HR detect misuse before it becomes a large problem?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Warning signs",
+              "marks": 2
+            },
+            {
+              "label": "Investigation",
+              "marks": 2
+            },
+            {
+              "label": "Prevention",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Review complaints, cancellations, unusual sales patterns and employee reports; investigate promptly and independently.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "topic": "Incentive Plans for White Collar Workers/ Salesmen",
+      "company": "Wells Fargo",
+      "industry": "Banking",
+      "title": "Redesign the sales commission",
+      "hook": "Imagine a financial services team has three sales officers.",
+      "background": "A 2021 US Department of Justice announcement described a settlement over allegations that Wells Fargo foreign-exchange sales staff overcharged customers; some bonuses were tied to revenue from foreign-exchange transactions. The bank admitted that many specialists had overcharged customers; this does not mean every employee acted improperly.",
+      "source": "US DOJ foreign-exchange settlement, 27 September 2021",
+      "situation": "Imagine a financial services team has three sales officers. A sells ₹10 lakh with 8 complaints; B sells ₹8 lakh with 1 complaint; C sells ₹6 lakh with no complaints and strong customer feedback. The company wants a commission plan that also protects customers. These figures are invented for the class.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Who appears to be the best performer? What else must you check?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Performance comparison",
+              "marks": 2
+            },
+            {
+              "label": "Missing evidence",
+              "marks": 2
+            },
+            {
+              "label": "Justified conclusion",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "B or C may be stronger on quality; A leads revenue. Check complaint validity, sales suitability, workload and verified net sales.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Design a commission plan that rewards sales without encouraging overcharging.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Commission design",
+              "marks": 2
+            },
+            {
+              "label": "Quality controls",
+              "marks": 2
+            },
+            {
+              "label": "Fairness",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Pay on verified suitable net sales, include customer quality measures, investigate valid complaints and exclude misconduct.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "If commission is 2% on verified sales, what does B earn on ₹8 lakh before any quality adjustment?",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Method",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Correct ₹16,000",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Eligibility",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "₹16,000 (₹8,00,000 × 2%). Explain that only verified eligible sales qualify.",
+          "expected": {
+            "values": [
+              {
+                "label": "Commission on Rs 8 lakh",
+                "value": 16000,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "text": "How should HR deal with a high seller who repeatedly breaks rules?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Fair response",
+              "marks": 2
+            },
+            {
+              "label": "Customer protection",
+              "marks": 2
+            },
+            {
+              "label": "Review targets",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Investigate fairly, protect customers, apply agreed payout and disciplinary rules, and review target pressure.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "topic": "Incentives For Management Employees",
+      "company": "Microsoft",
+      "industry": "Technology",
+      "title": "Reward a manager for more than profit",
+      "hook": "Imagine a technology division manager reaches the profit target by delaying staff training and a necessary security upgrade.",
+      "background": "Microsoft’s 2025 proxy filing describes executive cash incentives tied to financial and operational performance, alongside stock awards that extend across several years. This illustrates combining short-term and long-term rewards.",
+      "source": "Microsoft 2025 proxy statement, SEC filing",
+      "situation": "Imagine a technology division manager reaches the profit target by delaying staff training and a necessary security upgrade. The board has a target bonus of ₹2,00,000 and wants future managers to consider profit, people and security together.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Should the manager get the full bonus just for meeting profit goals? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Decision",
+              "marks": 2
+            },
+            {
+              "label": "Long-term risk",
+              "marks": 2
+            },
+            {
+              "label": "Agreed goals",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Not automatically. Delaying essential security or development can damage future performance; assess agreed operational and risk goals.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Divide 100 bonus points among profit, customer service, employee development and security. Explain.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Four weights",
+              "marks": 2
+            },
+            {
+              "label": "Justification",
+              "marks": 2
+            },
+            {
+              "label": "Total 100",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example 40, 20, 20, 20; totals 100. A serious confirmed compliance failure can also trigger an agreed eligibility rule.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "If the manager earns 75 out of 100 points, calculate the bonus using a straight-line formula.",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Formula",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Correct ₹1,50,000",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Condition",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "₹1,50,000 = ₹2,00,000 × 75%; subject to eligibility and any pre-agreed caps.",
+          "expected": {
+            "values": [
+              {
+                "label": "Bonus at 75 points",
+                "value": 150000,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "text": "Why might a reward paid over several years improve management decisions?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Long-term benefit",
+              "marks": 2
+            },
+            {
+              "label": "Explanation",
+              "marks": 2
+            },
+            {
+              "label": "Risk/oversight",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "It encourages sustainable performance and retention; explain risks of market changes and the need for independent oversight.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "topic": "Time based and Output based Incentive Plan",
+      "company": "Lincoln Electric",
+      "industry": "Manufacturing",
+      "title": "Speed versus quality",
+      "hook": "Imagine a factory worker can earn ₹100 per hour for eight hours, or ₹20 for each accepted unit.",
+      "background": "Lincoln Electric’s 2021 sustainability report describes piecework pay for production employees, meaning earnings can depend on units produced rather than only hours worked. Its incentive approach also includes an eligible annual bonus.",
+      "source": "Lincoln Electric 2021 sustainability report, incentive management section",
+      "situation": "Imagine a factory worker can earn ₹100 per hour for eight hours, or ₹20 for each accepted unit. Worker A makes 45 units, of which 40 pass quality checks. Worker B makes 35 units and all pass. The employer wants good output without unsafe work. This is a classroom calculation, not Lincoln Electric’s pay rate.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Calculate A’s pay under both methods.",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two methods",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Both correct results",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Accepted units",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "Time pay ₹800; output pay 40 × ₹20 = ₹800.",
+          "expected": {
+            "values": [
+              {
+                "label": "A time pay",
+                "value": 800,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              },
+              {
+                "label": "A output pay",
+                "value": 800,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "text": "Calculate B’s pay under both methods. Which system gives B more?",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two methods",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Both correct results",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Comparison",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "Time pay ₹800; output pay 35 × ₹20 = ₹700. Time pay is ₹100 higher.",
+          "expected": {
+            "values": [
+              {
+                "label": "B time pay",
+                "value": 800,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              },
+              {
+                "label": "B output pay",
+                "value": 700,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "text": "What problems can happen if pay depends only on output?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two risks",
+              "marks": 2
+            },
+            {
+              "label": "Explanation",
+              "marks": 2
+            },
+            {
+              "label": "Case link",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Rushing, unsafe work, poor quality and unfairness when machines fail. Explain at least two.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Propose a better system that protects both workers and the company.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Hybrid design",
+              "marks": 2
+            },
+            {
+              "label": "Protections",
+              "marks": 2
+            },
+            {
+              "label": "Practicality",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Guaranteed lawful time-based floor plus bonus on accepted output, with safe targets and fair treatment of downtime.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "topic": "Types of Incentives",
+      "company": "Delta Air Lines",
+      "industry": "Aviation",
+      "title": "Individual or team rewards?",
+      "hook": "Imagine an airport team includes baggage handlers, customer service staff and maintenance workers.",
+      "background": "Delta’s 2025 ESG information describes profit sharing and Shared Rewards as two ways of sharing business success with employees. Its earlier public description linked Shared Rewards to operational objectives.",
+      "source": "Delta ESG 2025: compensation and total rewards; Delta News Hub: annual profit sharing and Shared Rewards",
+      "situation": "Imagine an airport team includes baggage handlers, customer service staff and maintenance workers. Management wants to reward on-time departures. However, delays can also be caused by bad weather or a necessary safety inspection. Each department has different responsibilities.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Which work should receive an individual incentive and which should receive a team incentive?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Individual/team choice",
+              "marks": 2
+            },
+            {
+              "label": "Job examples",
+              "marks": 2
+            },
+            {
+              "label": "Justification",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Individual recognition for controllable service or improvement; team reward for coordinated baggage or departure performance. Justify both.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Should an employee lose a bonus because of bad weather? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Decision",
+              "marks": 2
+            },
+            {
+              "label": "Controllability",
+              "marks": 2
+            },
+            {
+              "label": "Fair adjustment",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Do not penalise events outside employee control; adjust measures for verified external disruptions.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Suggest one short-term and one long-term incentive for the airport team.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two incentive types",
+              "marks": 2
+            },
+            {
+              "label": "Timing and reasons",
+              "marks": 2
+            },
+            {
+              "label": "Relevance",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Short-term team quality reward; long-term profit sharing or career development reward. Explain timing.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "What rule should be added to prevent unsafe shortcuts?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Safety rule",
+              "marks": 2
+            },
+            {
+              "label": "Enforcement",
+              "marks": 2
+            },
+            {
+              "label": "Reporting protection",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Safety compliance must be a non-negotiable condition; protect reports of safety concerns and necessary delays.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "topic": "The concept of Performance - Linked Incentives (PLI)",
+      "company": "Lincoln Electric",
+      "industry": "Manufacturing",
+      "title": "Pay for results, not just effort",
+      "hook": "Imagine a factory supervisor has a maximum performance-linked incentive of ₹10,000.",
+      "background": "Lincoln Electric’s 2024 ESG employee development page describes an annual bonus for eligible employees based on company and individual performance.",
+      "source": "Lincoln Electric 2024 ESG: employee development",
+      "situation": "Imagine a factory supervisor has a maximum performance-linked incentive of ₹10,000. The proposed score is production 50%, quality 30% and teamwork 20%. The supervisor scores 90%, 80% and 100% respectively. A colleague argues the plan is too complicated.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Why is this plan different from a fixed salary?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Distinction",
+              "marks": 2
+            },
+            {
+              "label": "Performance link",
+              "marks": 2
+            },
+            {
+              "label": "Clear example",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Fixed salary is regular base pay; this variable reward depends on agreed results. Explain how results affect the bonus.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Calculate the total performance score and bonus.",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Weighted method",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Score and bonus",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Interpretation",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "45 + 24 + 20 = 89 points out of 100; ₹10,000 × 89% = ₹8,900.",
+          "expected": {
+            "values": [
+              {
+                "label": "Performance score",
+                "value": 89,
+                "tolerance": 0.01,
+                "unit": "points"
+              },
+              {
+                "label": "Bonus",
+                "value": 8900,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "text": "What could be unfair about the production score?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Unfair factor",
+              "marks": 2
+            },
+            {
+              "label": "Explains impact",
+              "marks": 2
+            },
+            {
+              "label": "Adjustment",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Breakdowns, supply problems or unequal resources can affect output. Verify controllable results and allow review.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How could HR make the plan easy to understand and check?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Clear communication",
+              "marks": 2
+            },
+            {
+              "label": "Verification",
+              "marks": 2
+            },
+            {
+              "label": "Review route",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Publish weights, data sources, example calculations and appeal process; explain the score at review meetings.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "topic": "Fringe Benefits – Practical Activity",
+      "company": "Amazon India",
+      "industry": "E-commerce and logistics",
+      "title": "Benefits employees actually need",
+      "hook": "Imagine a logistics office has ₹60,000 extra per month to improve employee benefits.",
+      "background": "Amazon India’s employee benefits page describes health coverage, parental leave and support for future savings for regular full-time employees. Eligibility and details depend on the applicable plan.",
+      "source": "Amazon India: employee benefits; SAP Careers: benefits",
+      "situation": "Imagine a logistics office has ₹60,000 extra per month to improve employee benefits. Night-shift staff need safer transport; parents ask for childcare help; other employees want medical support. Existing legal entitlements cannot be cut. HR must decide which extra benefits to fund.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Which two benefits should HR prioritise? Explain using employee needs.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two benefits",
+              "marks": 2
+            },
+            {
+              "label": "Need-based reasons",
+              "marks": 2
+            },
+            {
+              "label": "Priority",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Safe transport and health support are defensible; childcare may rank high depending on survey results. Prioritise safety, need and reach.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Create a monthly benefit budget within ₹60,000.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Budget split",
+              "marks": 2
+            },
+            {
+              "label": "Reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Limit respected",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example transport ₹30,000, health support ₹20,000, childcare assistance ₹10,000. Explain cost and eligibility.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "How can HR make benefits useful for night-shift and daytime employees?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Access solutions",
+              "marks": 2
+            },
+            {
+              "label": "Fairness",
+              "marks": 2
+            },
+            {
+              "label": "Consultation",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Offer shift-appropriate access, different appointment times and fair criteria; consult both groups.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Find one modern fringe benefit from another real company and explain whether it fits.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Real sourced benefit",
+              "marks": 2
+            },
+            {
+              "label": "Fit and limitations",
+              "marks": 2
+            },
+            {
+              "label": "Citation",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example SAP family support or Amazon Career Choice; name a credible source and explain cost, usefulness and access.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "topic": "Perk and Perquisites",
+      "company": "Emirates Group",
+      "industry": "Aviation",
+      "title": "Perks that are useful and fair",
+      "hook": "Imagine an airline office offers a travel discount, a meal allowance and a gym membership as extras.",
+      "background": "Emirates Group’s careers site lists employee benefits such as travel concessions, medical insurance and access to the Emirates Platinum Card subscription service with discounts. Terms and eligibility vary.",
+      "source": "Emirates Group Careers: working with us",
+      "situation": "Imagine an airline office offers a travel discount, a meal allowance and a gym membership as extras. Employees in ground operations say they rarely have time to travel. Others value the travel discount highly. HR can redesign one optional perk but must keep essential benefits unchanged.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Which of these extras may be most valuable to ground staff? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Suitable perk",
+              "marks": 2
+            },
+            {
+              "label": "Job-based reason",
+              "marks": 2
+            },
+            {
+              "label": "Employee input",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Meal allowance or accessible wellness support may be more practical; ask staff instead of assuming everyone has the same needs.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Is it unfair to offer a travel perk that not everyone uses? Explain.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Balanced position",
+              "marks": 2
+            },
+            {
+              "label": "Fairness reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Option",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Not automatically; unequal usefulness is a concern. Review access, eligibility and options of comparable value.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Suggest one alternative perk with a similar cost.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Alternative",
+              "marks": 2
+            },
+            {
+              "label": "Cost/value comparison",
+              "marks": 2
+            },
+            {
+              "label": "Feasibility",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Transport support, meal credit or wellness allowance, subject to cost and eligibility; explain how to keep value comparable.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How should HR communicate the difference between a perk and basic pay?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Pay/perk distinction",
+              "marks": 2
+            },
+            {
+              "label": "Communication",
+              "marks": 2
+            },
+            {
+              "label": "Conditions",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Show base pay separately from optional extras, explain conditions and tax implications where applicable, and avoid treating perks as guaranteed wages.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "topic": "Cafeteria Plan and Types",
+      "company": "Flipkart",
+      "industry": "E-commerce",
+      "title": "Let employees choose benefits",
+      "hook": "Imagine each employee gets 100 flexible benefit points after basic compulsory benefits are protected.",
+      "background": "In June 2019, Flipkart announced FlexBen, a flexible benefits programme intended to replace a uniform package with greater employee choice. Its announcement reported that around half of surveyed employees viewed benefits and policies as important to attracting and retaining staff.",
+      "source": "Flipkart FlexBen launch press release, 18 June 2019; Baxter India: flexible compensation and benefits",
+      "situation": "Imagine each employee gets 100 flexible benefit points after basic compulsory benefits are protected. Options are: extra health cover 50, childcare support 40, parent care 40, learning 30, wellness 20 and meal support 30. One employee has young children, another cares for parents, and another wants to study.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Choose a suitable package for each of the three employees within 100 points.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Suitable packages",
+              "marks": 2
+            },
+            {
+              "label": "Correct totals",
+              "marks": 2
+            },
+            {
+              "label": "Limits",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example parent: childcare 40 + health 50 = 90; caregiver: parent care 40 + health 50 = 90; learner: learning 30 + meal 30 + wellness 20 = 80. Other sensible combinations accepted.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Why is a flexible plan better than giving everyone the same extras?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Benefits of choice",
+              "marks": 2
+            },
+            {
+              "label": "Reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Drawback",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Different needs can be served with the same budget; recognise that complexity and unequal knowledge may be drawbacks.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Which cafeteria plan type fits this example: core-plus-option or full choice? Why?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Correct type",
+              "marks": 2
+            },
+            {
+              "label": "Core and options explanation",
+              "marks": 2
+            },
+            {
+              "label": "Relevance",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Core-plus-option, because compulsory core benefits remain and employees select additional benefits using points.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "What should HR do if employees choose poorly or do not understand the plan?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Support steps",
+              "marks": 2
+            },
+            {
+              "label": "Usability",
+              "marks": 2
+            },
+            {
+              "label": "Protect core",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Provide examples, simple guidance, enrolment support and review windows; retain essential protection.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "topic": "Employee Stock Option Plan (ESOP) and Profit-Sharing Plans",
+      "company": "Infosys and Delta",
+      "industry": "IT services and aviation",
+      "title": "Shares or cash?",
+      "hook": "Imagine an employee is offered either 100 stock options with an exercise price of ₹50 each, or a cash profit-sharing award of ₹4,000.",
+      "background": "Infosys’ 2025–26 ESG governance report describes share-based incentive plans, including restricted stock units (RSUs) with time- or performance-based vesting. Delta announced payment of $1.3 billion in 2026 for its 2025 profit sharing, equivalent to 8.9% of eligible annual earnings.",
+      "source": "Infosys ESG 2025–26: corporate governance; Delta profit sharing announcement, February 2026",
+      "situation": "Imagine an employee is offered either 100 stock options with an exercise price of ₹50 each, or a cash profit-sharing award of ₹4,000. At exercise, the share price could be ₹90 or ₹40. The options example is hypothetical; it is not the Infosys RSU scheme.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "If the share price is ₹90, calculate the potential option gain before tax and costs.",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Method",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "Gain ₹4,000",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Before tax/cost",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "100 × (₹90 − ₹50) = ₹4,000. Options give the right to buy at the exercise price.",
+          "expected": {
+            "values": [
+              {
+                "label": "Option gain",
+                "value": 4000,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "text": "What happens if the share price is only ₹40?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Method/logic",
+              "marks": 2
+            },
+            {
+              "label": "No gain",
+              "marks": 2
+            },
+            {
+              "label": "Cash comparison",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "No positive exercise gain; the employee would normally avoid exercising at ₹50 if market price is ₹40. Cash award has a fixed value in the scenario.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Which reward might suit an employee needing money soon? Which might suit a long-term employee?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two employee choices",
+              "marks": 2
+            },
+            {
+              "label": "Reasons",
+              "marks": 2
+            },
+            {
+              "label": "Risk/vesting",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Cash can suit near-term needs; stock-based incentives may suit long-term risk tolerance, subject to vesting and uncertainty.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Why should HR explain the difference between an option, an RSU and profit sharing?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three distinctions",
+              "marks": 2
+            },
+            {
+              "label": "Explanation",
+              "marks": 2
+            },
+            {
+              "label": "No guarantees",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Options have an exercise price; RSUs generally deliver shares on vesting under plan rules; profit sharing depends on company profits. Avoid promises of guaranteed gains.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "topic": "Reward Management as a Retention Strategy",
+      "company": "Amazon",
+      "industry": "E-commerce and logistics",
+      "title": "Keep people by helping them grow",
+      "hook": "Imagine a warehouse has 20 trained workers and four plan to leave.",
+      "background": "Amazon launched Career Choice in 2012 as an education and skills benefit for eligible hourly employees. Its public description says the programme supports career development within Amazon or elsewhere.",
+      "source": "Amazon: Career Choice programme; Costco: employee development and retention",
+      "situation": "Imagine a warehouse has 20 trained workers and four plan to leave. Two want higher pay, one wants a professional qualification and another wants a better shift. HR has ₹50,000 for a retention pilot. The manager wants to offer the same bonus to all four.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Why might the same bonus fail to retain all four employees?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Different needs",
+              "marks": 2
+            },
+            {
+              "label": "Case reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Listening",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Their reasons differ; money does not necessarily solve study needs or scheduling problems. Ask each employee what matters.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Propose a retention plan within ₹50,000.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Allocation",
+              "marks": 2
+            },
+            {
+              "label": "Rationale",
+              "marks": 2
+            },
+            {
+              "label": "Within budget",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example ₹25,000 targeted pay support, ₹20,000 learning support, ₹5,000 scheduling or recognition support. Confirm fair eligibility and costs.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Why might a company pay for a course even if an employee later leaves?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Business benefit",
+              "marks": 2
+            },
+            {
+              "label": "Employee benefit",
+              "marks": 2
+            },
+            {
+              "label": "Risk",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "It can build skills, attract applicants and improve trust; acknowledge the risk of losing trained workers.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "What measures will show if the plan is working after six months?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Measures",
+              "marks": 2
+            },
+            {
+              "label": "Baseline/timing",
+              "marks": 2
+            },
+            {
+              "label": "Cost",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Voluntary turnover, training participation, internal moves, satisfaction and retention costs compared with baseline.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "topic": "Role of HR in Reward Management System",
+      "company": "Infosys",
+      "industry": "IT services",
+      "title": "Fair awards across teams",
+      "hook": "Imagine HR receives complaints that a project manager nominates the same employees for quarterly awards.",
+      "background": "Infosys’ 2025–26 employee ESG report describes several recognition channels, including colleague appreciation and periodic awards across business units and locations.",
+      "source": "Infosys ESG Report 2025–26: employees",
+      "situation": "Imagine HR receives complaints that a project manager nominates the same employees for quarterly awards. Remote employees say their work is less visible. Finance wants proof that awards are worth the money. HR has one month to improve the process.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "What should HR investigate before changing the system?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Relevant evidence",
+              "marks": 2
+            },
+            {
+              "label": "Investigation method",
+              "marks": 2
+            },
+            {
+              "label": "Neutrality",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Review nomination and award patterns, eligibility, performance records and confidential employee feedback; do not assume complaints are proven.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Design a fair award approval process.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Process",
+              "marks": 2
+            },
+            {
+              "label": "Bias controls",
+              "marks": 2
+            },
+            {
+              "label": "Appeal",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Publish criteria, allow peer and manager nominations, require evidence, use a mixed review panel and an appeal route.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "How should HR explain the new process to all staff?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Communication methods",
+              "marks": 2
+            },
+            {
+              "label": "Accessibility",
+              "marks": 2
+            },
+            {
+              "label": "Contact",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Use a simple written guide, briefing for all shifts and remote staff, examples and a contact for questions.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How can HR and Finance check whether the system delivers value?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Measures",
+              "marks": 2
+            },
+            {
+              "label": "Joint review",
+              "marks": 2
+            },
+            {
+              "label": "Timing",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Track award distribution, participation, fairness feedback, budget and relevant performance outcomes; review quarterly.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "topic": "Latest Trends in Reward Management",
+      "company": "Netflix",
+      "industry": "Media",
+      "title": "Flexible pay and personalised benefits",
+      "hook": "Imagine an Indian technology company wants to modernise rewards for office and remote staff.",
+      "background": "Netflix’s careers page describes a choice between eligible salary and stock options and benefits that may vary by location. CIPD’s 2026 reward guidance discusses flexible benefits, financial and non-financial rewards and employee needs.",
+      "source": "Netflix: work-life philosophy; CIPD: reward factsheet (2026)",
+      "situation": "Imagine an Indian technology company wants to modernise rewards for office and remote staff. Employees request flexible benefits, clearer pay ranges and mental health support. The finance director can fund only two major changes this year.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Choose two changes you would introduce first. Explain your priorities.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Two trends",
+              "marks": 2
+            },
+            {
+              "label": "Business reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Affordability",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Flexible benefits and pay transparency, or well-being support, depending on evidence. Link choices to fairness, need and affordability.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "What risk could arise if employees choose stock options rather than cash salary?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Risk identification",
+              "marks": 2
+            },
+            {
+              "label": "Explanation",
+              "marks": 2
+            },
+            {
+              "label": "Mitigation",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Less predictable cash, share-price risk and misunderstanding of terms; provide clear information and voluntary choices.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "How can the company make pay ranges more transparent without revealing personal salaries?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Pay bands",
+              "marks": 2
+            },
+            {
+              "label": "Progression criteria",
+              "marks": 2
+            },
+            {
+              "label": "Privacy",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Publish role-based pay bands and progression criteria; protect individual data and explain market adjustments.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "How would you test whether your modern reward plan is successful?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Pilot measures",
+              "marks": 2
+            },
+            {
+              "label": "Comparison",
+              "marks": 2
+            },
+            {
+              "label": "Risk review",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Pilot with representative teams; compare benefit use, engagement, pay understanding, retention and cost. Review unintended effects.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "topic": "Case Study",
+      "company": "TD Bank",
+      "industry": "Banking",
+      "title": "Should leaders lose their bonuses?",
+      "hook": "You are on a board committee considering a similar bank’s reward policy.",
+      "background": "In its 2025 securities filing, TD Bank reported that its former CEO received no cash incentive or equity award for 2024 and that variable pay for other senior executive team members was reduced by at least 25% from target in light of the anti-money-laundering matter and overall bank performance.",
+      "source": "TD Bank 2025 filing: executive compensation decisions",
+      "situation": "You are on a board committee considering a similar bank’s reward policy. The bank made a profit but has a serious confirmed compliance failure. Staff are worried that all employees might lose bonuses even when they had no responsibility for the failure. The board wants a fair response.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Why might senior management bonuses be reduced even if the bank earns profit?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Leadership accountability",
+              "marks": 2
+            },
+            {
+              "label": "Risk reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Relevance",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Leaders are accountable for risk, controls and sustainable performance; profit alone is not enough.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Should every employee lose their bonus? Explain.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Fair decision",
+              "marks": 2
+            },
+            {
+              "label": "Evidence/role",
+              "marks": 2
+            },
+            {
+              "label": "Rights",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "No blanket penalty without considering role, responsibility, agreed plan and evidence; protect uninvolved employees and lawful entitlements.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Design a management incentive scorecard with four measures.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Four measures",
+              "marks": 2
+            },
+            {
+              "label": "Sensible weights",
+              "marks": 2
+            },
+            {
+              "label": "Risk gate",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example profit 30, compliance 30, customer outcomes 20, people 20. Include serious-breach eligibility gate and independent review.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "What actions should HR recommend to rebuild trust?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Trust steps",
+              "marks": 2
+            },
+            {
+              "label": "Implementation",
+              "marks": 2
+            },
+            {
+              "label": "Ownership",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Transparent explanation, fair review, protected reporting, training and monitoring; identify who owns each action.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "topic": "Revision",
+      "company": "Southwest Airlines",
+      "industry": "Aviation",
+      "title": "Build a complete reward package",
+      "hook": "Imagine a new regional airline has 100 staff and an extra annual reward budget of ₹10 lakh.",
+      "background": "Southwest’s careers site describes peer recognition through SWAG, retirement savings support and a history of profit sharing for employees.",
+      "source": "Southwest Careers: benefits",
+      "situation": "Imagine a new regional airline has 100 staff and an extra annual reward budget of ₹10 lakh. Some staff want immediate cash, others want retirement support, and others want recognition. The airline also needs to improve customer satisfaction and safe teamwork.",
+      "task": "Give practical answers. Use details from the case, explain your reasoning and consider fairness, cost and business results.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Classify three possible rewards as monetary or non-monetary, and short- or long-term.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three classifications",
+              "marks": 2
+            },
+            {
+              "label": "Timing",
+              "marks": 2
+            },
+            {
+              "label": "Accuracy",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example cash bonus: monetary/short-term; retirement contribution: financial/long-term; peer appreciation: non-monetary/short-term.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Allocate the ₹10 lakh among individual incentives, team incentives and benefits.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Allocation",
+              "marks": 2
+            },
+            {
+              "label": "Justification",
+              "marks": 2
+            },
+            {
+              "label": "Total",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example ₹3 lakh individual, ₹3 lakh team, ₹4 lakh benefits; total ₹10 lakh; justify distribution and protect legal entitlements.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "Explain how your plan avoids unfairness and unsafe behaviour.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Fairness controls",
+              "marks": 2
+            },
+            {
+              "label": "Safety rules",
+              "marks": 2
+            },
+            {
+              "label": "Practical",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Clear criteria, safety gate, team measures, evidence review and no penalties for justified safety delays.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Which four measures will you review after one year?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Four metrics",
+              "marks": 2
+            },
+            {
+              "label": "Review method",
+              "marks": 2
+            },
+            {
+              "label": "Baseline",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Retention, customer service, verified safety/compliance performance, reward cost or engagement; use baseline and follow-up.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "topic": "Seminar",
+      "company": "Baxter India and Flipkart",
+      "industry": "Healthcare and e-commerce",
+      "title": "Debate the future of benefits",
+      "hook": "Your class represents an HR consulting team.",
+      "background": "Baxter India’s benefits page describes a flexible compensation basket and choice in healthcare benefits. Flipkart’s 2019 FlexBen announcement also describes employee choice.",
+      "source": "Baxter India: benefits; Flipkart FlexBen launch, 2019",
+      "situation": "Your class represents an HR consulting team. A client with 200 employees wants to replace its identical optional benefits package with a flexible plan. Each group has five minutes to present a proposal to a panel acting as HR, Finance and employees.",
+      "task": "Present your solution in five minutes and answer panel questions.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks. Score out of 20. Multiply by 15/20 if this is used as the formal 15-mark seminar, subject to institutional approval.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Explain the client’s problem and use both real company examples to support your proposal.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Problem and examples",
+              "marks": 2
+            },
+            {
+              "label": "Evidence application",
+              "marks": 2
+            },
+            {
+              "label": "Accuracy",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Identify different needs and explain how both real organisations illustrate choice; do not claim outcomes without evidence.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Design a core-plus-option plan with at least four choices.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Core and four options",
+              "marks": 2
+            },
+            {
+              "label": "Design",
+              "marks": 2
+            },
+            {
+              "label": "Allowance",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Protect core benefits; optional choices may include parent cover, childcare, learning and wellness. Set clear allowance and eligibility.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "How will the proposal control costs and avoid excluding employees?",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Cost controls",
+              "marks": 2
+            },
+            {
+              "label": "Access",
+              "marks": 2
+            },
+            {
+              "label": "Support",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Fixed credits, transparent costs, accessible enrolment and review, with support for different roles and needs.",
+          "expected": null
+        },
+        {
+          "n": 4,
+          "text": "Defend your proposal against the panel’s strongest objection.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Objection",
+              "marks": 2
+            },
+            {
+              "label": "Reasoned defence",
+              "marks": 2
+            },
+            {
+              "label": "Pilot/evidence",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Address a plausible objection such as complexity or cost with evidence, a pilot and measurable review criteria.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "topic": "Assessment",
+      "company": "Delta Air Lines and Wells Fargo",
+      "industry": "Aviation and banking",
+      "title": "Reward results responsibly",
+      "hook": "Imagine a service company with 50 employees.",
+      "background": "Delta has published details of employee profit sharing; in February 2026 it announced $1.3 billion in payments for 2025 profits. The US CFPB’s 2016 Wells Fargo action illustrates the danger of sales targets without effective controls.",
+      "source": "Delta profit sharing, February 2026; CFPB Wells Fargo enforcement, September 2016; Faculty guide & evaluation; Use this guide after students have discussed or submitted their answers. Accept; different solutions that are relevant, practical, fair and supported by reasoning. Do not; require students to copy the model answer.; Common scoring scale for each question (5 marks); 5 – Complete, accurate answer with strong reasoning and relevant case details.; 4 – Good answer with a minor gap or limited explanation.; 3 – Main idea is correct, but reasoning or application is incomplete.; 2 – Some relevant points; important parts are missing.; 1 – Minimal relevant attempt.; 0 – No relevant response.; How to award marks consistently; For qualitative questions: award up to 2 marks for a correct relevant decision or; identification, 2 marks for reasoning and case application, and 1 mark for; completeness or practicality. For calculations: award 2 marks for method, 2 for; correct working/result, and 1 for interpretation or the additional requested point. Use; the specific scoring cues in the following pages.; Day 19 seminar conversion; Score the four questions out of 20, then multiply by 15/20 if using it as the formal 15-; mark seminar, subject to institutional approval. For Day 20, the case is a; supplementary written practice assessment, not a replacement for the prescribed; MCQ exam.; DAY 01 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Infosys | Who deserves appreciation?; Question 1 • 5 marks; Choose using evidence of impact, quality and contribution, not popularity. Any of the; three can win if justified; explain the trade-off.; Evaluation: Justified winner (2); evidence and comparison (2); clear trade-off (1).; Question 2 • 5 marks; Use a personal thank-you, peer nomination or team meeting appreciation. Explain; why each matches the contribution.; Evaluation: Two suitable methods (2); match to contributions (2); low cost (1).; Question 3 • 5 marks; Quiet contributors may feel ignored; perceived favouritism may reduce cooperation.; Explain how this affects morale.; Evaluation: Identifies bias (2); explains effects (2); case link (1).; Question 4 • 5 marks; Use published criteria (impact, quality, teamwork), documented nominations and a; review by more than one person.; Evaluation: Clear criteria (2); evidence and panel (2); consistency (1).; DAY 02 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Costco | Spend more on pay or save money?; Question 1 • 5 marks; Retention and attraction are immediate aims; motivation, customer service and cost; control also matter. Link each aim to the case.; Evaluation: Two relevant aims (2); case reasons (2); prioritisation (1).; Question 2 • 5 marks; For example ₹25,000 targeted pay adjustments, ₹10,000 training and ₹5,000; recognition; total ₹40,000. Base decisions on pay comparisons and exit feedback.; Evaluation: Budget allocation (2); rationale (2); within limit (1).; Question 3 • 5 marks; Poor shifts, weak supervision or lack of promotion may remain. Suggest checking; exit interviews and working conditions.; Evaluation: Two non-pay causes (2); reasoning (2); investigation (1).; Question 4 • 5 marks; Track resignations, absenteeism, service scores and cost per retained employee;; compare with the starting period.; Evaluation: Relevant measures (2); baseline and timing (2); cost check (1).; DAY 03 / FACULTY COPY / 20 MARKS; Suggested answers & marking; SAP | Cash or career opportunities?; Question 1 • 5 marks; Cash bonus for verified service results; training opportunity and flexible scheduling,; where feasible. Explain the different needs served.; Evaluation: Three incentives (2); explain fit (2); feasibility (1).; Question 2 • 5 marks; No, speed alone may ignore complexity and quality; use customer feedback and; resolution quality as well.; Evaluation: Decision (2); quality/complexity reasoning (2); alternative (1).; Question 3 • 5 marks; Example ₹18,000 cash awards and ₹12,000 learning budget, with no-cost recognition; and schedule choices subject to staffing.; Evaluation: Budget split (2); employee needs (2); within limit (1).; Question 4 • 5 marks; Compare engagement, learning completion, quality and retention before and after; ask; employees what they value.; Evaluation: Useful measures (2); comparison (2); employee feedback (1).; DAY 04 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Wells Fargo | When targets become dangerous; Question 1 • 5 marks; It rewarded sales volume and encouraged pressure to meet goals, while customer; consent and controls were inadequate. Connect the incentive to the harm.; Evaluation: Identifies incentives (2); links to harm (2); controls (1).; Question 2 • 5 marks; Not necessarily; legitimate sales can be rewarded if verified and suitable. Explain; benefits and risks of retaining incentives.; Evaluation: Position (2); risks/benefits (2); conditions (1).; Question 3 • 5 marks; Realistic targets, documented consent, quality checks; alternatives include clear; payout rules, independent audit and protected reporting.; Evaluation: Three rules (2); protective reasoning (2); practicality (1).; Question 4 • 5 marks; Review complaints, cancellations, unusual sales patterns and employee reports;; investigate promptly and independently.; Evaluation: Warning signs (2); investigation (2); prevention (1).; DAY 05 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Wells Fargo | Redesign the sales commission; Question 1 • 5 marks; B or C may be stronger on quality; A leads revenue. Check complaint validity, sales; suitability, workload and verified net sales.; Evaluation: Performance comparison (2); missing evidence (2); justified conclusion; (1).; Question 2 • 5 marks; Pay on verified suitable net sales, include customer quality measures, investigate; valid complaints and exclude misconduct.; Evaluation: Commission design (2); quality controls (2); fairness (1).; Question 3 • 5 marks; ₹16,000 (₹8,00,000 × 2%). Explain that only verified eligible sales qualify.; Evaluation: Method (2); correct ₹16,000 (2); eligibility (1).; Question 4 • 5 marks; Investigate fairly, protect customers, apply agreed payout and disciplinary rules, and; review target pressure.; Evaluation: Fair response (2); customer protection (2); review targets (1).; DAY 06 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Microsoft | Reward a manager for more than profit; Question 1 • 5 marks; Not automatically. Delaying essential security or development can damage future; performance; assess agreed operational and risk goals.; Evaluation: Decision (2); long-term risk (2); agreed goals (1).; Question 2 • 5 marks; Example 40, 20, 20, 20; totals 100. A serious confirmed compliance failure can also; trigger an agreed eligibility rule.; Evaluation: Four weights (2); justification (2); total 100 (1).; Question 3 • 5 marks; ₹1,50,000 = ₹2,00,000 × 75%; subject to eligibility and any pre-agreed caps.; Evaluation: Formula (2); correct ₹1,50,000 (2); condition (1).; Question 4 • 5 marks; It encourages sustainable performance and retention; explain risks of market changes; and the need for independent oversight.; Evaluation: Long-term benefit (2); explanation (2); risk/oversight (1).; DAY 07 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Lincoln Electric | Speed versus quality; Question 1 • 5 marks; Time pay ₹800; output pay 40 × ₹20 = ₹800.; Evaluation: Two methods (2); both correct results (2); accepted units (1).; Question 2 • 5 marks; Time pay ₹800; output pay 35 × ₹20 = ₹700. Time pay is ₹100 higher.; Evaluation: Two methods (2); both correct results (2); comparison (1).; Question 3 • 5 marks; Rushing, unsafe work, poor quality and unfairness when machines fail. Explain at; least two.; Evaluation: Two risks (2); explanation (2); case link (1).; Question 4 • 5 marks; Guaranteed lawful time-based floor plus bonus on accepted output, with safe targets; and fair treatment of downtime.; Evaluation: Hybrid design (2); protections (2); practicality (1).; DAY 08 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Delta Air Lines | Individual or team rewards?; Question 1 • 5 marks; Individual recognition for controllable service or improvement; team reward for; coordinated baggage or departure performance. Justify both.; Evaluation: Individual/team choice (2); job examples (2); justification (1).; Question 2 • 5 marks; Do not penalise events outside employee control; adjust measures for verified; external disruptions.; Evaluation: Decision (2); controllability (2); fair adjustment (1).; Question 3 • 5 marks; Short-term team quality reward; long-term profit sharing or career development; reward. Explain timing.; Evaluation: Two incentive types (2); timing and reasons (2); relevance (1).; Question 4 • 5 marks; Safety compliance must be a non-negotiable condition; protect reports of safety; concerns and necessary delays.; Evaluation: Safety rule (2); enforcement (2); reporting protection (1).; DAY 09 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Lincoln Electric | Pay for results, not just effort; Question 1 • 5 marks; Fixed salary is regular base pay; this variable reward depends on agreed results.; Explain how results affect the bonus.; Evaluation: Distinction (2); performance link (2); clear example (1).; Question 2 • 5 marks; 45 + 24 + 20 = 89 points out of 100; ₹10,000 × 89% = ₹8,900.; Evaluation: Weighted method (2); score and bonus (2); interpretation (1).; Question 3 • 5 marks; Breakdowns, supply problems or unequal resources can affect output. Verify; controllable results and allow review.; Evaluation: Unfair factor (2); explains impact (2); adjustment (1).; Question 4 • 5 marks; Publish weights, data sources, example calculations and appeal process; explain the; score at review meetings.; Evaluation: Clear communication (2); verification (2); review route (1).; DAY 10 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Amazon India | Benefits employees actually need; Question 1 • 5 marks; Safe transport and health support are defensible; childcare may rank high depending; on survey results. Prioritise safety, need and reach.; Evaluation: Two benefits (2); need-based reasons (2); priority (1).; Question 2 • 5 marks; Example transport ₹30,000, health support ₹20,000, childcare assistance ₹10,000.; Explain cost and eligibility.; Evaluation: Budget split (2); reasoning (2); limit respected (1).; Question 3 • 5 marks; Offer shift-appropriate access, different appointment times and fair criteria; consult; both groups.; Evaluation: Access solutions (2); fairness (2); consultation (1).; Question 4 • 5 marks; Example SAP family support or Amazon Career Choice; name a credible source and; explain cost, usefulness and access.; Evaluation: Real sourced benefit (2); fit and limitations (2); citation (1).; DAY 11 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Emirates Group | Perks that are useful and fair; Question 1 • 5 marks; Meal allowance or accessible wellness support may be more practical; ask staff; instead of assuming everyone has the same needs.; Evaluation: Suitable perk (2); job-based reason (2); employee input (1).; Question 2 • 5 marks; Not automatically; unequal usefulness is a concern. Review access, eligibility and; options of comparable value.; Evaluation: Balanced position (2); fairness reasoning (2); option (1).; Question 3 • 5 marks; Transport support, meal credit or wellness allowance, subject to cost and eligibility;; explain how to keep value comparable.; Evaluation: Alternative (2); cost/value comparison (2); feasibility (1).; Question 4 • 5 marks; Show base pay separately from optional extras, explain conditions and tax; implications where applicable, and avoid treating perks as guaranteed wages.; Evaluation: Pay/perk distinction (2); communication (2); conditions (1).; DAY 12 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Flipkart | Let employees choose benefits; Question 1 • 5 marks; Example parent: childcare 40 + health 50 = 90; caregiver: parent care 40 + health 50; = 90; learner: learning 30 + meal 30 + wellness 20 = 80. Other sensible combinations; accepted.; Evaluation: Suitable packages (2); correct totals (2); limits (1).; Question 2 • 5 marks; Different needs can be served with the same budget; recognise that complexity and; unequal knowledge may be drawbacks.; Evaluation: Benefits of choice (2); reasoning (2); drawback (1).; Question 3 • 5 marks; Core-plus-option, because compulsory core benefits remain and employees select; additional benefits using points.; Evaluation: Correct type (2); core and options explanation (2); relevance (1).; Question 4 • 5 marks; Provide examples, simple guidance, enrolment support and review windows; retain; essential protection.; Evaluation: Support steps (2); usability (2); protect core (1).; DAY 13 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Infosys and Delta | Shares or cash?; Question 1 • 5 marks; 100 × (₹90 − ₹50) = ₹4,000. Options give the right to buy at the exercise price.; Evaluation: Method (2); gain ₹4,000 (2); before tax/cost (1).; Question 2 • 5 marks; No positive exercise gain; the employee would normally avoid exercising at ₹50 if; market price is ₹40. Cash award has a fixed value in the scenario.; Evaluation: Method/logic (2); no gain (2); cash comparison (1).; Question 3 • 5 marks; Cash can suit near-term needs; stock-based incentives may suit long-term risk; tolerance, subject to vesting and uncertainty.; Evaluation: Two employee choices (2); reasons (2); risk/vesting (1).; Question 4 • 5 marks; Options have an exercise price; RSUs generally deliver shares on vesting under plan; rules; profit sharing depends on company profits. Avoid promises of guaranteed; gains.; Evaluation: Three distinctions (2); explanation (2); no guarantees (1).; DAY 14 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Amazon | Keep people by helping them grow; Question 1 • 5 marks; Their reasons differ; money does not necessarily solve study needs or scheduling; problems. Ask each employee what matters.; Evaluation: Different needs (2); case reasoning (2); listening (1).; Question 2 • 5 marks; Example ₹25,000 targeted pay support, ₹20,000 learning support, ₹5,000 scheduling; or recognition support. Confirm fair eligibility and costs.; Evaluation: Allocation (2); rationale (2); within budget (1).; Question 3 • 5 marks; It can build skills, attract applicants and improve trust; acknowledge the risk of losing; trained workers.; Evaluation: Business benefit (2); employee benefit (2); risk (1).; Question 4 • 5 marks; Voluntary turnover, training participation, internal moves, satisfaction and retention; costs compared with baseline.; Evaluation: Measures (2); baseline/timing (2); cost (1).; DAY 15 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Infosys | Fair awards across teams; Question 1 • 5 marks; Review nomination and award patterns, eligibility, performance records and; confidential employee feedback; do not assume complaints are proven.; Evaluation: Relevant evidence (2); investigation method (2); neutrality (1).; Question 2 • 5 marks; Publish criteria, allow peer and manager nominations, require evidence, use a mixed; review panel and an appeal route.; Evaluation: Process (2); bias controls (2); appeal (1).; Question 3 • 5 marks; Use a simple written guide, briefing for all shifts and remote staff, examples and a; contact for questions.; Evaluation: Communication methods (2); accessibility (2); contact (1).; Question 4 • 5 marks; Track award distribution, participation, fairness feedback, budget and relevant; performance outcomes; review quarterly.; Evaluation: Measures (2); joint review (2); timing (1).; DAY 16 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Netflix | Flexible pay and personalised benefits; Question 1 • 5 marks; Flexible benefits and pay transparency, or well-being support, depending on; evidence. Link choices to fairness, need and affordability.; Evaluation: Two trends (2); business reasoning (2); affordability (1).; Question 2 • 5 marks; Less predictable cash, share-price risk and misunderstanding of terms; provide clear; information and voluntary choices.; Evaluation: Risk identification (2); explanation (2); mitigation (1).; Question 3 • 5 marks; Publish role-based pay bands and progression criteria; protect individual data and; explain market adjustments.; Evaluation: Pay bands (2); progression criteria (2); privacy (1).; Question 4 • 5 marks; Pilot with representative teams; compare benefit use, engagement, pay understanding,; retention and cost. Review unintended effects.; Evaluation: Pilot measures (2); comparison (2); risk review (1).; DAY 17 / FACULTY COPY / 20 MARKS; Suggested answers & marking; TD Bank | Should leaders lose their bonuses?; Question 1 • 5 marks; Leaders are accountable for risk, controls and sustainable performance; profit alone is; not enough.; Evaluation: Leadership accountability (2); risk reasoning (2); relevance (1).; Question 2 • 5 marks; No blanket penalty without considering role, responsibility, agreed plan and evidence;; protect uninvolved employees and lawful entitlements.; Evaluation: Fair decision (2); evidence/role (2); rights (1).; Question 3 • 5 marks; Example profit 30, compliance 30, customer outcomes 20, people 20. Include serious-; breach eligibility gate and independent review.; Evaluation: Four measures (2); sensible weights (2); risk gate (1).; Question 4 • 5 marks; Transparent explanation, fair review, protected reporting, training and monitoring;; identify who owns each action.; Evaluation: Trust steps (2); implementation (2); ownership (1).; DAY 18 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Southwest Airlines | Build a complete reward package; Question 1 • 5 marks; Example cash bonus: monetary/short-term; retirement contribution: financial/long-; term; peer appreciation: non-monetary/short-term.; Evaluation: Three classifications (2); timing (2); accuracy (1).; Question 2 • 5 marks; Example ₹3 lakh individual, ₹3 lakh team, ₹4 lakh benefits; total ₹10 lakh; justify; distribution and protect legal entitlements.; Evaluation: Allocation (2); justification (2); total (1).; Question 3 • 5 marks; Clear criteria, safety gate, team measures, evidence review and no penalties for; justified safety delays.; Evaluation: Fairness controls (2); safety rules (2); practical (1).; Question 4 • 5 marks; Retention, customer service, verified safety/compliance performance, reward cost or; engagement; use baseline and follow-up.; Evaluation: Four metrics (2); review method (2); baseline (1).; DAY 19 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Baxter India and Flipkart | Debate the future of benefits; Question 1 • 5 marks; Identify different needs and explain how both real organisations illustrate choice; do; not claim outcomes without evidence.; Evaluation: Problem and examples (2); evidence application (2); accuracy (1).; Question 2 • 5 marks; Protect core benefits; optional choices may include parent cover, childcare, learning; and wellness. Set clear allowance and eligibility.; Evaluation: Core and four options (2); design (2); allowance (1).; Question 3 • 5 marks; Fixed credits, transparent costs, accessible enrolment and review, with support for; different roles and needs.; Evaluation: Cost controls (2); access (2); support (1).; Question 4 • 5 marks; Address a plausible objection such as complexity or cost with evidence, a pilot and; measurable review criteria.; Evaluation: Objection (2); reasoned defence (2); pilot/evidence (1).; DAY 20 / FACULTY COPY / 20 MARKS; Suggested answers & marking; Delta Air Lines and Wells Fargo | Reward results responsibly; Question 1 • 5 marks; Rising complaints, retention risk, possible overemphasis on sales; prioritise customer; protection and investigate causes rather than assume wrongdoing.; Evaluation: Three problems (2); urgency reasoning (2); avoid assumptions (1).; Question 2 • 5 marks; Example ₹2 lakh verified individual results, ₹1.5 lakh team quality, ₹1.5 lakh; retention/development; total ₹5 lakh; explain trade-offs.; Evaluation: Three allocations (2); justification (2); budget total (1).; Question 3 • 5 marks; ₹17,000 before adjustments; a pre-agreed and lawful eligibility/reduction rule applied; after fair investigation.; Evaluation: Formula (2); ₹17,000 (2); misconduct rule (1).; Question 4 • 5 marks; Set criteria and baseline; train managers, communicate rules, offer appeals, audit; complaints and payouts monthly, review retention and budget.; Evaluation: Implementation (2); review/communication (2); controls (1).",
+      "situation": "Imagine a service company with 50 employees. It has ₹5 lakh for annual variable rewards. Sales are increasing but customer complaints also increased from 10 to 25 per month. Five experienced employees left in six months. Management asks you to prepare a reward plan that increases performance without encouraging misconduct. Work individually.",
+      "task": "Write your own answers. Show calculations and explain your recommendations.",
+      "marking_note": "Each question is out of 5: up to 2 for a sound decision, 2 for reasoning that uses the case, 1 for completeness. Calculations: 2 for method, 2 for the correct result (checked in code), 1 for interpretation. Other well-argued answers can earn full marks. Supplementary written practice assessment. It does not replace the prescribed MCQ exam.",
+      "questions": [
+        {
+          "n": 1,
+          "text": "Identify three reward-related problems and explain the most urgent one.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three problems",
+              "marks": 2
+            },
+            {
+              "label": "Urgency reasoning",
+              "marks": 2
+            },
+            {
+              "label": "Avoid assumptions",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Rising complaints, retention risk, possible overemphasis on sales; prioritise customer protection and investigate causes rather than assume wrongdoing.",
+          "expected": null
+        },
+        {
+          "n": 2,
+          "text": "Allocate the ₹5 lakh across three reward categories and justify the plan.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Three allocations",
+              "marks": 2
+            },
+            {
+              "label": "Justification",
+              "marks": 2
+            },
+            {
+              "label": "Budget total",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Example ₹2 lakh verified individual results, ₹1.5 lakh team quality, ₹1.5 lakh retention/development; total ₹5 lakh; explain trade-offs.",
+          "expected": null
+        },
+        {
+          "n": 3,
+          "text": "If an employee’s target bonus is ₹20,000 and the verified score is 85%, calculate the bonus. Then suggest a rule for confirmed misconduct.",
+          "type": "calculation",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Formula",
+              "marks": 2,
+              "kind": "method"
+            },
+            {
+              "label": "₹17,000",
+              "marks": 2,
+              "kind": "result"
+            },
+            {
+              "label": "Misconduct rule",
+              "marks": 1,
+              "kind": "interpretation"
+            }
+          ],
+          "suggested_answer": "₹17,000 before adjustments; a pre-agreed and lawful eligibility/reduction rule applied after fair investigation.",
+          "expected": {
+            "values": [
+              {
+                "label": "Bonus at 85%",
+                "value": 17000,
+                "tolerance": 0.5,
+                "unit": "Rs"
+              }
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "text": "Explain how HR should implement, communicate and review the plan over six months.",
+          "type": "open",
+          "marks": 5,
+          "criteria": [
+            {
+              "label": "Implementation",
+              "marks": 2
+            },
+            {
+              "label": "Review/communication",
+              "marks": 2
+            },
+            {
+              "label": "Controls",
+              "marks": 1
+            }
+          ],
+          "suggested_answer": "Set criteria and baseline; train managers, communicate rules, offer appeals, audit complaints and payouts monthly, review retention and budget.",
+          "expected": null
+        }
+      ]
+    }
+  ]
+}

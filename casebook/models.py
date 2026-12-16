@@ -153,6 +153,8 @@ class Case(Base):
     background: Mapped[str] = mapped_column(Text, default="")
     source: Mapped[str] = mapped_column(Text, default="")
     situation: Mapped[str] = mapped_column(Text, default="")
+    # "Your task" line shown to students under the questions.
+    task: Mapped[str] = mapped_column(Text, default="")
     # Free text shown to the admin as "How the AI marks this case".
     marking_note: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(16), default="ai_draft")
