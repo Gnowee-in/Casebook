@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from casebook.auth import hash_password
 from casebook.config import settings
-from casebook.models import ROLE_ADMIN, ROLE_STUDENT, Course, Subject, User
+from casebook.models import ROLE_ADMIN, ROLE_STUDENT, Course, Subject, User, utcnow
 
 log = logging.getLogger("casebook.seed")
 
@@ -99,8 +99,41 @@ def ensure_syllabus(db: Session, course: Course) -> None:
     log.info("Loaded syllabus: %d subjects", len(data["subjects"]))
 
 
+def ensure_casebook(db: Session, course: Course) -> None:
+    """Load the 2.7 casebook as case #1 of each day, approve 2.7 and point
+    "today" at its Day 9 so the student side has something to show."""
+    from casebook.models import Case
+    from casebook.services.cases import new_case
+
+    data = json.loads((SEED_DIR / "casebook_2_7.json").read_text())
+    subject = db.scalar(select(Subject).where(Subject.course_id == course.id, Subject.code == data["subject"]))
+    if subject is None:
+        return
+    days = {d.n: d for d in subject.days}
+    added = 0
+    for cd in data["cases"]:
+        day = days.get(cd["day"])
+        if day is None:
+            continue
+        if db.scalar(select(Case).where(Case.day_id == day.id, Case.origin == "casebook")):
+            continue
+        for other in day.cases:
+            other.idx += 1
+        db.add(new_case(day, cd, idx=1, origin="casebook", status="edited"))
+        added += 1
+    if added:
+        subject.status = "approved"
+        subject.approved_at = subject.approved_at or utcnow()
+        day9 = days.get(9)
+        if day9 is not None:
+            course.current_day_id = day9.id
+        log.info("Loaded %d casebook cases into %s", added, subject.code)
+    db.flush()
+
+
 def run(db: Session) -> None:
     course = get_course(db)
     ensure_admin(db)
     ensure_demo_students(db)
     ensure_syllabus(db, course)
+    ensure_casebook(db, course)
