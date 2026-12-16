@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Students</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+input{font:inherit}
+.t{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;border:1px solid #e4e4e7;border-radius:12px}
+.t th,.t td{padding:10px 16px;border-bottom:1px solid #e4e4e7;text-align:left;vertical-align:middle;font-weight:400}
+.t thead th{font-size:13px;font-weight:500;color:#71717a;background:#fafafa}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 760px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="AdminNav" active="students" hint-size="240px,640px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Students</h1>
+        <p style="margin: 0; font-size: 14px; color: #71717a">2026 batch · 42 students · 137 days of cases so far</p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <div style="position: relative; display: flex; align-items: center">
+          <span style="position: absolute; left: 10px; color: #71717a; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+          <input aria-label="Search students" placeholder="Search by name or email" style="height: 40px; width: 240px; padding: 0 12px 0 34px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px; box-sizing: border-box">
+        </div>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>Import CSV</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="overflow-x: auto">
+          <table class="t">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 28%">Student</th>
+                <th scope="col" style="width: 28%">Email</th>
+                <th scope="col" style="width: 16%">Days submitted</th>
+                <th scope="col" style="width: 12%">Average</th>
+                <th scope="col" style="width: 16%">Last answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">NP</span><span style="font-weight: 500">Neha Pillai</span></span></th>
+                <td style="color: #52525b">neha.pillai@yourschool.edu</td>
+                <td>137 / 137</td>
+                <td style="font-weight: 500">16.8</td>
+                <td style="color: #52525b">Day 8 · yesterday</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</span><span style="font-weight: 500">Arjun Menon</span></span></th>
+                <td style="color: #52525b">arjun.menon@yourschool.edu</td>
+                <td>136 / 137</td>
+                <td style="font-weight: 500">15.9</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">FR</span><span style="font-weight: 500">Fathima Rasheed</span></span></th>
+                <td style="color: #52525b">fathima.rasheed@yourschool.edu</td>
+                <td>137 / 137</td>
+                <td style="font-weight: 500">17.2</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">RN</span><span style="font-weight: 500">Rahul Nair</span></span></th>
+                <td style="color: #52525b">rahul.nair@yourschool.edu</td>
+                <td>130 / 137</td>
+                <td style="font-weight: 500">14.1</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">ST</span><span style="font-weight: 500">Sneha Thomas</span></span></th>
+                <td style="color: #52525b">sneha.thomas@yourschool.edu</td>
+                <td>137 / 137</td>
+                <td style="font-weight: 500">18.0</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">VP</span><span style="font-weight: 500">Vishnu Prasad</span></span></th>
+                <td style="color: #52525b">vishnu.prasad@yourschool.edu</td>
+                <td><span style="color: #b91c1c">119 / 137</span></td>
+                <td style="font-weight: 500">12.6</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AK</span><span style="font-weight: 500">Anjana Krishnan</span></span></th>
+                <td style="color: #52525b">anjana.krishnan@yourschool.edu</td>
+                <td>135 / 137</td>
+                <td style="font-weight: 500">16.4</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+              <tr>
+                <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">DM</span><span style="font-weight: 500">Divya Menon</span></span></th>
+                <td style="color: #52525b">divya.menon@yourschool.edu</td>
+                <td>128 / 137</td>
+                <td style="font-weight: 500">13.8</td>
+                <td style="color: #52525b">Day 9 · today</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #71717a">
+          <span>Showing 8 of 42 · averages are out of 20, confirmed marks only</span>
+          <div style="display: flex; gap: 8px">
+            <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #a1a1aa; font: inherit; font-size: 13px">Previous</button>
+            <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 13px; cursor: pointer">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <section style="flex: 1 1 300px; min-width: 0; border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Add a student</h2>
+          <p style="margin: 0; font-size: 13px; color: #71717a; line-height: 1.5">They’ll get an email to set a password, then sign in on the Student tab.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="nm" style="font-size: 14px; font-weight: 500">Full name</label>
+          <input id="nm" placeholder="e.g. Rohan Das" style="height: 40px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="em" style="font-size: 14px; font-weight: 500">Email</label>
+          <input id="em" type="email" placeholder="name@yourschool.edu" style="height: 40px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="bt" style="font-size: 14px; font-weight: 500">Batch</label>
+          <select id="bt" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; background: #ffffff"><option>2026 batch</option></select>
+        </div>
+        <button type="button" style="height: 40px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Add and send invite</button>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

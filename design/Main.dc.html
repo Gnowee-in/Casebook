@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+input::placeholder{color:#a1a1aa}
+@media (max-width:767px){.lg-hero{padding:24px !important;gap:24px !important}.lg-h1{font-size:26px !important}.lg-list,.lg-foot{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 900px">
+  <div class="lg-hero" style="flex: 1 1 480px; background: #18181b; color: #fafafa; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+    <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px">
+      <span style="width: 32px; height: 32px; border-radius: 8px; background: #fafafa; color: #18181b; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+      <span>Casebook</span>
+    </div>
+    <div style="max-width: 520px; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-size: 14px; color: #a1a1aa">PG Diploma in Human Resource Management</p>
+      <h1 class="lg-h1" style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em">Today’s subject, real company cases, and marks your teacher confirms.</h1>
+      <div class="lg-list" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #d4d4d8">
+        <div style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>One subject a day, straight from the syllabus</div>
+        <div style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Up to 10 cases a day — pick the one you like</div>
+        <div style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Feedback on every question, not just a total</div>
+      </div>
+    </div>
+    <p class="lg-foot" style="margin: 0; font-size: 13px; color: #a1a1aa">[School name] · 2026 batch</p>
+  </div>
+
+  <div style="flex: 999 1 560px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+    <div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Sign in</h2>
+        <p style="margin: 0; font-size: 14px; color: #71717a">Use the email your institute gave you.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #f4f4f5; border-radius: 10px">
+        <button type="button" onClick="{{pickStudent}}" style="height: 36px; border: 0; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; {{studentTab}}">Student</button>
+        <button type="button" onClick="{{pickAdmin}}" style="height: 36px; border: 0; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; {{adminTab}}">Admin</button>
+      </div>
+      <p style="margin: -12px 0 0; font-size: 13px; color: #71717a">{{hint}}</p>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="email" style="font-size: 14px; font-weight: 500">Email</label>
+          <input id="email" type="email" placeholder="{{email}}" style="height: 40px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <label for="password" style="font-size: 14px; font-weight: 500">Password</label>
+            <a href="#" style="font-size: 13px; text-underline-offset: 3px">Forgot password?</a>
+          </div>
+          <input id="password" type="password" value="password123" style="height: 40px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        </div>
+        <a href="{{href}}" style="height: 44px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Sign in</a>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; color: #a1a1aa; font-size: 12px">
+        <span style="flex: 1; height: 1px; background: #e4e4e7"></span>
+        <span>NO ACCOUNT?</span>
+        <span style="flex: 1; height: 1px; background: #e4e4e7"></span>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #71717a; text-align: center; line-height: 1.5">Student accounts are created by your institute’s admin. Ask them to add you to the batch.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const admin = s.role === 'admin';
+    const on = 'background:#ffffff;color:#09090b;box-shadow:0 1px 3px rgba(0,0,0,.1)';
+    const off = 'background:transparent;color:#52525b';
+    return {
+      studentTab: admin ? off : on,
+      adminTab: admin ? on : off,
+      pickStudent: () => this.setState({ role: 'student' }),
+      pickAdmin: () => this.setState({ role: 'admin' }),
+      href: admin ? 'AdminOverview.dc.html' : 'StudentToday.dc.html',
+      hint: admin ? 'Review cases, manage rules and confirm marks.' : 'See today’s subject, pick a case and submit your answer.',
+      email: admin ? 'admin@yourschool.edu' : 'you@yourschool.edu'
+    };
+  }
+}
+</script>
+</body>
+</html>

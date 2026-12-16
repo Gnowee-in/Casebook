@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav class="nv" aria-label="Student" style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; box-sizing: border-box; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+  <div class="nv-brand" style="display: flex; align-items: center; gap: 10px; padding: 4px 6px">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #18181b; color: #fafafa; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+    <div class="nv-brandtext" style="display: flex; flex-direction: column; min-width: 0">
+      <span style="font-size: 14px; font-weight: 600">Casebook</span>
+      <span style="font-size: 12px; color: #71717a">PGD HRM · 2026 batch</span>
+    </div>
+  </div>
+
+  <div class="nv-grp" style="display: flex; flex-direction: column; gap: 2px">
+    <a class="nv-i" href="StudentToday.dc.html" style="height: 36px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-size: 14px; text-decoration: none; background: {{td.bg}}; color: {{td.fg}}; font-weight: {{td.fw}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>Home</a>
+    <a class="nv-i" href="StudentMarks.dc.html" style="height: 36px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-size: 14px; text-decoration: none; background: {{rs.bg}}; color: {{rs.fg}}; font-weight: {{rs.fw}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M8 17v-5M13 17V8M18 17v-9"></path></svg><span style="flex: 1">Results</span><span style="font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #dbeafe; color: #1e40af">1 new</span></a>
+  </div>
+
+  <div class="nv-user" style="border-top: 1px solid #e4e4e7; padding-top: 16px; display: flex; align-items: center; gap: 10px">
+    <span style="width: 32px; height: 32px; border-radius: 999px; background: #e4e4e7; color: #18181b; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">NP</span>
+    <div class="nv-utext" style="display: flex; flex-direction: column; min-width: 0; flex: 1">
+      <span style="font-size: 13px; font-weight: 500">Neha Pillai</span>
+      <span style="font-size: 12px; color: #71717a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">neha.pillai@yourschool.edu</span>
+    </div>
+    <a href="Main.dc.html" aria-label="Sign out" style="width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #52525b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg></a>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["today","results"],"default":"today"},"$preview":{"width":240,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'today';
+    const s = (k) => a === k
+      ? { bg: '#e9e9ec', fg: '#09090b', fw: '500' }
+      : { bg: 'transparent', fg: '#52525b', fw: '400' };
+    return { td: s('today'), rs: s('results') };
+  }
+}
+</script>
+</body>
+</html>

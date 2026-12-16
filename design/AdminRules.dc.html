@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;border:1px solid #e4e4e7;border-radius:12px}
+.t th,.t td{padding:12px 16px;border-bottom:1px solid #e4e4e7;text-align:left;vertical-align:middle;font-weight:400;line-height:1.45}
+.t thead th{font-size:13px;font-weight:500;color:#71717a;background:#fafafa}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 1040px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="AdminNav" active="rules" hint-size="240px,640px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px; max-width: 680px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">AI rules</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #71717a">What the AI follows when it writes cases and when it marks answers. If two rules clash, the narrower one wins: one subject beats a day type, and both beat all subjects.</p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <div style="position: relative; display: flex; align-items: center">
+          <span style="position: absolute; left: 10px; color: #71717a; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+          <input aria-label="Search rules" placeholder="Search rules" style="height: 40px; width: 220px; padding: 0 12px 0 34px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; box-sizing: border-box">
+        </div>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add rule</button>
+      </div>
+    </div>
+
+    <div style="border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
+      <span style="color: #1d4ed8; flex: none; padding-top: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg></span>
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 500; color: #1e40af">Suggested marking rule · from your mark change on Arjun Menon’s answer, 2.7 Day 9</span>
+        <span style="font-size: 14px; line-height: 1.5; color: #172554">Count any factor outside the worker’s control (breakdowns, supply delays, unequal machines) as a valid “unfair factor”, even if the student doesn’t use the word “controllable”.</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #bfdbfe; border-radius: 8px; background: #ffffff; color: #1e3a8a; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Dismiss</button>
+        <button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Save rule</button>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Writing rules</h2>
+        <span style="font-size: 13px; color: #71717a">Used when cases are written · 5 of 6 on</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 46%">Rule</th>
+              <th scope="col" style="width: 18%">Applies to</th>
+              <th scope="col" style="width: 22%">Came from</th>
+              <th scope="col" style="width: 7%">On</th>
+              <th scope="col" style="width: 7%"><br></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Include at least one calculation question in each case.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">AI chat · 2.9 Day 21 · today</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Ask for specific benefits and risks tied to the case, never just “discuss”.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">Your edit · 2.9 Day 21 · today</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Use Indian companies when a reliable public source exists.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">Written by you · 2 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row" style="color: #71717a">Write amounts in ₹ using lakh and crore.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">AI chat · 2.2 Day 9 · 3 Dec</td>
+              <td><button type="button" role="switch" aria-checked="false" aria-label="Rule off" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #e4e4e7; display: flex; align-items: center; padding: 2px; box-sizing: border-box; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.15)"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">On practical days, ask for the full document (letter, checklist, calendar), not questions about it.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">Practical days</span></td>
+              <td style="font-size: 13px; color: #52525b">Written by you · 4 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Labour law cases must name the Act and section they test.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">2.8 Labor Legislations</span></td>
+              <td style="font-size: 13px; color: #52525b">Your edit · 2.8 Day 11 · 9 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Marking rules</h2>
+        <span style="font-size: 13px; color: #71717a">Used when answers are marked · 3 of 3 on</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 46%">Rule</th>
+              <th scope="col" style="width: 18%">Applies to</th>
+              <th scope="col" style="width: 22%">Came from</th>
+              <th scope="col" style="width: 7%">On</th>
+              <th scope="col" style="width: 7%"><br></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Accept a different method if it reaches the right figure and the working is shown.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">Your mark change · 2.7 Day 7 · 8 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Don’t take marks off for spelling or grammar unless the meaning is unclear.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">All subjects</span></td>
+              <td style="font-size: 13px; color: #52525b">Written by you · 2 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+            <tr>
+              <th scope="row">On seminar days, mark the proposal’s reasoning, not presentation style.</th>
+              <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5">Seminar days</span></td>
+              <td style="font-size: 13px; color: #52525b">Written by you · 2 Dec</td>
+              <td><button type="button" role="switch" aria-checked="true" aria-label="Rule on" style="width: 36px; height: 20px; border: 0; border-radius: 999px; background: #18181b; display: flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: flex-end; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 999px; background: #ffffff"></span></button></td>
+              <td><button type="button" aria-label="More" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #52525b; cursor: pointer">•••</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

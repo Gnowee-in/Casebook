@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 1160px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="StudentNav" active="today" hint-size="240px,300px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <p style="margin: 0; font-size: 13px; color: #71717a">Tuesday, 15 December 2026 · Today’s topic is Day 9</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Good morning, Neha</h1>
+      </div>
+      <sc-if value="{{notToday}}" hint-placeholder-val="{{false}}">
+        <button type="button" onClick="{{backToday}}" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back to today’s topic</button>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <div style="flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 6px">
+        <label for="subject" style="font-size: 13px; font-weight: 500; color: #52525b">Subject</label>
+        <select id="subject" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><option>2.7 Strategic Reward and Incentive Management</option><option>2.6 Compensation and Reward Management</option><option>2.5 Advanced Concept in Training</option><option>2.4 Training and Development</option><option>2.3 Modern HR practices in Hiring</option><option>2.2 Recruitment and Selection</option><option>2.1 Organizational Behaviour</option><option>2.8 Labor Legislations</option></select>
+      </div>
+      <div style="flex: 2 1 360px; max-width: 560px; display: flex; flex-direction: column; gap: 6px; position: relative">
+        <span id="topic-label" style="font-size: 13px; font-weight: 500; color: #52525b">Topic</span>
+        <button type="button" onClick="{{toggle}}" aria-haspopup="listbox" aria-labelledby="topic-label" style="height: 40px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; color: #09090b; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #71717a; flex: none">Day {{selN}}</span>
+          <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{heroTopic}}</span>
+          <sc-if value="{{selHasChip}}" hint-placeholder-val="{{true}}"><span style="font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 6px; flex: none; {{selChipStyle}}">{{selChip}}</span></sc-if>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+          <div role="listbox" aria-labelledby="topic-label" style="position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; max-height: 380px; overflow-y: auto; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 1px">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="20">
+              <button type="button" role="option" onClick="{{d.pick}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 6px; text-align: left; font: inherit; color: inherit; cursor: pointer; background: {{d.bg}}">
+                <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #71717a; width: 20px; flex: none">{{d.n}}</span>
+                <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; font-weight: {{d.fw}}">{{d.t}}</span>
+                <sc-if value="{{d.hasChip}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 6px; flex: none; {{d.chipStyle}}">{{d.chip}}</span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <span style="flex: 1 1 160px; font-size: 13px; color: #71717a; padding-bottom: 11px">8 of 20 done · average 16.6 / 20</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="border-radius: 12px; background: #18181b; color: #fafafa; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 13px; color: #a1a1aa">{{heroLabel}}</span>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">{{heroTopic}}</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span style="font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #27272a; color: #e4e4e7">{{heroKind}} day</span>
+            <span style="font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #27272a; color: #e4e4e7">4 questions · 20 marks</span>
+            <span style="font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; {{heroStatusStyle}}">{{heroStatus}}</span>
+          </div>
+        </div>
+
+        <sc-if value="{{isOpen}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <h2 style="margin: 0; font-size: 18px; font-weight: 600">Choose your case</h2>
+                <p style="margin: 0; font-size: 14px; color: #71717a">All 10 are the same difficulty. You can switch until you submit.</p>
+              </div>
+              <a href="StudentCase.dc.html" style="height: 40px; padding: 0 16px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none">Open {{pickedName}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <sc-for list="{{cases}}" as="c" hint-placeholder-count="10">
+                <button type="button" onClick="{{c.pick}}" style="flex: 1 1 440px; text-align: left; font: inherit; color: inherit; background: #ffffff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; border: {{c.border}}; box-shadow: {{c.ring}}">
+                  <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><span style="font-size: 13px; color: #71717a">{{c.co}}</span><span style="font-size: 12px; font-weight: 500; color: #1d4ed8">{{c.tag}}</span></span>
+                  <span style="font-size: 15px; font-weight: 600; line-height: 1.35">{{c.title}}</span>
+                  <sc-if value="{{c.hasHook}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #52525b; line-height: 1.5">{{c.hook}}</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+          <div style="border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+            <div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
+              <span style="width: 40px; height: 40px; border-radius: 999px; background: #f0fdf4; color: #15803d; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
+                <span style="font-size: 16px; font-weight: 600">You’ve finished this topic</span>
+                <span style="font-size: 14px; color: #52525b">{{doneCo}} · {{doneTitle}}</span>
+              </div>
+              <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em">{{doneMark}}<span style="font-size: 15px; color: #71717a; font-weight: 500"> / 20</span></span>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #52525b">You can do one case per topic, so the other cases for this day are closed. Your marks were confirmed by your teacher.</p>
+            <a href="{{feedbackHref}}" style="align-self: flex-start; height: 40px; padding: 0 16px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; text-decoration: none">See marks and feedback</a>
+          </div>
+        </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const TODAY = 9;
+    const topics = [
+      ['Rewards and Recognitions', 'Topic'],
+      ['Aims of Reward Management', 'Topic'],
+      ['Incentives: Monetary & non-monetary', 'Topic'],
+      ['Guidelines for an effective Incentive Plans', 'Topic'],
+      ['Incentive Plans for White Collar Workers/ Salesmen', 'Topic'],
+      ['Incentives For Management Employees', 'Topic'],
+      ['Time based and Output based Incentive Plan', 'Topic'],
+      ['Types of Incentives', 'Topic'],
+      ['The concept of Performance-Linked Incentives (PLI)', 'Topic'],
+      ['Fringe Benefits – Practical Activity', 'Practical'],
+      ['Perk and Perquisites', 'Topic'],
+      ['Cafeteria Plan and Types', 'Topic'],
+      ['Employee Stock Option Plan (ESOP) and Profit-Sharing Plans', 'Topic'],
+      ['Reward Management as a Retention Strategy', 'Topic'],
+      ['Role of HR in Reward Management System', 'Topic'],
+      ['Latest Trends in Reward Management', 'Topic'],
+      ['Case Study', 'Case study'],
+      ['Revision', 'Revision'],
+      ['Seminar', 'Seminar'],
+      ['Assessment', 'Assessment']
+    ];
+    const done = {
+      1: ['Infosys', 'Who deserves appreciation?', 17],
+      2: ['Costco', 'Spend more on pay or save money?', 17],
+      3: ['SAP', 'Cash or career opportunities?', 16],
+      4: ['Wells Fargo', 'When targets become dangerous', 17],
+      5: ['Wells Fargo', 'Redesign the sales commission', 16],
+      6: ['Microsoft', 'Reward a manager for more than profit', 15],
+      7: ['Lincoln Electric', 'Speed versus quality', 18],
+      8: ['Delta Air Lines', 'Individual or team rewards?', 17]
+    };
+    const today = [
+      ['Lincoln Electric', 'Pay for results, not just effort', 'A supervisor scores 90%, 80% and 100% on a ₹10,000 incentive. Work out the bonus and test whether the plan is fair.'],
+      ['Delta Air Lines', 'A team bonus tied to on-time departures', 'Baggage, service and maintenance staff share one target. What happens when bad weather causes the delay?'],
+      ['Microsoft', 'Scoring a manager on more than profit', 'A manager hits the profit target by delaying training and a security upgrade. Split a ₹2,00,000 bonus across four measures.'],
+      ['Infosys', 'Shares that vest on performance', 'Should a young analyst prefer performance-based share units or a cash incentive this year?'],
+      ['TD Bank', 'When performance pay meets a compliance failure', 'Profit is up but a serious compliance failure is confirmed. Whose variable pay should change?'],
+      ['Wells Fargo', 'Targets that reward the wrong thing', 'Design a sales incentive that can’t be met by opening accounts customers never asked for.'],
+      ['Southwest Airlines', 'Profit sharing or individual targets?', 'A regional airline must choose between one company-wide pool and individual performance targets.'],
+      ['SAP', 'Recognition next to a cash incentive', 'A support team has ₹30,000. Mix cash and recognition so slow, difficult tickets still count.'],
+      ['Costco', 'Higher fixed pay or a bigger bonus?', 'A retail chain keeps losing staff. Would raising base pay work better than adding a performance-linked incentive?'],
+      ['Amazon', 'An incentive for warehouse shift leads', 'Set weights for speed, accuracy and safety for 12 shift leads, then calculate one payout.']
+    ];
+    const later = {
+      10: 'Amazon India|Benefits employees actually need;Infosys|Health cover for parents: worth the cost?;Tata Steel|A benefits budget for shop-floor staff;Wipro|Childcare support or a flexible allowance?;HDFC Bank|Compare two benefit packages in rupees;Zomato|Benefits for delivery partners and office staff;Classroom scenario|New trends: wellness, learning and mobility;Maruti Suzuki|Transport and canteen: still valued?;Accenture India|Mental health support as a benefit;Classroom scenario|A start-up’s first benefits plan',
+      11: 'Emirates Group|Perks that are useful and fair;Google|Free meals: perk or productivity tool?;Infosys|A company car for managers only?;TCS|Tax on perquisites and take-home pay;Taj Hotels|Staff stays and discounts;Classroom scenario|A club membership nobody uses;Reliance Retail|Employee discounts across stores;Air India|Travel concessions for families;Classroom scenario|Perks for remote staff;Bajaj Auto|A vehicle purchase scheme for staff',
+      12: 'Flipkart|Let employees choose benefits;Classroom scenario|A ₹60,000 benefit wallet;Infosys|Choosing between insurance top-ups;Swiggy|Flexible benefits for young staff;Deloitte India|A points-based benefit menu;Classroom scenario|When everyone picks the same option;ITC|Core benefits versus optional extras;Classroom scenario|Explaining choices to employees;Mahindra|Benefits across age groups;Classroom scenario|Keeping a cafeteria plan within budget',
+      13: 'Infosys and Delta|Shares or cash?;Flipkart|ESOPs after a buyback;Southwest Airlines|Profit sharing for every employee;Classroom scenario|A vesting schedule for a start-up;Classroom scenario|Cash bonus or stock in a down year;Paytm|ESOP value when the share price falls;Classroom scenario|Splitting a profit pool by grade;Tata Motors|Profit sharing in a cyclical business;Classroom scenario|Explaining ESOPs to new hires;Classroom scenario|Calculating an ESOP gain',
+      14: 'Amazon|Keep people by helping them grow;Infosys|A retention bonus for key engineers;Classroom scenario|Exit interviews point to pay;Costco|Steady pay to keep store staff;Classroom scenario|Counter-offers: yes or no?;Microsoft|Career paths as a reward;Classroom scenario|Rewarding long service;HCLTech|Learning budgets to keep talent;Classroom scenario|Cost of keeping vs cost of hiring;Southwest Airlines|Culture and rewards together',
+      15: 'Infosys|Fair awards across teams;Classroom scenario|HR audits a bonus list;Wells Fargo|HR’s role in checking incentive risk;Classroom scenario|A pay equity review;SAP|Explaining reward changes;Classroom scenario|HR and finance disagree on the budget;Microsoft|Calibrating ratings across teams;Classroom scenario|Handling a reward complaint;TD Bank|Linking pay to compliance;Classroom scenario|Writing a reward policy',
+      16: 'Netflix|Flexible pay and personalised benefits;Classroom scenario|Pay ranges in job posts;Salesforce|Wellbeing days as a reward;Classroom scenario|Paying for skills, not titles;Infosys|Hybrid work allowances;Classroom scenario|Instant recognition apps;Unilever|Flexible work as a reward;Classroom scenario|Rewards for gig workers;Classroom scenario|Personalised benefit nudges;Microsoft|Rewards in a hybrid workplace',
+      17: 'TD Bank|Should leaders lose their bonuses?;Wells Fargo|Clawing back executive pay;Classroom scenario|A bonus after a safety incident;Classroom scenario|A bonus target that hurt quality;Infosys|Executive pay and shareholder votes;Classroom scenario|Malus or clawback?;Delta Air Lines|Sharing profit after a hard year;Classroom scenario|The CEO pay ratio debate;Microsoft|Linking leader pay to culture;Classroom scenario|Redesigning rewards after a scandal',
+      18: 'Southwest Airlines|Build a complete reward package;Classroom scenario|A reward package for a hospital;Infosys|A full package for freshers;Classroom scenario|A package for a sales team;Costco|Pay, benefits and growth together;Classroom scenario|A package for a small factory;Amazon India|A package for warehouse staff;Classroom scenario|A package for a call centre;Flipkart|A package for tech staff;Classroom scenario|A package for a hotel',
+      19: 'Baxter India and Flipkart|Debate the future of benefits;Classroom scenario|Debate: cash or benefits?;Classroom scenario|Debate: ESOPs for everyone?;Netflix|Debate: unlimited leave;Classroom scenario|Debate: open pay ranges;Classroom scenario|Debate: a four-day week as a reward;Classroom scenario|Debate: team or individual bonus?;Infosys|Debate: hybrid allowances;Classroom scenario|Debate: recognition over money;Classroom scenario|Debate: rewards for gig workers',
+      20: 'Delta Air Lines and Wells Fargo|Reward results responsibly;Lincoln Electric and Costco|Output pay or steady pay?;Microsoft and SAP|Rewarding managers fairly;Infosys and Flipkart|Shares, benefits and retention;Amazon and Southwest|Growth and profit sharing;TD Bank and Netflix|Leader pay and flexibility;Emirates and Costco|Perks and fair pay;Classroom scenario|A full reward review for a bank;Classroom scenario|A full reward review for a factory;Classroom scenario|A full reward review for a retailer'
+    };
+    const s = this.state || {};
+    const day = s.day ?? TODAY;
+    const picked = s.picked ?? 0;
+    const isDone = !!done[day];
+    const days = topics.map((t, i) => {
+      const n = i + 1;
+      const d = done[n];
+      const chip = d ? d[2] + '/20' : (n === TODAY ? 'Today' : '');
+      return {
+        n, t: t[0], chip, hasChip: !!chip,
+        chipStyle: n === TODAY ? 'background:#18181b;color:#fafafa' : 'background:#f4f4f5;color:#3f3f46',
+        bg: n === day ? '#f4f4f5' : 'transparent',
+        fw: n === day ? '600' : '400',
+        pick: () => this.setState({ day: n, picked: 0, open: false })
+      };
+    });
+    const raw = day === TODAY ? today : (later[day] ? later[day].split(';').map((x) => x.split('|')) : []);
+    const cases = raw.map((c, i) => ({
+      co: c[0], title: c[1], hook: c[2] || '', hasHook: !!c[2],
+      tag: i === picked ? 'Selected' : '',
+      border: i === picked ? '1px solid #18181b' : '1px solid #e4e4e7',
+      ring: i === picked ? '0 0 0 3px #e4e4e7' : '0 1px 2px rgba(0,0,0,.04)',
+      pick: () => this.setState({ picked: i })
+    }));
+    const when = day === TODAY ? 'Today' : (isDone ? 'Done' : (day < TODAY ? 'Earlier topic' : 'Later topic'));
+    const d = done[day];
+    return {
+      days, cases,
+      open: !!s.open,
+      toggle: () => this.setState({ open: !s.open }),
+      selN: day,
+      selChip: days[day - 1].chip,
+      selHasChip: days[day - 1].hasChip,
+      selChipStyle: days[day - 1].chipStyle,
+      notToday: day !== TODAY,
+      backToday: () => this.setState({ day: TODAY, picked: 0, open: false }),
+      heroLabel: 'Day ' + day + ' of 20 · ' + when + ' · Strategic Reward and Incentive Management',
+      heroTopic: topics[day - 1][0],
+      heroKind: topics[day - 1][1],
+      heroStatus: isDone ? 'Done · ' + d[2] + '/20' : 'Not submitted yet',
+      heroStatusStyle: isDone ? 'background:#dcfce7;color:#14532d' : 'background:#fef3c7;color:#78350f',
+      isOpen: !isDone,
+      isDone,
+      pickedName: raw[picked] ? raw[picked][0] : '',
+      doneCo: d ? d[0] : '',
+      doneTitle: d ? d[1] : '',
+      doneMark: d ? d[2] : '',
+      feedbackHref: day === 8 ? 'StudentResult.dc.html' : 'StudentMarks.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

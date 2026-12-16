@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 960px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="AdminNav" active="overview" hint-size="240px,640px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <p style="margin: 0; font-size: 13px; color: #71717a">Tuesday, 15 December 2026</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Overview</h1>
+        <p style="margin: 0; font-size: 14px; color: #71717a">PG Diploma in Human Resource Management · 2026 batch · 42 students</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="AdminUpload.dc.html" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>Upload syllabus</a>
+        <a href="AdminSubject.dc.html" style="height: 40px; padding: 0 16px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none">Review next subject<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <div style="flex: 1 1 200px; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        <span style="font-size: 13px; font-weight: 500; color: #71717a">Subjects approved</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">8 <span style="font-size: 16px; color: #71717a; font-weight: 500">/ 10</span></span>
+        <span style="font-size: 13px; color: #71717a">2 waiting for your review</span>
+      </div>
+      <div style="flex: 1 1 200px; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        <span style="font-size: 13px; font-weight: 500; color: #71717a">Course progress</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">Day 139 <span style="font-size: 16px; color: #71717a; font-weight: 500">/ 240</span></span>
+        <div style="height: 6px; background: #f4f4f5; border-radius: 999px; overflow: hidden"><div style="width: 58%; height: 100%; background: #18181b"></div></div>
+      </div>
+      <div style="flex: 1 1 200px; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        <span style="font-size: 13px; font-weight: 500; color: #71717a">Marks to confirm</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">14</span>
+        <span style="font-size: 13px; color: #b91c1c">3 flagged: AI not sure</span>
+      </div>
+      <div style="flex: 1 1 200px; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+        <span style="font-size: 13px; font-weight: 500; color: #71717a">Active AI rules</span>
+        <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">8</span>
+        <span style="font-size: 13px; color: #71717a">5 writing · 3 marking</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 13px; color: #71717a">Today for students</span>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 600">Strategic Reward and Incentive Management · Day 9</h2>
+              <p style="margin: 0; font-size: 14px; color: #52525b">The concept of Performance-Linked Incentives (PLI)</p>
+            </div>
+            <span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">Approved</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Answers submitted</span><span style="font-weight: 500">31 of 42</span></div>
+            <div style="height: 8px; background: #f4f4f5; border-radius: 999px; overflow: hidden"><div style="width: 74%; height: 100%; background: #18181b"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e4e4e7; padding-top: 16px">
+            <span style="font-size: 13px; font-weight: 500; color: #71717a">Most picked cases (10 offered)</span>
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Lincoln Electric · Pay for results, not just effort</span><span style="color: #71717a">12</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Delta Air Lines · A team bonus tied to on-time departures</span><span style="color: #71717a">7</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Microsoft · Scoring a manager on more than profit</span><span style="color: #71717a">5</span></div>
+          </div>
+          <a href="AdminMarking.dc.html" style="align-self: flex-start; height: 36px; padding: 0 14px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px; font-weight: 500; display: flex; align-items: center; text-decoration: none; color: #18181b">Open marking queue</a>
+        </section>
+
+        <section style="border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+          <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">Waiting for your review</h2>
+          <p style="margin: 0 0 8px; font-size: 14px; color: #71717a">Students see nothing from a subject until you approve all of it.</p>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #e4e4e7; flex-wrap: wrap">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #71717a; width: 32px">2.9</span>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 500">Performance Management</span>
+              <span style="font-size: 13px; color: #71717a">25 days · 250 cases · 3 edited by you</span>
+            </div>
+            <span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a">In review</span>
+            <a href="AdminSubject.dc.html" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; text-decoration: none">Continue</a>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #e4e4e7; flex-wrap: wrap">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #71717a; width: 32px">2.10</span>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 500">Corporate Communication and Business Etiquette</span>
+              <span style="font-size: 13px; color: #71717a">40 days · 400 cases · not opened yet</span>
+            </div>
+            <span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f4f4f5; color: #18181b; border: 1px solid #e4e4e7">Ready</span>
+            <a href="AdminSubject.dc.html" style="height: 36px; padding: 0 14px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 14px; font-weight: 500; display: flex; align-items: center; text-decoration: none">Start review</a>
+          </div>
+        </section>
+      </div>
+
+      <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Needs attention</h2>
+          <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #b45309; flex: none; padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span>2.5 Advanced Concept in Training has no topic for Day 16. <a href="AdminSyllabus.dc.html" style="text-underline-offset: 3px">Add topic</a></span></div>
+          <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #b45309; flex: none; padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span>2.3’s description is identical to 2.2’s. <a href="AdminSyllabus.dc.html" style="text-underline-offset: 3px">Edit</a></span></div>
+          <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #b91c1c; flex: none; padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span>3 answers flagged — the AI wasn’t confident. <a href="AdminMarking.dc.html" style="text-underline-offset: 3px">Review</a></span></div>
+        </section>
+
+        <section style="border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04)">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Recent activity</h2>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">You saved a writing rule</span><span style="font-size: 13px; color: #71717a">“Include at least one calculation question” · 10 min ago</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">AI regenerated 2.9 Performance Management</span><span style="font-size: 13px; color: #71717a">247 cases rewritten, 3 edited cases kept · 1 h ago</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">You confirmed 9 marks</span><span style="font-size: 13px; color: #71717a">2.7 Day 8 · Yesterday</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">You approved 2.8 Labor Legislations</span><span style="font-size: 13px; color: #71717a">25 days · 250 cases · 12 Dec</span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subject cases</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+@media (max-width:767px){.cs-list{display:none !important}.cs-pick{display:flex !important}.cs-pad{padding-left:16px !important;padding-right:16px !important}.cs-ind{margin-left:0 !important}.cs-mar{margin-left:16px !important;margin-right:16px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 1600px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="AdminNav" active="review" hint-size="240px,500px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #71717a; display: flex; gap: 6px"><a href="AdminSyllabus.dc.html" style="color: #71717a; text-decoration: none">Subjects</a><span>/</span><span style="color: #09090b">2.9</span></nav>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+          <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Performance Management</h1>
+          <span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a">In review</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #71717a">25 days · 250 cases · written using 6 rules · 3 cases edited by you</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="AdminDialogs.dc.html" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Regenerate subject</a>
+        <a href="AdminDialogs.dc.html" style="height: 40px; padding: 0 16px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approve all 25 days</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <div style="flex: 1 1 260px; max-width: 360px; display: flex; flex-direction: column; gap: 6px">
+        <label for="subj" style="font-size: 13px; font-weight: 500; color: #52525b">Subject</label>
+        <select id="subj" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><option>2.9 Performance Management · In review</option><option>2.10 Corporate Communication · Ready</option><option>2.8 Labor Legislations · Approved</option><option>2.7 Strategic Reward and Incentive · Live</option><option>2.6 Compensation and Reward · Approved</option><option>2.5 Advanced Concept in Training · Approved</option><option>2.4 Training and Development · Approved</option><option>2.3 Modern HR practices in Hiring · Approved</option><option>2.2 Recruitment and Selection · Approved</option><option>2.1 Organizational Behaviour · Approved</option></select>
+      </div>
+      <div style="flex: 2 1 340px; max-width: 520px; display: flex; flex-direction: column; gap: 6px">
+        <label for="day" style="font-size: 13px; font-weight: 500; color: #52525b">Day</label>
+        <select id="day" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><option>Day 1 · Introduction to Performance Management System</option><option>Day 2 · Overview of Performance Management Process</option><option>Day 3 · Organizational Context in PMS</option><option>Day 4 · Implications of Structure and Values (Case study) · edited</option><option>Day 5 · Defining and Measuring Performance</option><option>Day 6 · Goals vs. Objectives, Goal Setting (MBO)</option><option>Day 7 · A goals grid for strategic planning</option><option>Day 8 · Job Analysis</option><option>Day 9 · Features of a strong PMS</option><option>Day 10 · Performance-based Compensation</option><option>Day 11 · Benefits of Performance-based Compensation</option><option>Day 12 · Challenges of Performance-based Compensation · edited</option><option>Day 13 · Elements of Performance System</option><option>Day 14 · Measuring Extra-Role Performance: OCB</option><option>Day 15 · OCBI and OCBO</option><option>Day 16 · KRAs and KPIs</option><option>Day 17 · Critical Incident Technique, Balanced Scorecard</option><option>Day 18 · BARS, 360 Degree Appraisal</option><option>Day 19 · Steps for a Performance Appraisal Meeting</option><option>Day 20 · Performance Improvement Plan</option><option selected>Day 21 · Current Trends in Performance Appraisal Systems · edited</option><option>Day 22 · Role of HR in Performance Management</option><option>Day 23 · Case Study and Revision (Case study)</option><option>Day 24 · Seminar</option><option>Day 25 · Assessment</option></select>
+      </div>
+      <span style="flex: 1 1 200px; font-size: 13px; color: #71717a; padding-bottom: 11px">Topic day · 10 cases, same difficulty · 4 questions × 5 marks</span>
+    </div>
+
+    <div class="cs-pick" style="display: none; flex-direction: column; gap: 6px">
+      <label for="casepick" style="font-size: 13px; font-weight: 500; color: #52525b">Case (10 for this day)</label>
+      <select id="casepick" value="{{selStr}}" onChange="{{onCase}}" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 14px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><option value="0">1 · Adobe — Replacing the annual review with regular check-ins</option><option value="1">2 · Deloitte — Rating fewer things, more often</option><option value="2">3 · Accenture — Dropping yearly rankings for a large workforce</option><option value="3">4 · Microsoft — Life after forced ranking</option><option value="4">5 · General Electric — From annual ratings to frequent feedback</option><option value="5">6 · IBM — Short-term goals and quarterly feedback</option><option value="6">7 · Netflix — Written peer feedback instead of ratings</option><option value="7">8 · Cargill — Everyday performance conversations</option><option value="8">9 · Classroom scenario — A 300-person IT services firm tries quarterly reviews</option><option value="9">10 · Classroom scenario — Rating hospital nurses fairly across shifts</option></select>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section class="cs-list" aria-label="Cases for this day" style="flex: 1 1 280px; max-width: 340px; min-width: 0; border: 1px solid #e4e4e7; border-radius: 12px; padding: 6px; background: #fafafa; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #71717a; padding: 8px 10px 6px">10 cases for Day 21</span>
+        <sc-for list="{{list}}" as="c" hint-placeholder-count="10">
+          <button type="button" onClick="{{c.pick}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 8px; text-align: left; font: inherit; color: inherit; cursor: pointer; border: {{c.border}}; background: {{c.bg}}">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #71717a; width: 18px; flex: none; padding-top: 1px">{{c.n}}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 12px; color: #71717a">{{c.co}}</span>
+              <span style="font-size: 14px; font-weight: 500; line-height: 1.35">{{c.title}}</span>
+              <span style="font-size: 12px; color: {{c.statusColor}}">{{c.status}} · {{c.mix}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </section>
+
+      <article style="flex: 999 1 520px; min-width: 0; border: 1px solid #e4e4e7; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); display: flex; flex-direction: column">
+        <div class="cs-pad" style="padding: 20px 24px; border-bottom: 1px solid #e4e4e7; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+          <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 13px; color: #71717a">Case {{cur.n}} of 10 · {{cur.co}}</span>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">{{cur.title}}</h2>
+            <span style="font-size: 12px; color: {{cur.statusColor}}">{{cur.status}} · {{cur.mix}}</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Regenerate case</button>
+            <a href="AdminCase.dc.html" style="height: 36px; padding: 0 12px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Edit with AI</a>
+          </div>
+        </div>
+
+        <div class="cs-pad" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #e4e4e7">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #71717a; letter-spacing: 0.04em">REAL COMPANY BACKGROUND</span>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6">{{cur.bgText}}</p>
+            <span style="font-size: 12px; color: #71717a">Source: {{cur.src}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 10px">
+            <span style="font-size: 12px; font-weight: 600; color: #71717a; letter-spacing: 0.04em">CLASSROOM SITUATION</span>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6">{{cur.sit}}</p>
+          </div>
+        </div>
+
+        <div class="cs-pad" style="padding: 16px 24px 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600">Questions and how each is marked</h3>
+          <span style="font-size: 13px; color: #71717a">Total 20 marks</span>
+        </div>
+        <sc-for list="{{cur.qs}}" as="q" hint-placeholder-count="4">
+          <div class="cs-pad" style="padding: 14px 24px 16px; border-bottom: 1px solid #f4f4f5; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #71717a; padding-top: 1px; flex: none">{{q.n}}</span>
+              <span style="flex: 1 1 220px; font-size: 14px; font-weight: 500; line-height: 1.5">{{q.q}}</span>
+              <span style="font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 6px; flex: none; {{q.typeStyle}}">{{q.type}} · 5</span>
+            </div>
+            <div class="cs-ind" style="margin-left: 32px; display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{q.crit}}" as="k" hint-placeholder-count="3">
+                <span style="font-size: 12px; padding: 4px 9px; border-radius: 6px; border: 1px solid #e4e4e7; color: #3f3f46">{{k.l}} <strong style="font-weight: 600; color: #09090b">{{k.m}}</strong></span>
+              </sc-for>
+            </div>
+            <div class="cs-ind" style="margin-left: 32px; font-size: 13px; line-height: 1.55; color: #3f3f46"><span style="font-weight: 500; color: #71717a">Suggested answer: </span>{{q.ans}}</div>
+            <sc-if value="{{q.hasCheck}}" hint-placeholder-val="{{false}}">
+              <div class="cs-ind" style="margin-left: 32px; font-size: 13px; color: #15803d; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Numbers checked in code: {{q.check}}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <div class="cs-mar" style="margin: 16px 24px 24px; padding: 14px 16px; border-radius: 10px; background: #f4f4f5; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.55; color: #3f3f46">
+          <span style="font-size: 13px; font-weight: 600; color: #09090b">How the AI marks this case</span>
+          <span>{{cur.howOpen}}</span>
+          <sc-if value="{{cur.hasCalc}}" hint-placeholder-val="{{true}}"><span>The calculation answer is checked in code, so only the method and explanation are left to the AI.</span></sc-if>
+          <span>Answers it isn’t sure about are flagged for you. 3 marking rules apply — <a href="AdminRules.dc.html" style="text-underline-offset: 3px">see AI rules</a>.</span>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = [
+      ['Adobe', 'Replacing the annual review with regular check-ins', 'Edited by you',
+        'Adobe dropped its annual performance review in 2012 and replaced it with “Check-in”: regular conversations in which managers and employees agree expectations and talk about feedback through the year.',
+        'Adobe — Check-in, company website',
+        'Imagine a marketing agency in Kochi where 12 managers each lead a team of 8. It runs one annual review every March, and each manager spends about two weeks (80 hours) on it. Ratings cluster at “meets expectations”, and three good designers left after reviews they felt were unfair. The director wants to try monthly check-ins for six months.',
+        [
+          ['What problems with the annual review does this case show? Name two and explain each.', 'O', 'Two problems named:2;Explained with case details:2;Link to performance:1', 'Ratings bunch at “meets expectations”, so they don’t separate strong and weak work; feedback comes once a year, too late to act on; good designers left after reviews they saw as unfair.'],
+          ['What should a monthly check-in cover? Suggest three things and say why.', 'O', 'Three relevant items:2;A reason for each:2;Fits a 30-minute meeting:1', 'Progress on agreed goals, what is blocking the person and what help they need, and next month’s priorities — each keeps feedback current and useful.'],
+          ['If each of the 12 managers holds a 30-minute check-in with each of their 8 team members every month, how many manager hours does that take in a month and in a year? Compare this with the 80 hours per manager the annual review takes now.', 'C', 'Method:2;Correct result:2;Comparison with annual review:1', '12 × 8 × 0.5 h = 48 hours a month, 576 hours a year, against 12 × 80 = 960 hours for the annual review.', '48 h a month · 576 h a year · 960 h now'],
+          ['How will you know after six months whether check-ins work better? Give three measures.', 'O', 'Three measures:2;Compared with a baseline:2;Where the data comes from:1', 'Staff turnover, survey scores on useful feedback and manager hours spent — each compared with the six months before, using HR records and a short survey.']
+        ]],
+      ['Deloitte', 'Rating fewer things, more often', 'AI draft',
+        'In 2015 Deloitte redesigned its performance management, replacing annual ratings with frequent “performance snapshots” in which team leaders answer a few questions about each person’s work.',
+        'Harvard Business Review, “Reinventing Performance Management”, 2015',
+        'Imagine a 400-person audit firm in Bengaluru where managers spend days writing long annual appraisals that staff rarely read. The partners want something shorter that happens after every project.',
+        [
+          ['Why might long annual appraisals fail in this firm?', 'O', 'Two reasons:2;Linked to the case:2;Clear explanation:1', 'They take managers days to write, staff rarely read them, and they arrive too late to change how a project goes.'],
+          ['Give two benefits of frequent feedback and one risk, using details from the case.', 'O', 'Two benefits:2;One real risk:2;Uses case details:1', 'Problems get fixed during the project and feedback is fresher; the risk is extra admin for managers if snapshots aren’t kept short.'],
+          ['A manager leads 10 people on 4 projects a year and spends 15 minutes on each snapshot. How many hours is that a year, compared with 6 hours per person for the old appraisal?', 'C', 'Method:2;Correct result:2;Comparison:1', '10 × 4 × 0.25 h = 10 hours a year, against 10 × 6 = 60 hours before.', '10 h a year · 60 h before'],
+          ['Write the three questions you would ask team leaders in each snapshot.', 'O', 'Three clear questions:2;About work, not personality:2;Quick to answer:1', 'Would you staff this person again? Did they meet the project’s goals? Which skill should they work on next?']
+        ]],
+      ['Accenture', 'Dropping yearly rankings for a large workforce', 'AI draft',
+        'In 2015 Accenture said it would stop ranking most of its employees once a year and move to ongoing feedback from their managers.',
+        'The Washington Post, July 2015',
+        'Imagine an IT services company in Pune whose 5,000 staff are ranked on a forced curve every April. Managers complain they must label 10% of good teams as low performers.',
+        [
+          ['What is a forced ranking, and why do managers in the case dislike it?', 'O', 'Correct definition:2;Problem from the case:2;Example:1', 'Staff are placed into fixed shares (top, middle, bottom) whatever the team’s real performance, so even a strong team has people marked low.'],
+          ['What could replace the yearly ranking? Suggest a plan.', 'O', 'Clear alternative:2;How it works in practice:2;Who is involved:1', 'Quarterly goal check-ins with the manager, with pay decided in calibration meetings instead of a fixed curve.'],
+          ['If 10% of the 5,000 staff are labelled low performers each year and 30% of them leave, how many people leave because of the label each year?', 'C', 'Method:2;Correct result:2;What it means:1', '5,000 × 10% = 500 labelled; 500 × 30% = 150 people leave each year.', '500 labelled · 150 leave'],
+          ['How should pay rises be decided without a ranking?', 'O', 'Clear method:2;Fairness checks:2;Linked to goals:1', 'Managers propose rises against agreed goals; a calibration panel checks for consistency and bias before HR approves.']
+        ]],
+      ['Microsoft', 'Life after forced ranking', 'AI draft',
+        'In 2013 Microsoft ended “stack ranking”, which placed employees on a fixed curve, and shifted its reviews towards teamwork and growth.',
+        'The Verge, November 2013',
+        'Imagine a product team where engineers stopped helping each other because only a few could get top ratings. The new head of HR wants to reward teamwork.',
+        [
+          ['How can a fixed curve damage teamwork? Use the case.', 'O', 'Clear explanation:2;Case evidence:2;Example:1', 'If only a few can be rated top, helping a colleague can lower your own rank, so people stop sharing work and knowledge.'],
+          ['Suggest two ways to measure teamwork in a review.', 'O', 'Two measures:2;How each is collected:2;Fairness:1', 'Peer feedback on help given, and contribution to team goals recorded in regular check-ins.'],
+          ['What should a manager do with an engineer who is technically strong but unhelpful?', 'O', 'Clear action:2;Balances results and behaviour:2;Follow-up:1', 'Discuss specific examples, set a teamwork goal for the next quarter, and include it in the review.'],
+          ['What risk comes with removing the curve, and how would you manage it?', 'O', 'Real risk:2;Practical control:2;Link to pay:1', 'Ratings may drift upwards; use calibration meetings and a fixed pay budget so rises still reflect real differences.']
+        ]],
+      ['General Electric', 'From annual ratings to frequent feedback', 'AI draft',
+        'General Electric moved away from forced ranking and annual reviews towards frequent conversations between managers and employees, supported by a mobile app.',
+        'Harvard Business Review, 2016',
+        'Imagine a manufacturing plant in Chennai where supervisors meet each worker only once a year for a review. Output is falling and workers say they hear about problems too late.',
+        [
+          ['Why is once-a-year feedback a problem on a shop floor?', 'O', 'Clear reason:2;Case link:2;Example:1', 'Quality and safety problems need fixing within days, not months; waiting a year lets the same mistakes repeat.'],
+          ['Design a simple feedback routine for supervisors.', 'O', 'How often and what format:2;What is discussed:2;Works on a shop floor:1', 'A 10-minute talk every fortnight at shift change covering targets, one improvement and one support need, noted in an app.'],
+          ['A supervisor has 25 workers and gives each a 10-minute talk every two weeks. How many hours a month is that?', 'C', 'Method:2;Correct result:2;Is it realistic?:1', '25 × 10 min × 2 = 500 minutes, about 8.3 hours a month.', 'about 8.3 h a month'],
+          ['How would you train supervisors to give useful feedback?', 'O', 'Training method:2;What they practise:2;Follow-up:1', 'Short role-plays on specific, behaviour-based feedback, then HR watches a few real talks and coaches.']
+        ]],
+      ['IBM', 'Short-term goals and quarterly feedback', 'AI draft',
+        'In 2016 IBM replaced its annual review with “Checkpoint”, in which employees set shorter-term goals and get feedback from their managers at least every quarter.',
+        'Fortune, February 2016',
+        'Imagine a software company in Hyderabad where yearly goals are out of date by June because client projects change so often.',
+        [
+          ['Why do yearly goals fail in this company?', 'O', 'Clear reason:2;Case link:2;Example:1', 'Projects change within months, so goals set in January no longer match the work by mid-year.'],
+          ['Write two quarterly goals for a software developer.', 'O', 'Two specific goals:2;Linked to the business:2;Measurable:1', 'Cut open bugs in the billing module by 30% this quarter; finish code reviews within 24 hours for 90% of requests.'],
+          ['A team of 9 meets the manager for 30 minutes per person each quarter. How many manager hours is that a year?', 'C', 'Method:2;Correct result:2;What it means:1', '9 × 0.5 h × 4 = 18 hours a year.', '18 h a year'],
+          ['How should quarterly feedback feed into pay at the end of the year?', 'O', 'Clear link:2;Fairness:2;Record keeping:1', 'Use all four quarterly records together, not just the last one, and review them in a calibration meeting.']
+        ]],
+      ['Netflix', 'Written peer feedback instead of ratings', 'AI draft',
+        'Netflix does not run formal annual performance ratings; it relies on frequent informal feedback, including written 360-degree reviews from colleagues.',
+        'Netflix culture memo',
+        'Imagine a 60-person design studio that wants to drop ratings and ask colleagues to write feedback for each other instead.',
+        [
+          ['What is a 360-degree review?', 'O', 'Correct definition:2;Who gives feedback:2;Example:1', 'Feedback on one person collected from their manager, peers, juniors and sometimes clients.'],
+          ['Give two benefits and one risk of peer feedback in this studio.', 'O', 'Two benefits:2;Real risk:2;Case link:1', 'A more rounded view and early warning of problems; the risk is friendship bias or harsh comments.'],
+          ['Write two rules that keep written feedback useful and respectful.', 'O', 'Two rules:2;Why each helps:2;Practical:1', 'Give a specific example for every point; suggest one thing to start and one thing to stop.'],
+          ['Without ratings, how would the studio decide bonuses?', 'O', 'Clear method:2;Fairness:2;Link to results:1', 'Managers review feedback and results, propose bonuses within a budget, and a panel checks they are consistent.']
+        ]],
+      ['Cargill', 'Everyday performance conversations', 'AI draft',
+        'Cargill moved to what it calls “Everyday Performance Management”, putting the focus on regular conversations between managers and employees instead of year-end ratings.',
+        'Cargill — Everyday Performance Management',
+        'Imagine a food company in Kerala whose managers say they don’t have time for conversations outside the annual review.',
+        [
+          ['How are everyday conversations different from an annual review?', 'O', 'Clear difference:2;Benefits:2;Example:1', 'They are short, frequent and about current work, so problems come up while they can still be fixed.'],
+          ['How would you persuade busy managers to hold these conversations?', 'O', 'Persuasive reason:2;Practical support:2;Case link:1', 'Show it saves time at year end, give them a five-question guide, and fit talks into existing team meetings.'],
+          ['A manager with 12 staff holds a 15-minute talk with each every week. How many hours is that in a four-week month?', 'C', 'Method:2;Correct result:2;Is it realistic?:1', '12 × 0.25 h × 4 = 12 hours a month.', '12 h a month'],
+          ['What should HR check to see whether these conversations are really happening?', 'O', 'Two checks:2;How the data is collected:2;What to do if not:1', 'A pulse-survey question on recent feedback and the check-in records in the HR system; coach managers with low scores.']
+        ]],
+      ['Classroom scenario', 'A 300-person IT services firm tries quarterly reviews', 'AI draft',
+        'No real company — this is a classroom scenario.',
+        'None',
+        'Imagine a 300-person IT services firm in Kochi moving from annual to quarterly reviews. Managers fear four times the paperwork.',
+        [
+          ['Give two advantages of quarterly reviews for this firm.', 'O', 'Two advantages:2;Linked to IT project work:2;Clear explanation:1', 'Goals can change with client projects, and problems are raised within weeks instead of at year end.'],
+          ['How can the firm stop quarterly reviews from becoming four times the paperwork?', 'O', 'Two practical steps:2;Why each saves time:2;Fits the firm’s size:1', 'Use a one-page form with three questions, and build the year-end review from the four quarterly notes.'],
+          ['An annual review takes 3 hours per employee; a quarterly review takes 40 minutes. How do the total hours per employee per year compare?', 'C', 'Method:2;Correct result:2;Comparison:1', 'Quarterly: 4 × 40 min = 160 minutes, about 2.7 hours — slightly less than the 3-hour annual review.', '3 h vs about 2.7 h'],
+          ['What should a manager write down after each quarterly review?', 'O', 'Three useful items:2;Why each matters:2;Short and usable:1', 'Goals met, one area to improve with the support agreed, and the goals for the next quarter.']
+        ]],
+      ['Classroom scenario', 'Rating hospital nurses fairly across shifts', 'AI draft',
+        'No real company — this is a classroom scenario.',
+        'None',
+        'Imagine a hospital in Kozhikode where night-shift nurses get lower ratings because senior managers rarely see their work.',
+        [
+          ['Why might night-shift nurses be rated lower than day-shift nurses?', 'O', 'Clear cause:2;Case link:2;Fairness point:1', 'Managers rarely see night work, so ratings rest on less evidence and on who is visible, not on performance.'],
+          ['Suggest two sources of evidence for rating a night-shift nurse.', 'O', 'Two sources:2;Why each is reliable:2;Practical to collect:1', 'Patient-care records such as charting accuracy, and feedback from the night in-charge and duty doctors.'],
+          ['How could 360-degree feedback make ratings fairer here?', 'O', 'Correct idea of 360:2;Applied to night shift:2;One limit:1', 'People who see the work give input, so the rating doesn’t rest on a distant manager; it needs guidance to avoid bias.'],
+          ['Write one rule that keeps ratings fair across shifts, and say how HR would check it.', 'O', 'Clear rule:2;How it is checked:2;Practical:1', 'Every rating needs at least two pieces of evidence from the nurse’s own shift; HR compares average ratings by shift each quarter.']
+        ]]
+    ];
+    const sel = (this.state && this.state.sel) ?? 0;
+    const shape = (c, i) => {
+      const qs = c[6].map((q, j) => ({
+        n: 'Q' + (j + 1), q: q[0],
+        type: q[1] === 'C' ? 'Calculation' : 'Open',
+        typeStyle: q[1] === 'C' ? 'background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe' : 'border:1px solid #e4e4e7;color:#52525b',
+        crit: q[2].split(';').map((x) => { const p = x.split(':'); return { l: p[0], m: p[1] }; }),
+        ans: q[3], hasCheck: !!q[4], check: q[4] || ''
+      }));
+      const calc = qs.filter((q) => q.hasCheck).length;
+      const open = 4 - calc;
+      return {
+        n: i + 1, co: c[0], title: c[1], status: c[2],
+        statusColor: c[2] === 'Edited by you' ? '#1d4ed8' : '#71717a',
+        mix: calc ? open + ' open · ' + calc + ' calculation' : '4 open',
+        bgText: c[3], src: c[4], sit: c[5], qs, hasCalc: calc > 0,
+        howOpen: 'The ' + (open === 4 ? 'four open questions are' : open + ' open questions are') + ' marked against the criteria above. The AI quotes the line in the answer that earned each mark.',
+        border: i === sel ? '1px solid #18181b' : '1px solid transparent',
+        bg: i === sel ? '#ffffff' : 'transparent',
+        pick: () => this.setState({ sel: i })
+      };
+    };
+    const list = C.map(shape);
+    return { list, cur: list[sel], selStr: String(sel), onCase: (e) => this.setState({ sel: Number(e.target.value) }) };
+  }
+}
+</script>
+</body>
+</html>

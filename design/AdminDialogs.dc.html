@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin dialogs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+textarea,select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; width: 1440px; height: 720px; box-sizing: border-box; background: #52525b; padding: 48px; display: flex; gap: 32px; align-items: flex-start; justify-content: center">
+
+  <div style="width: 420px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 500; color: #fafafa">After a hand edit</span>
+    <div role="dialog" aria-labelledby="d1" style="background: #ffffff; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25)">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 id="d1" style="margin: 0; font-size: 18px; font-weight: 600">Save this as a rule?</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #71717a">You edited Q2 of Deloitte · Day 21 by hand. Here’s the rule the AI took from it.</p>
+      </div>
+      <div style="border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; font-size: 13px; line-height: 1.5">
+        <div style="padding: 8px 12px; background: #fef2f2; color: #991b1b; border-bottom: 1px solid #e4e4e7">− Discuss the benefits of frequent feedback.</div>
+        <div style="padding: 8px 12px; background: #f0fdf4; color: #166534">+ Give two benefits of frequent feedback and one risk, using details from the case.</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="rule" style="font-size: 14px; font-weight: 500">Rule</label>
+        <textarea id="rule" rows="2" style="resize: none; padding: 10px 12px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px; line-height: 1.5">Ask for specific benefits and risks tied to the case, never just “discuss”.</textarea>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <label style="flex: 1; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid #18181b; border-radius: 8px; font-size: 14px"><input type="radio" name="kind" checked style="accent-color: #18181b; margin: 0">Writing rule</label>
+        <label style="flex: 1; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px"><input type="radio" name="kind" style="accent-color: #18181b; margin: 0">Marking rule</label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="sc1" style="font-size: 14px; font-weight: 500">Applies to</label>
+        <select id="sc1" style="height: 40px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px; background: #ffffff"><option>All subjects</option><option>2.9 Performance Management</option><option>A day type…</option></select>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px">
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #18181b">Discard</button>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500">Save rule</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="width: 420px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 500; color: #fafafa">Approve a whole subject</span>
+    <div role="dialog" aria-labelledby="d2" style="background: #ffffff; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25)">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 id="d2" style="margin: 0; font-size: 18px; font-weight: 600">Approve Performance Management?</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #71717a">All 25 days are approved together.</p>
+      </div>
+      <div style="border: 1px solid #e4e4e7; border-radius: 8px; padding: 4px 14px">
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e4e4e7; font-size: 14px"><span style="color: #52525b">Days</span><span style="font-weight: 500">25</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e4e4e7; font-size: 14px"><span style="color: #52525b">Cases</span><span style="font-weight: 500">250</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e4e4e7; font-size: 14px"><span style="color: #52525b">Edited by you</span><span style="font-weight: 500">3</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span style="color: #52525b">Includes</span><span style="font-weight: 500">2 case study, 1 seminar, 1 assessment day</span></div>
+      </div>
+      <div style="display: flex; gap: 10px; padding: 12px; background: #f4f4f5; border-radius: 8px; font-size: 13px; line-height: 1.5; color: #3f3f46">
+        <span style="flex: none; padding-top: 1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span>
+        <span>Students see a day’s cases when the class reaches that day. You can still edit a case after approving.</span>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px">
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #18181b">Cancel</button>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500">Approve 25 days</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="width: 420px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 500; color: #fafafa">Regenerate with new rules</span>
+    <div role="dialog" aria-labelledby="d3" style="background: #ffffff; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25)">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 id="d3" style="margin: 0; font-size: 18px; font-weight: 600">Regenerate with your new rules?</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #71717a">You saved 2 rules after these cases were written.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; padding: 10px 12px; border: 1px solid #e4e4e7; border-radius: 8px"><span style="font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 6px; background: #f4f4f5; height: fit-content; flex: none">All</span>Include at least one calculation question in each case.</div>
+        <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; padding: 10px 12px; border: 1px solid #e4e4e7; border-radius: 8px"><span style="font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 6px; background: #f4f4f5; height: fit-content; flex: none">All</span>Ask for specific benefits and risks tied to the case, never just “discuss”.</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #18181b; border-radius: 8px; font-size: 14px; line-height: 1.45"><input type="radio" name="regen" checked style="accent-color: #18181b; margin: 3px 0 0"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Only AI drafts — 247 cases</span><span style="font-size: 13px; color: #71717a">Your 3 edited cases stay as they are</span></span></label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 14px; line-height: 1.45"><input type="radio" name="regen" style="accent-color: #18181b; margin: 3px 0 0"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">All 250 cases</span><span style="font-size: 13px; color: #71717a">Your edits will be lost</span></span></label>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px">
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #18181b">Cancel</button>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 14px; font-weight: 500">Regenerate 247 cases</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

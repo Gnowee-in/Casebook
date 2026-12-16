@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marking queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;border:1px solid #e4e4e7;border-radius:12px}
+.t th,.t td{padding:10px 16px;border-bottom:1px solid #e4e4e7;text-align:left;vertical-align:middle;font-weight:400}
+.t thead th{font-size:13px;font-weight:500;color:#71717a;background:#fafafa}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media (max-width:767px){.nv-side{border-right:0 !important;border-bottom:1px solid #e4e4e7}.nv{flex-direction:row !important;align-items:center !important;gap:4px !important;overflow-x:auto;padding:8px 12px !important}.nv-grp{flex-direction:row !important;gap:4px !important;flex:none}.nv-lbl,.nv-brandtext,.nv-utext{display:none !important}.nv-brand{padding:0 4px 0 0 !important;flex:none}.nv-i{white-space:nowrap;flex:none}.nv-user{border-top:0 !important;padding-top:0 !important;margin-left:auto;flex:none}.pg{padding:20px 16px 32px !important}}
+</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #09090b; background: #ffffff; display: flex; flex-wrap: wrap; min-height: 880px">
+  <div class="nv-side" style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7">
+    <dc-import name="AdminNav" active="marking" hint-size="240px,640px"></dc-import>
+  </div>
+
+  <main class="pg" style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Marking</h1>
+        <p style="margin: 0; font-size: 14px; color: #71717a">The AI marks every answer first. Students only see marks after you confirm them.</p>
+      </div>
+      <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.04)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Confirm 11 high-confidence</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+      <div style="display: flex; gap: 4px; padding: 4px; background: #f4f4f5; border-radius: 10px">
+        <span style="height: 32px; padding: 0 12px; border-radius: 7px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.1); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px">To confirm <span style="font-size: 12px; color: #71717a">14</span></span>
+        <span style="height: 32px; padding: 0 12px; border-radius: 7px; font-size: 14px; font-weight: 500; color: #52525b; display: flex; align-items: center; gap: 6px">Flagged <span style="font-size: 12px; color: #b91c1c">3</span></span>
+        <span style="height: 32px; padding: 0 12px; border-radius: 7px; font-size: 14px; font-weight: 500; color: #52525b; display: flex; align-items: center; gap: 6px">Confirmed <span style="font-size: 12px; color: #71717a">9</span></span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <select aria-label="Subject" style="height: 36px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 13px; background: #ffffff"><option>2.7 Strategic Reward</option></select>
+        <select aria-label="Day" style="height: 36px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 8px; font: inherit; font-size: 13px; background: #ffffff"><option>All days</option><option>Day 9</option><option>Day 8</option></select>
+      </div>
+    </div>
+
+    <div style="overflow-x: auto">
+      <table class="t">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 22%">Student</th>
+            <th scope="col" style="width: 30%">Day · case</th>
+            <th scope="col" style="width: 13%">Submitted</th>
+            <th scope="col" style="width: 10%">AI mark</th>
+            <th scope="col" style="width: 15%">AI confidence</th>
+            <th scope="col" style="width: 10%"><br></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</span><span style="font-weight: 500">Arjun Menon</span></span></th>
+            <td>Day 9 · Lincoln Electric</td>
+            <td style="color: #52525b">Today 09:12</td>
+            <td style="font-weight: 600">16/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca">Low on Q3</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">FR</span><span style="font-weight: 500">Fathima Rasheed</span></span></th>
+            <td>Day 9 · Delta Air Lines</td>
+            <td style="color: #52525b">Today 09:40</td>
+            <td style="font-weight: 600">18/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">RN</span><span style="font-weight: 500">Rahul Nair</span></span></th>
+            <td>Day 9 · Microsoft</td>
+            <td style="color: #52525b">Today 09:55</td>
+            <td style="font-weight: 600">14/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">ST</span><span style="font-weight: 500">Sneha Thomas</span></span></th>
+            <td>Day 9 · Lincoln Electric</td>
+            <td style="color: #52525b">Today 10:03</td>
+            <td style="font-weight: 600">19/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">VP</span><span style="font-weight: 500">Vishnu Prasad</span></span></th>
+            <td>Day 9 · Infosys</td>
+            <td style="color: #52525b">Today 10:18</td>
+            <td style="font-weight: 600">11/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca">Low on Q2, Q4</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AK</span><span style="font-weight: 500">Anjana Krishnan</span></span></th>
+            <td>Day 9 · Lincoln Electric</td>
+            <td style="color: #52525b">Today 10:21</td>
+            <td style="font-weight: 600">17/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">MI</span><span style="font-weight: 500">Mohammed Irfan</span></span></th>
+            <td>Day 9 · Wells Fargo</td>
+            <td style="color: #52525b">Today 10:30</td>
+            <td style="font-weight: 600">15/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">DM</span><span style="font-weight: 500">Divya Menon</span></span></th>
+            <td>Day 9 · Southwest Airlines</td>
+            <td style="color: #52525b">Today 10:44</td>
+            <td style="font-weight: 600">13/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca">Low on Q1</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border-radius: 8px; background: #18181b; color: #fafafa; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AJ</span><span style="font-weight: 500">Akhil Joseph</span></span></th>
+            <td>Day 9 · Lincoln Electric</td>
+            <td style="color: #52525b">Today 10:52</td>
+            <td style="font-weight: 600">18/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">MV</span><span style="font-weight: 500">Meera Varghese</span></span></th>
+            <td>Day 9 · SAP</td>
+            <td style="color: #52525b">Today 11:01</td>
+            <td style="font-weight: 600">16/20</td>
+            <td><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">High</span></td>
+            <td><a href="AdminSubmission.dc.html" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #18181b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none">Review</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #71717a">
+      <span>Showing 10 of 14</span>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #a1a1aa; font: inherit; font-size: 13px">Previous</button>
+        <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #ffffff; color: #18181b; font: inherit; font-size: 13px; cursor: pointer">Next</button>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
