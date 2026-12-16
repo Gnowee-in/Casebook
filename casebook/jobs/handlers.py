@@ -64,3 +64,32 @@ async def generate(ctx: JobContext) -> dict:
                         link=f"/admin/subjects/{subject.code}"))
         href = f"/admin/subjects/{subject.code}"
     return {"message": "Cases written.", "href": href, "link_label": "Review cases"}
+
+
+@handler("regenerate_case")
+async def regenerate_case(ctx: JobContext) -> dict:
+    """Replace one case: delete it, top the day up by one, and put the new
+    case in the old one's place."""
+    from sqlalchemy import select
+
+    from casebook.ai.graphs import casegen
+    from casebook.models import Case, Day
+
+    day_id, idx = int(ctx.payload["day_id"]), int(ctx.payload["idx"])
+    with session_scope() as db:
+        case = db.get(Case, int(ctx.payload["case_id"]))
+        if case is not None:
+            db.delete(case)
+    await run_graph(
+        casegen.build(),
+        {"job_id": ctx.job_id, "subject_id": int(ctx.payload["subject_id"]), "mode": "fill",
+         "only_day_ids": [day_id], "own_progress": True},
+        f"job-{ctx.job_id}",
+    )
+    with session_scope() as db:
+        day = db.get(Day, day_id)
+        newest = db.scalar(select(Case).where(Case.day_id == day_id).order_by(Case.id.desc()).limit(1))
+        if newest is not None and idx not in {c.idx for c in day.cases if c.id != newest.id}:
+            newest.idx = idx
+        href = f"/admin/subjects/{day.subject.code}?day={day.n}&case={idx}"
+    return {"message": "Case rewritten.", "href": href, "link_label": "Show it"}

@@ -1,0 +1,94 @@
+{% extends "layouts/app.html" %}
+{% import "components/ui.html" as ui %}
+{% block title %}{{ subject.code }} {{ subject.title }}{% endblock %}
+{% block content %}
+{% set has_cases = summary.cases > 0 %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex min-w-0 flex-col gap-1">
+    <nav aria-label="Breadcrumb" class="flex gap-1.5 text-[13px] text-zinc-500"><a href="/admin/syllabus" class="hover:text-zinc-900">Subjects</a><span>/</span><span class="text-zinc-900">{{ subject.code }}</span></nav>
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ subject.title }}</h1>
+      {{ ui.status_badge("live" if current_day and subject.status == "approved" else subject.status) }}
+    </div>
+    <p class="text-sm text-zinc-500">
+      {{ summary.days }} days · {{ "{:,}".format(summary.cases) }} cases{% if summary.rules_used %} · written using {{ plural(summary.rules_used, "rule") }}{% endif %}{% if summary.edited %} · {{ summary.edited }} {{ "case" if summary.edited == 1 else "cases" }} edited by you{% endif %}
+    </p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {% if has_cases %}
+    <button type="button" class="btn btn-outline" hx-get="/admin/subjects/{{ subject.code }}/regenerate" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("refresh") }}Regenerate subject</button>
+    {% if subject.status != "approved" %}
+    <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal">{{ icon("check") }}Approve all {{ summary.days }} days</button>
+    {% endif %}
+    {% else %}
+    <button type="button" class="btn btn-primary" hx-post="/admin/subjects/{{ subject.code }}/generate" hx-vals='{"mode": "fill"}' {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for {{ summary.days }} days</button>
+    {% endif %}
+  </div>
+</div>
+{% if not ai_enabled %}{{ ui.ai_off_note() }}{% endif %}
+
+{% if job %}
+<div class="card p-5">{% with compact = true %}{% include "partials/job_progress.html" %}{% endwith %}</div>
+{% endif %}
+
+<form class="flex flex-wrap items-end gap-3" hx-get="/admin/subjects/{{ subject.code }}" hx-trigger="change" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
+  <input type="hidden" name="day_was" value="{{ day.n }}">
+  <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+    <label for="subj" class="label">Subject</label>
+    <select id="subj" name="subject" class="select">
+      {% for s in subjects %}
+      <option value="{{ s.code }}" {{ "selected" if s.id == subject.id }}>{{ s.code }} {{ s.title }} · {{ ui.STATUS.get(s.status, (s.status,))[0] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="flex min-w-0 flex-[2_1_320px] flex-col gap-2">
+    <label for="day" class="label">Day</label>
+    <select id="day" name="day" class="select">
+      {% for d in days %}
+      <option value="{{ d.n }}" {{ "selected" if d.id == day.id }}>Day {{ d.n }} · {{ d.topic or "No topic yet" }}{% if d.day_type not in ("topic", "gap") and day_type_label(d.day_type).lower() not in (d.topic or "").lower() %} ({{ day_type_label(d.day_type) }}){% endif %}{% if d.id in edited_days %} · edited{% endif %}{% if current_day and d.id == current_day.id %} · today{% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="flex-[1_1_220px] pb-2.5 text-[13px] text-zinc-500">
+    {% if day.is_gap %}Missing topic{% else %}{{ day_type_label(day.day_type) }} day · {{ plural(cases|length, "case") }}{% if cases|length > 1 %}, same difficulty{% endif %} · {{ cfg.questions_per_case }} questions × {{ cfg.marks_per_question }} marks{% endif %}
+  </span>
+
+  {% if cases|length > 1 %}
+  <div class="flex w-full flex-col gap-2 md:hidden">
+    <label for="casepick" class="label">Case ({{ cases|length }} for this day)</label>
+    <select id="casepick" name="case" class="select">
+      {% for c in cases %}<option value="{{ c.idx }}" {{ "selected" if c.id == case.id }}>{{ loop.index }} · {{ c.company }}: {{ c.title }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+</form>
+
+{% if day.is_gap %}
+{% call ui.empty("Day " ~ day.n ~ " has no topic", "The syllabus skips this day. Add a topic and then write its cases.", "alert") %}
+<button type="button" class="btn btn-primary" hx-get="/admin/syllabus/days/{{ day.id }}/topic" hx-target="#modal">Add Day {{ day.n }} topic</button>
+{% endcall %}
+{% elif not cases %}
+{% call ui.empty("No cases for Day " ~ day.n ~ " yet", day.topic, "file-text") %}
+<button type="button" class="btn btn-primary" hx-post="/admin/subjects/{{ subject.code }}/generate" hx-vals='{"mode": "fill", "day": {{ day.n }}}' {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for this day</button>
+{% endcall %}
+{% else %}
+<div class="flex flex-wrap items-start gap-5" hx-boost="true" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
+  <section aria-label="Cases for this day" class="hidden min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-0.5 rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 md:flex">
+    <span class="px-2.5 pt-2 pb-1.5 text-[13px] font-medium text-zinc-500">{{ plural(cases|length, "case") }} for Day {{ day.n }}</span>
+    {% for c in cases %}
+    {% set sel = c.id == case.id %}
+    <a href="{{ url(subject.code, day.n, c.idx) }}" class="flex gap-2.5 rounded-lg border p-2.5 text-left {{ 'border-zinc-900 bg-white' if sel else 'border-transparent hover:bg-white' }}" {% if sel %}aria-current="true"{% endif %}>
+      <span class="w-[18px] flex-none pt-px font-mono text-xs text-zinc-500">{{ loop.index }}</span>
+      <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span class="text-xs text-zinc-500">{{ c.company }}</span>
+        <span class="text-sm leading-snug font-medium">{{ c.title }}</span>
+        <span class="text-xs {{ 'text-blue-700' if c.status == 'edited' else 'text-zinc-500' }}">{{ "From your casebook" if c.origin == "casebook" else ui.STATUS[c.status][0] }} · {{ c.question_mix }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </section>
+
+  {% include "admin/partials/case_preview.html" %}
+</div>
+{% endif %}
+{% endblock %}

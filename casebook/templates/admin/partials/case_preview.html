@@ -1,0 +1,59 @@
+{# Full case as the admin reviews it. Needs: case, cases, day, subject, marking_rules. #}
+{% import "components/ui.html" as ui %}
+{% set calc_qs = case.questions | selectattr("qtype", "equalto", "calculation") | list %}
+{% set open_n = case.questions|length - calc_qs|length %}
+<article class="card flex min-w-0 flex-[999_1_520px] flex-col p-0" id="case-{{ case.id }}">
+  <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 px-4 py-5 md:px-6">
+    <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
+      <span class="text-[13px] text-zinc-500">Case {{ cases.index(case) + 1 }} of {{ cases|length }} · {{ case.company }}{% if case.industry %} · {{ case.industry }}{% endif %}</span>
+      <h2 class="text-xl font-semibold tracking-tight">{{ case.title }}</h2>
+      <span class="text-xs {{ 'text-blue-700' if case.status == 'edited' else 'text-zinc-500' }}">{{ "From your casebook" if case.origin == "casebook" else ui.STATUS[case.status][0] }} · {{ case.question_mix }}{% if case.updated_at and case.status == "edited" and case.origin == "ai" %} · changed {{ case.updated_at | timeago }}{% endif %}</span>
+    </div>
+    <div class="flex flex-wrap gap-2" hx-boost="false">
+      <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/cases/{{ case.id }}/regenerate" hx-confirm="Replace this case with a new one? Your edits to it will be lost." {{ "disabled" if not ai_enabled }}>Regenerate case</button>
+      <a href="/admin/cases/{{ case.id }}" class="btn btn-primary btn-sm">{{ icon("pencil", 14) }}Edit{% if ai_enabled %} with AI{% endif %}</a>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4 border-b border-zinc-200 px-4 py-5 md:px-6">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold tracking-wider text-zinc-500 uppercase">Real company background</span>
+      <p class="text-sm leading-relaxed">{{ case.background }}</p>
+      {% if case.source %}<span class="text-xs text-zinc-500">Source: {{ case.source }}</span>{% endif %}
+    </div>
+    <div class="flex flex-col gap-1.5 rounded-[10px] border border-zinc-200 bg-zinc-50 px-4 py-3.5">
+      <span class="text-xs font-semibold tracking-wider text-zinc-500 uppercase">Classroom situation</span>
+      <p class="text-sm leading-relaxed">{{ case.situation }}</p>
+    </div>
+  </div>
+
+  <div class="flex items-baseline justify-between gap-3 px-4 pt-4 pb-1 md:px-6">
+    <h3 class="text-[15px] font-semibold">Questions and how each is marked</h3>
+    <span class="text-[13px] text-zinc-500">Total {{ case.total_marks }} marks</span>
+  </div>
+  {% for q in case.questions %}
+  <div class="flex flex-col gap-2.5 border-b border-zinc-100 px-4 pt-3.5 pb-4 md:px-6">
+    <div class="flex flex-wrap items-start gap-x-3 gap-y-2">
+      <span class="flex-none pt-px font-mono text-[13px] text-zinc-500">Q{{ q.n }}</span>
+      <span class="flex-[1_1_220px] text-sm leading-normal font-medium">{{ q.text }}</span>
+      <span class="badge {{ 'badge-blue' if q.qtype == 'calculation' else 'badge-outline' }} flex-none">{{ "Calculation" if q.qtype == "calculation" else "Open" }} · {{ q.marks }}</span>
+    </div>
+    <div class="flex flex-wrap gap-1.5 md:ml-8">
+      {% for c in q.criteria %}<span class="chip">{{ c.label }} <strong class="font-semibold text-zinc-950">{{ c.marks }}</strong></span>{% endfor %}
+    </div>
+    <div class="text-[13px] leading-relaxed text-zinc-600 md:ml-8"><span class="font-medium text-zinc-900">Suggested answer: </span>{{ q.suggested_answer }}</div>
+    {% if q.expected %}
+    <div class="flex items-center gap-1.5 text-[13px] text-blue-700 md:ml-8">{{ icon("calculator", 14) }}Numbers checked in code: {{ q.expected | expected }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if case.task %}<p class="px-4 pt-4 text-[13px] text-zinc-500 md:px-6"><span class="font-medium text-zinc-900">Task for students:</span> {{ case.task }}</p>{% endif %}
+
+  <div class="m-4 flex flex-col gap-1.5 rounded-[10px] border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-[13px] leading-relaxed text-zinc-600 md:mx-6 md:mb-6">
+    <span class="text-sm font-semibold text-zinc-900">How the AI marks this case</span>
+    {% if open_n %}<span>The {{ "four" if open_n == 4 else open_n }} open question{{ "s are" if open_n != 1 else " is" }} marked against the criteria above. The AI quotes the line in the answer that earned each mark, and never marks by how close an answer is to the suggested one.</span>{% endif %}
+    {% if calc_qs %}<span>The calculation answer{{ "s are" if calc_qs|length > 1 else " is" }} checked in code, so only the method and explanation are left to the AI.</span>{% endif %}
+    {% if case.marking_note %}<span>{{ case.marking_note }}</span>{% endif %}
+    <span>Answers it isn’t sure about are flagged for you.{% if marking_rules %} {{ plural(marking_rules|length, "marking rule") }} {{ "applies" if marking_rules|length == 1 else "apply" }}.{% endif %} <a href="/admin/rules" class="font-medium text-zinc-900 underline underline-offset-3" hx-boost="false">See AI rules</a>.</span>
+  </div>
+</article>

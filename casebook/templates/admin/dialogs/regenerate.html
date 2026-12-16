@@ -1,0 +1,30 @@
+{% import "components/ui.html" as ui %}
+{% set title = "Regenerate with your new rules?" if new_rules else "Regenerate " ~ subject.code ~ "?" %}
+{% set desc = ("You saved " ~ plural(new_rules|length, "rule") ~ " after these cases were written.") if new_rules else "The AI writes these cases again using your current rules." %}
+{% call ui.dialog(title, desc) %}
+{% if new_rules %}
+<ul class="flex flex-col gap-2">
+  {% for r in new_rules %}
+  <li class="flex items-start gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 text-sm"><span class="badge badge-outline flex-none">{{ "All" if r.scope == "all" else r.scope_ref }}</span><span>{{ r.text }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+<form hx-post="/admin/subjects/{{ subject.code }}/generate" class="flex flex-col gap-4">
+  {{ csrf_input }}
+  <fieldset class="flex flex-col gap-2">
+    <legend class="sr-only">Which cases</legend>
+    <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-200 p-3 has-[:checked]:border-zinc-900">
+      <input type="radio" name="mode" value="ai_drafts" class="mt-1" checked>
+      <span class="flex flex-col"><span class="text-sm font-medium">Only AI drafts · {{ "{:,}".format(summary.drafts) }} cases</span><span class="text-[13px] text-zinc-500">Your {{ summary.edited }} edited cases and casebook cases stay as they are</span></span>
+    </label>
+    <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-200 p-3 has-[:checked]:border-zinc-900">
+      <input type="radio" name="mode" value="all" class="mt-1">
+      <span class="flex flex-col"><span class="text-sm font-medium">All {{ "{:,}".format(summary.cases) }} cases</span><span class="text-[13px] text-red-700">Your edits will be lost. Cases students have answered are kept.</span></span>
+    </label>
+  </fieldset>
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+    <button class="btn btn-primary">Regenerate</button>
+  </div>
+</form>
+{% endcall %}

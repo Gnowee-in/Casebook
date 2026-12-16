@@ -61,7 +61,31 @@ def plural(n: int, word: str, many: str | None = None) -> str:
     return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
-env.filters.update(date=fmt_date, datetime=fmt_datetime, timeago=timeago, marks=fmt_marks)
+def fmt_value(v: dict[str, Any]) -> str:
+    """One expected number for display: 8900 Rs -> ₹8,900, 89 points -> 89 points."""
+    value = v.get("value")
+    if value is None:
+        return ""
+    num = f"{value:,.2f}".rstrip("0").rstrip(".") if isinstance(value, float) else f"{value:,}"
+    unit = (v.get("unit") or "").strip()
+    if unit.lower() in ("rs", "inr", "₹", "rupees"):
+        text = f"₹{num}"
+    elif unit == "%":
+        text = f"{num}%"
+    elif unit:
+        text = f"{num} {unit}"
+    else:
+        text = num
+    label = v.get("label")
+    return f"{label}: {text}" if label else text
+
+
+def expected_text(expected: dict[str, Any] | None) -> str:
+    return " · ".join(fmt_value(v) for v in (expected or {}).get("values", []))
+
+
+env.filters.update(date=fmt_date, datetime=fmt_datetime, timeago=timeago, marks=fmt_marks, expected=expected_text,
+                   value=fmt_value)
 env.globals.update(icon=icon, settings=settings, plural=plural)
 
 
@@ -128,3 +152,9 @@ def _nav_counts(user: Any) -> dict[str, int]:
     from casebook.services.nav import nav_counts
 
     return nav_counts(user)
+
+
+def toast_response(message: str, kind: str = "error", status_code: int = 200) -> Response:
+    """An empty HTMX response that only shows a toast."""
+    return Response(status_code=status_code, headers={
+        "HX-Trigger": json.dumps({"toast": {"message": message, "kind": kind}}), "HX-Reswap": "none"})
