@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local config and secrets
+.env
+
+# Runtime data (SQLite, checkpoints, uploads)
+data/
+
+# Tools downloaded by `make setup`
+bin/
+
+# Built CSS (run `make css`)
+casebook/static/css/app.css
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
