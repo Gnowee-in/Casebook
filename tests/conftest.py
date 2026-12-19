@@ -10,6 +10,15 @@ os.environ["DATA_DIR"] = _tmp
 os.environ["OPENAI_API_KEY"] = ""
 os.environ["OPENAI_MODEL"] = ""
 
+# Settings skip empty env values and would fall back to the developer's .env,
+# so switch the real model off on the settings object itself. Tests that need
+# AI patch in a fake model.
+from casebook.config import settings as _settings  # noqa: E402
+
+_settings.openai_api_key = ""
+_settings.openai_model = ""
+_settings.smtp_host = ""
+
 ROOT = Path(__file__).resolve().parent.parent
 SYLLABUS_PDF = ROOT / "docs" / "HRM_2B__310725_2_1.pdf"
 
