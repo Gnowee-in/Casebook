@@ -95,11 +95,15 @@ class CaseEditResult(BaseModel):
 # Marking ----------------------------------------------------------------------
 
 class CriterionMark(BaseModel):
+    # Field order matters: the model writes the gaps before it decides the mark.
     label: str
-    marks: float
     max_marks: int
-    status: Literal["met", "partly", "not_met"]
     evidence: str = Field(description="Exact quote from the student's answer, or empty if none")
+    gaps: str = Field(default="", description=(
+        "One sentence: what a perfect answer would add or fix for this criterion. Write 'none' only if "
+        "nothing at all could be improved"))
+    status: Literal["met", "partly", "not_met"]
+    marks: float
     reason: str = Field(description="One short sentence")
     confidence: float = Field(description="0 to 1, how sure you are of this mark")
 

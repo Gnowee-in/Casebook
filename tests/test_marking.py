@@ -175,3 +175,11 @@ def test_submission_page_shimmers_and_refreshes_while_marking(admin_client):
     assert "data-job-refresh" in r.text
     assert 'id="marks-form"' in r.text and "is-loading" in r.text and 'aria-busy="true"' in r.text
     assert "Ask AI to mark again" not in r.text
+
+
+def test_has_gaps():
+    from casebook.ai.graphs.marking import has_gaps
+
+    assert not has_gaps("none") and not has_gaps("None.") and not has_gaps("")
+    assert not has_gaps("None: all three techniques are given.") and not has_gaps("Nothing; it is complete.")
+    assert has_gaps("Does not tie the second example to Dr. Reddy's.")

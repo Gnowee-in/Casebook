@@ -46,6 +46,15 @@ def strip_question_echo(answer: str, question: str) -> str:
     return answer.strip()
 
 
+_NO_GAPS = re.compile(r"^(none|nothing|no gaps?|n/?a|nil)\b", re.I)
+
+
+def has_gaps(gaps: str) -> bool:
+    """False for an empty note or one that starts with "none", "nothing" etc."""
+    text = gaps.strip().strip(" .\"'")
+    return bool(text) and not _NO_GAPS.match(text)
+
+
 def _letters(text: str) -> str:
     return re.sub(r"[^0-9a-z]+", "", text.lower())
 
@@ -153,12 +162,20 @@ async def mark_question(task: dict[str, Any]) -> dict[str, Any]:
         for c in todo:
             m = by_label[c["label"]]
             marks = max(0.0, min(float(c["max"]), round(m.marks * 2) / 2))
+            gaps = m.gaps.strip()
+            if marks >= c["max"] and has_gaps(gaps):
+                # Full marks only for a criterion with nothing left to improve.
+                marks = float(c["max"]) - 0.5
             evidence = m.evidence.strip()
             confidence = max(0.0, min(1.0, m.confidence))
             # A quote that isn't in the answer can't be trusted.
             if evidence and not quote_found(evidence, q["answer"]):
                 confidence = min(confidence, 0.5)
-            c.update(ai=marks, marks=marks, status=m.status, evidence=evidence, reason=m.reason,
+            status = "partly" if m.status == "met" and marks < c["max"] else m.status
+            reason = m.reason.strip()
+            if marks < c["max"] and has_gaps(gaps) and gaps.lower() not in reason.lower():
+                reason = f"{reason} Missing: {gaps}".strip()
+            c.update(ai=marks, marks=marks, status=status, evidence=evidence, reason=reason,
                      confidence=confidence)
         q["feedback"] = result.feedback
     confs = [c["confidence"] for c in q["criteria"] if c["confidence"] is not None]
