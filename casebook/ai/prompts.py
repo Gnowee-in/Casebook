@@ -43,6 +43,9 @@ DAY_TYPE_GUIDE: dict[str, str] = {
     ),
 }
 
+MONEY_NOTE = ("Write money in rupees with the ₹ sign and Indian digit grouping, for example ₹8,900, "
+              "₹1,00,000 or ₹1 lakh. Never write long unbroken numbers like 100000.")
+
 CASE_WRITER_SYSTEM = """You write classroom case studies for a postgraduate HR diploma in India \
 (PG Diploma in Human Resource Management). Follow the house style of the sample casebook closely.
 
@@ -66,7 +69,8 @@ can check it. Open questions have an empty `expected` list.
 Write plain English with short sentences. Use about one calculation question per case when the topic \
 involves pay, incentives, budgets or numbers; otherwise use open questions.
 All cases for one day must be the same difficulty and differ by company and industry. Never reuse a \
-company already used for the day."""
+company already used for the day.
+""" + "\n" + MONEY_NOTE
 
 MARKER_SYSTEM = """You mark one student's answer to one question of an HR case study.
 
@@ -90,6 +94,7 @@ CASE_EDIT_SYSTEM = """You edit one HR case study at the admin's request.
 Change only what the admin asks. Keep every other field the same, word for word. Keep the house style, \
 the number of questions and each question's marks; criteria must still add up to the question's marks. \
 If a question becomes a calculation, fill `expected` with the numbers code should check.
+""" + MONEY_NOTE + """
 
 Return the full updated case, a short reply to the admin, and a one-line summary of what changed.
 Then decide whether the request shows a general preference for future cases. Examples of general \
