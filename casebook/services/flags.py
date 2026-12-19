@@ -73,14 +73,3 @@ def subject_flags(parsed: ParsedSyllabus) -> dict[str, list[dict[str, Any]]]:
                     })
                     break
     return flags
-
-
-def course_warnings(parsed: ParsedSyllabus) -> list[str]:
-    warnings = []
-    if parsed.days_found != parsed.days_expected:
-        warnings.append(f"{parsed.days_found} of {parsed.days_expected} days found.")
-    if parsed.total_hours and parsed.days_expected * 2 != parsed.total_hours:
-        warnings.append(
-            f"Subjects add up to {parsed.days_expected * 2} contact hours, the course says {parsed.total_hours}."
-        )
-    return warnings

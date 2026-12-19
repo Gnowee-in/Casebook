@@ -9,9 +9,8 @@ from sqlalchemy.orm import Session
 
 from casebook.db import get_db
 from casebook.models import Activity, Day, Rule, Submission, Subject, User
-from casebook.routers.admin.syllabus import _course_flags
 from casebook.routers.deps import admin_router
-from casebook.services.course import current_course, subjects as course_subjects, syllabus_rows
+from casebook.services.course import current_course, subjects as course_subjects
 from casebook.services.marking import OPEN
 from casebook.web import render
 
@@ -54,7 +53,7 @@ def overview(request: Request, db: Session = Depends(get_db)):
             note = "not opened yet" if s.status == "ready" else "in review"
         review.append({"s": s, "days": days, "cases": len(cases), "note": note})
 
-    attention = [{"tone": "amber", **f} for f in _course_flags(syllabus_rows(db, course))]
+    attention = []
     if flagged:
         attention.append({"tone": "red", "text": f"{flagged} answer{'s' if flagged != 1 else ''} flagged: the AI wasn’t confident.",
                           "action": "Review", "href": "/admin/marking?tab=flagged"})

@@ -96,14 +96,6 @@ def test_industry_hints_differ_within_and_across_days():
     assert len(firsts) == 7
 
 
-def test_gap_days_collapse_into_ranges():
-    from casebook.ai.graphs.syllabus import day_spans
-
-    assert day_spans([3, 4, 5, 9]) == ["Days 3 to 5", "Day 9"]
-    assert day_spans(list(range(1, 26))) == ["Days 1 to 25"]
-    assert day_spans([]) == []
-
-
 def test_ai_text_loses_em_and_en_dashes():
     from casebook.ai.llm import no_dashes
 

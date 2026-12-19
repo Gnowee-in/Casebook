@@ -1,5 +1,5 @@
 from casebook.services.day_types import classify
-from casebook.services.flags import course_warnings, subject_flags
+from casebook.services.flags import subject_flags
 
 
 def test_finds_all_subjects(parsed_syllabus):
@@ -23,7 +23,6 @@ def test_missing_day_16_is_flagged_not_invented(parsed_syllabus):
     assert 16 not in [d.n for d in s25.days]
     flags = subject_flags(parsed_syllabus)["2.5"]
     assert any(f["kind"] == "missing_day" and f["day_n"] == 16 for f in flags)
-    assert "239 of 240 days found." in course_warnings(parsed_syllabus)
 
 
 def test_duplicate_description_flagged_on_2_3(parsed_syllabus):

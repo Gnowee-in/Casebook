@@ -24,7 +24,7 @@ from casebook.jobs.worker import JobContext
 from casebook.models import Activity, Course, Subject
 from casebook.services.day_types import DAY_TYPES, classify
 from casebook.services.day_types import label as day_type_label
-from casebook.services.flags import course_warnings, subject_flags
+from casebook.services.flags import subject_flags
 from casebook.services.pdf import page_texts
 from casebook.services.syllabus_parser import ParsedDay, ParsedSubject, ParsedSyllabus, extract, parse_rows
 from casebook.services.syllabus_store import save_syllabus
@@ -113,43 +113,22 @@ async def ai_structure(state: SyllabusState) -> dict[str, Any]:
     return {"parsed": {"course_name": result.course_name, "total_hours": None, "ceus": None, "subjects": subjects}}
 
 
-def day_spans(numbers: list[int]) -> list[str]:
-    """[3, 4, 5, 9] -> ["Days 3 to 5", "Day 9"], so a long gap reads as one line."""
-    spans: list[list[int]] = []
-    for n in numbers:
-        if spans and n == spans[-1][1] + 1:
-            spans[-1][1] = n
-        else:
-            spans.append([n, n])
-    return [f"Day {a}" if a == b else f"Days {a} to {b}" for a, b in spans]
-
-
 def days(state: SyllabusState) -> dict[str, Any]:
     parsed = _from_dict(state.get("parsed", {}))
     if not parsed.subjects:
         raise ValueError("No subjects or day-by-day topics were found in this PDF. Check that it is the course "
                          "design document with a table per subject.")
     flags = subject_flags(parsed)
-    gaps, missing_total = [], 0
-    for code, fl in flags.items():
-        missing = sorted(f["day_n"] for f in fl if f["kind"] == "missing_day")
-        missing_total += len(missing)
-        gaps += [f"{code} has no topic for {span}" for span in day_spans(missing)]
-    msg = f"{parsed.days_found} of {parsed.days_expected} days found."
-    if gaps:
-        msg += " " + "; ".join(gaps) + ". You can add " + ("it" if missing_total == 1 else "them") + " later."
-    _ctx(state).detail("days", msg, warnings=missing_total, step="assessment")
-    return {"flags": flags, "warnings": course_warnings(parsed)}
+    msg = f"{parsed.days_found} days with a topic found."
+    _ctx(state).detail("days", msg, step="assessment")
+    return {"flags": flags}
 
 
 def assessment(state: SyllabusState) -> dict[str, Any]:
     parsed = state.get("parsed", {})
     found = {d["day_type"] for s in parsed.get("subjects", []) for d in s.get("days", [])}
     types = [day_type_label(t).lower() for t in DAY_TYPES if t in found and t != "gap"]
-    schemes = sum(1 for s in parsed.get("subjects", []) if s.get("assessment"))
     text = ", ".join(types).capitalize()
-    if schemes < len(parsed.get("subjects", [])):
-        text += f". {len(parsed['subjects']) - schemes} subjects have no marking scheme."
     _ctx(state).detail("assessment", text, step="cases")
     return {}
 
