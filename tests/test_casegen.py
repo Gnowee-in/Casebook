@@ -103,3 +103,62 @@ def test_ai_text_loses_em_and_en_dashes():
     assert no_dashes("a gap \u2013 here") == "a gap, here"
     assert no_dashes("pay 5\u201310% more") == "pay 5 to 10% more"
     assert no_dashes("on-device pay") == "on-device pay"
+
+
+async def _replace(case_code_day: int, fake):
+    """Run the regenerate_case job handler on the first case of 2.7 Day n."""
+    from casebook.ai.graphs import casegen
+    from casebook.db import session_scope
+    from casebook.jobs import handlers
+    from casebook.jobs.worker import JobContext
+    from casebook.models import Case, Day, Job, Subject
+
+    with session_scope() as db:
+        subject = db.scalar(select(Subject).where(Subject.code == "2.7"))
+        day = next(d for d in subject.days if d.n == case_code_day)
+        old = min(day.cases, key=lambda c: c.idx)
+        job = Job(kind="regenerate_case", payload={}, progress={})
+        db.add(job)
+        db.flush()
+        payload = {"subject_id": subject.id, "day_id": day.id, "case_id": old.id, "idx": old.idx}
+        ids = (job.id, day.id, old.id, len(day.cases))
+    casegen.structured = fake
+    try:
+        result = await handlers.regenerate_case(JobContext(ids[0], "regenerate_case", payload))
+    except Exception as exc:  # noqa: BLE001
+        result = exc
+    with session_scope() as db:
+        cases = sorted(db.scalars(select(Case).where(Case.day_id == ids[1])), key=lambda c: c.idx)
+        return result, ids, [(c.id, c.idx, c.company) for c in cases]
+
+
+@pytest.mark.asyncio
+async def test_regenerate_writes_new_case_before_removing_old(seeded, monkeypatch):
+    from casebook.ai.graphs import casegen
+
+    monkeypatch.setattr(casegen, "structured", casegen.structured)  # restored after the test
+
+    async def fake(schema, system, user, *, check=None, **kw):
+        assert "Write 1 new case" in user
+        return CaseBatch(cases=[fake_case(901)])
+
+    result, (_, _, old_id, count), cases = await _replace(15, fake)
+    assert result["message"] == "Case rewritten."
+    assert len(cases) == count  # same number of cases as before
+    assert old_id not in [c[0] for c in cases]
+    assert cases[0][1] == 1 and cases[0][2] == "Company 901"  # new case took the old slot
+
+
+@pytest.mark.asyncio
+async def test_regenerate_keeps_old_case_when_ai_fails(seeded, monkeypatch):
+    from casebook.ai.graphs import casegen
+
+    monkeypatch.setattr(casegen, "structured", casegen.structured)
+
+    async def broken(schema, system, user, **kw):
+        raise RuntimeError("OpenAI is down")
+
+    result, (_, _, old_id, count), cases = await _replace(16, broken)
+    assert isinstance(result, Exception)
+    assert len(cases) == count
+    assert old_id in [c[0] for c in cases]

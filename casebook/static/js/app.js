@@ -137,6 +137,17 @@
   document.addEventListener("htmx:load", function (e) { openDialogs(e.target); });
   document.addEventListener("DOMContentLoaded", function () { openDialogs(document); });
 
+  // When a job shown in a [data-job-refresh] box finishes, redraw the page in
+  // place so new or rewritten cases appear without a manual reload.
+  document.addEventListener("jobDone", function (e) {
+    var box = e.target.closest && e.target.closest("[data-job-refresh]");
+    if (!box) return;
+    var msg = e.detail && e.detail.message;
+    htmx.ajax("GET", location.pathname + location.search, { target: "body", swap: "innerHTML" }).then(function () {
+      if (msg) showToast(msg, "success");
+    });
+  });
+
   // Confirm dialogs. Replaces the browser's confirm() for every hx-confirm.
   // The question is the hx-confirm text; optional data-confirm-title,
   // data-confirm-action (button label) and data-confirm-danger refine it.

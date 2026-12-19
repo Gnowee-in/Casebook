@@ -65,12 +65,14 @@ class CasegenState(TypedDict, total=False):
     day_ids: list[int]
     only_day_ids: list[int]
     own_progress: bool
+    replace_case_id: int  # write one case to take this one's place; the caller swaps them
     done: Annotated[list[int], operator.add]
 
 
-class DayTask(TypedDict):
+class DayTask(TypedDict, total=False):
     job_id: int
     day_id: int
+    replace_case_id: int
 
 
 # Settings ----------------------------------------------------------------------
@@ -122,8 +124,12 @@ def plan(state: CasegenState) -> dict[str, Any]:
                         continue
                     db.delete(case)
             db.flush()
-        total = sum(cases_needed(db, d, per_day) for d in days)
-        day_ids = [d.id for d in days if cases_needed(db, d, per_day) > 0]
+        if state.get("replace_case_id"):
+            # Replacing one case: write exactly one, however full the day is.
+            total, day_ids = len(days), [d.id for d in days]
+        else:
+            total = sum(cases_needed(db, d, per_day) for d in days)
+            day_ids = [d.id for d in days if cases_needed(db, d, per_day) > 0]
         subject.generated_at = None
     if state.get("own_progress", True):
         JobContext(state["job_id"], "generate", {}).update(total=total, done=0, step="cases")
@@ -133,7 +139,8 @@ def plan(state: CasegenState) -> dict[str, Any]:
 def fan_out(state: CasegenState) -> list[Send] | str:
     if not state.get("day_ids"):
         return "finish"
-    return [Send("write_day", {"job_id": state["job_id"], "day_id": d}) for d in state["day_ids"]]
+    extra = {"replace_case_id": state["replace_case_id"]} if state.get("replace_case_id") else {}
+    return [Send("write_day", {"job_id": state["job_id"], "day_id": d, **extra}) for d in state["day_ids"]]
 
 
 async def write_day(task: DayTask) -> dict[str, Any]:
@@ -165,10 +172,14 @@ async def write_day(task: DayTask) -> dict[str, Any]:
         style = style_sample(_style_text(cfg))
         ctx.update(message=f"Now writing {subject.code} {subject.title}, Day {day.n} · using {len(rules)} saved rules")
 
+    written = 0
     while True:
         with session_scope() as db:
             day = db.get(Day, task["day_id"])
-            need = cases_needed(db, day, per_day)
+            if task.get("replace_case_id"):
+                need = 1 - written
+            else:
+                need = cases_needed(db, day, per_day)
             existing = [f"{c.company} ({c.industry}): {c.title}" for c in day.cases]
             next_idx = max((c.idx for c in day.cases), default=0) + 1
             elsewhere = subject_companies(db, day.subject, day.id)
@@ -191,6 +202,7 @@ async def write_day(task: DayTask) -> dict[str, Any]:
                     q["n"] = n
                     q["expected"] = {"values": q["expected"]} if q["expected"] else None
                 db.add(new_case(day, data, idx=next_idx + i, rule_set_version=version))
+        written += batch
         ctx.advance(batch)
     return {"done": [task["day_id"]]}
 

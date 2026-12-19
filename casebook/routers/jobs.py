@@ -16,5 +16,7 @@ def job_progress(request: Request, job_id: int, compact: bool = False, db: Sessi
     job = db.get(Job, job_id)
     if job is None:
         raise HTTPException(404, "That job no longer exists.")
-    trigger = {"jobDone": {"id": job.id, "kind": job.kind}} if job.status == "done" else None
+    result = job.result or {}
+    trigger = ({"jobDone": {"id": job.id, "kind": job.kind, "message": result.get("message", "")}}
+               if job.status == "done" else None)
     return render(request, "partials/job_progress.html", {"job": job, "compact": compact}, trigger=trigger)
