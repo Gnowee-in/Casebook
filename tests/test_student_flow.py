@@ -60,6 +60,9 @@ def test_upload_states_and_submit_locks_day(student_client, tmp_path):
     token = r.text.split('name="token" value="')[1].split('"')[0]
     r = student_client.post(f"/student/cases/{case_id}/submit", data={"token": token, "name": "neha_day9.pdf"})
     assert "Answer received" in r.text
+    assert 'hx-trigger="every 3s"' in r.text  # the panel updates itself while the AI marks
+    r = student_client.get(f"/student/cases/{case_id}/panel")
+    assert "Answer received" in r.text and 'hx-trigger="every 3s"' in r.text
     from casebook.models import User
 
     with session_scope() as db:

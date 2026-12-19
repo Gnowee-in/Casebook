@@ -148,3 +148,14 @@ def test_confirm_high_confidence(admin_client):
     with session_scope() as db:
         assert not db.scalars(select(Submission).where(Submission.status == "ai_marked")).all()
         assert db.scalars(select(Submission).where(Submission.status == "flagged")).all() is not None
+
+
+def test_quote_found_accepts_joined_and_symbol_slips():
+    from casebook.ai.graphs.marking import quote_found
+
+    answer = ("Maximum bonus = ₹2,000 per month.\nBonus = 85% x 2,000 = 0.85 x 2,000 = ₹1,700.\n"
+              "Positive effect: pay gives workers a clear link between effort and reward. A worker has a strong "
+              "reason to meet the target, which raises motivation.")
+    assert quote_found("Positive effect: pay gives workers a clear link... has a strong reason to meet the target", answer)
+    assert quote_found("Bonus = 85% x 2,000 = 0.85 x 2,000 = \t700.", answer)  # ₹1 lost by the model
+    assert not quote_found("Workers should be given stock options and longer holidays every year.", answer)

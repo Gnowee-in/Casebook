@@ -72,6 +72,9 @@ def template(request: Request, case_id: int, db: Session = Depends(get_db)):
 @router.get("/cases/{case_id}/panel")
 def panel(request: Request, case_id: int, db: Session = Depends(get_db)):
     case = _case(db, request, case_id)
+    sub = _my_submission(db, request.state.user, case)
+    if sub and sub.case_id == case.id:
+        return _panel(request, case, "submitted", sub=sub)
     return _panel(request, case, "empty")
 
 

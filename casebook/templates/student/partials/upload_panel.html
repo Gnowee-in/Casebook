@@ -1,6 +1,7 @@
 {# Step 2 of "Submit your answer" in every state: empty, rejected, scanned,
    missing, ready, submitted, locked. #}
-<div id="upload-panel" class="flex flex-col gap-5">
+{% set marking = state == "submitted" and sub.status == "submitted" and not sub.error %}
+<div id="upload-panel" class="flex flex-col gap-5" {% if marking %}hx-get="/student/cases/{{ case.id }}/panel" hx-trigger="every 3s" hx-swap="outerHTML"{% endif %}>
   {% if state == "submitted" %}
   {% set s = sub %}
   <div class="flex flex-col gap-1.5 rounded-[10px] border border-green-200 bg-green-50 p-3.5">

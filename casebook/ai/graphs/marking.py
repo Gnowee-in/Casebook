@@ -46,6 +46,27 @@ def strip_question_echo(answer: str, question: str) -> str:
     return answer.strip()
 
 
+def _letters(text: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "", text.lower())
+
+
+def quote_found(evidence: str, answer: str) -> bool:
+    """True when the quoted evidence comes from the answer. The AI often joins
+    several pieces with "..." and may drop a symbol such as ₹, so each piece is
+    compared on letters and digits only, and a piece counts when at least 85%
+    of it appears as one run in the answer."""
+    hay = _letters(answer)
+    pieces = [_letters(p) for p in re.split(r"\.\.\.|…|\n\s*\n", evidence)]
+    pieces = [p for p in pieces if len(p) >= 12] or [_letters(evidence)]
+    for piece in pieces:
+        if not piece or piece in hay:
+            continue
+        m = difflib.SequenceMatcher(None, hay, piece, autojunk=False).find_longest_match(0, len(hay), 0, len(piece))
+        if m.size < 0.85 * len(piece):
+            return False
+    return True
+
+
 def skeleton(sub: Submission) -> list[dict[str, Any]]:
     """Per-question structure with code checks done and AI marks empty.
     Used before marking and when the AI is off (the teacher marks by hand)."""
@@ -128,14 +149,13 @@ async def mark_question(task: dict[str, Any]) -> dict[str, Any]:
 
         result = await structured(QuestionMarking, MARKER_SYSTEM, user, check=check)
         by_label = {c.label: c for c in result.criteria}
-        answer_norm = re.sub(r"\s+", " ", q["answer"]).lower()
         for c in todo:
             m = by_label[c["label"]]
             marks = max(0.0, min(float(c["max"]), round(m.marks * 2) / 2))
             evidence = m.evidence.strip()
             confidence = max(0.0, min(1.0, m.confidence))
             # A quote that isn't in the answer can't be trusted.
-            if evidence and re.sub(r"\s+", " ", evidence).lower().strip(" .\"'“”") not in answer_norm:
+            if evidence and not quote_found(evidence, q["answer"]):
                 confidence = min(confidence, 0.5)
             c.update(ai=marks, marks=marks, status=m.status, evidence=evidence, reason=m.reason,
                      confidence=confidence)
