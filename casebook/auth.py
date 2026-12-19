@@ -80,9 +80,13 @@ async def verify_csrf(request: Request) -> None:
         if ctype.startswith(("application/x-www-form-urlencoded", "multipart/form-data")):
             form = await request.form()
             sent = form.get("csrf_token")
-    expected = request.session.get("csrf", "")
-    if not expected or not secrets.compare_digest(str(sent or ""), expected):
+    if not csrf_matches(request, sent):
         raise HTTPException(status_code=403, detail="Your session expired. Reload the page and try again.")
+
+
+def csrf_matches(request: Request, sent: str | None) -> bool:
+    expected = request.session.get("csrf", "")
+    return bool(expected) and secrets.compare_digest(str(sent or ""), expected)
 
 
 def require_user(user: User | None = Depends(get_current_user)) -> User:

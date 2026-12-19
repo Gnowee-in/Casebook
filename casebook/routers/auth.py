@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from casebook.auth import (
+    csrf_matches,
     get_current_user,
     hash_password,
     home_url,
@@ -32,15 +33,25 @@ def login_page(request: Request, role: str = "student", user: User | None = Depe
     return render(request, "auth/login.html", {"role": "admin" if role == "admin" else "student"})
 
 
-@router.post("/login", dependencies=[Depends(verify_csrf)])
+@router.post("/login")
 def login(
     request: Request,
     email: str = Form(""),
     password: str = Form(""),
     role: str = Form("student"),
+    csrf_token: str = Form(""),
     db: Session = Depends(get_db),
 ):
     role = "admin" if role == "admin" else "student"
+    if not csrf_matches(request, csrf_token):
+        # A login page left open across a restart or a sign-in in another tab
+        # has a stale token. Show the form again with a fresh one instead of a
+        # 403 page; nothing is lost but one click.
+        request.session.pop("csrf", None)
+        return render(request, "auth/login.html", {
+            "role": role, "email": email,
+            "error": "This page was out of date, so you weren't signed in. Sign in again.",
+        })
     user = db.scalar(select(User).where(func.lower(User.email) == email.strip().lower()))
     error = None
     if user is None or not user.active or not verify_password(user.password_hash, password):
