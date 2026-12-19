@@ -102,3 +102,12 @@ def test_gap_days_collapse_into_ranges():
     assert day_spans([3, 4, 5, 9]) == ["Days 3 to 5", "Day 9"]
     assert day_spans(list(range(1, 26))) == ["Days 1 to 25"]
     assert day_spans([]) == []
+
+
+def test_ai_text_loses_em_and_en_dashes():
+    from casebook.ai.llm import no_dashes
+
+    assert no_dashes("commendable\u2014this is good") == "commendable, this is good"
+    assert no_dashes("a gap \u2013 here") == "a gap, here"
+    assert no_dashes("pay 5\u201310% more") == "pay 5 to 10% more"
+    assert no_dashes("on-device pay") == "on-device pay"

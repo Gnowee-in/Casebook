@@ -6,8 +6,9 @@ the error back to the model and tries again.
 """
 
 import logging
+import re
 from collections.abc import Callable
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
@@ -27,6 +28,39 @@ class AINotConfigured(RuntimeError):
 
 class AIOutputError(RuntimeError):
     """The model kept returning output that failed validation."""
+
+
+# House style: no em or en dashes as punctuation in anything students or admins
+# read. Models use them freely, so every reply is cleaned before it is saved.
+STYLE_NOTE = (
+    "\n\nWriting style for every text field: never use em dashes or en dashes. "
+    "Use a full stop, a comma, a colon or brackets instead. Write number ranges as \"5 to 10\"."
+)
+_RANGE = re.compile(r"(?<=[\d%])\s*[\u2013\u2014]\s*(?=[\d₹])")
+_DASH = re.compile(r"\s*[\u2013\u2014]\s*")
+
+
+def no_dashes(text: str) -> str:
+    """Turn em and en dashes into plain punctuation: ranges become "to",
+    anything else a comma."""
+    if "\u2013" not in text and "\u2014" not in text:
+        return text
+    text = _RANGE.sub(" to ", text)
+    return _DASH.sub(", ", text)
+
+
+def _clean(value: Any) -> Any:
+    if isinstance(value, str):
+        return no_dashes(value)
+    if isinstance(value, list):
+        return [_clean(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _clean(v) for k, v in value.items()}
+    if isinstance(value, BaseModel):
+        for name in type(value).model_fields:
+            setattr(value, name, _clean(getattr(value, name)))
+        return value
+    return value
 
 
 def get_model() -> ChatOpenAI:
@@ -53,7 +87,7 @@ async def structured(
     attempts: int = 3,
 ) -> T:
     model = get_model().with_structured_output(schema, method="json_schema", strict=True, include_raw=True)
-    messages: list[BaseMessage] = [SystemMessage(system), *(history or []), HumanMessage(user)]
+    messages: list[BaseMessage] = [SystemMessage(system + STYLE_NOTE), *(history or []), HumanMessage(user)]
     last_error = ""
     for attempt in range(1, attempts + 1):
         out = await model.ainvoke(messages)
@@ -66,7 +100,7 @@ async def structured(
             except ValidationError as exc:
                 problems = [str(exc)]
             if not problems:
-                return parsed
+                return _clean(parsed)
             error = "; ".join(problems)
         last_error = str(error)
         log.warning("AI output rejected (attempt %d/%d): %s", attempt, attempts, last_error[:300])
