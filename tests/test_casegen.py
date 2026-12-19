@@ -85,3 +85,20 @@ def test_batch_check_catches_bad_marks():
     problems = _check_batch(CaseBatch(cases=[bad]), 1, 4, 5, ["Company 1 (Retail): x"])
     assert any("add up to 6" in p for p in problems)
     assert any("reuses the company" in p for p in problems)
+
+
+def test_industry_hints_differ_within_and_across_days():
+    from casebook.ai.graphs.casegen import industry_hints
+
+    day1 = industry_hints(1, 1, 3)
+    assert len(set(day1)) == 3
+    firsts = {industry_hints(n, 1, 1)[0] for n in range(1, 8)}
+    assert len(firsts) == 7
+
+
+def test_gap_days_collapse_into_ranges():
+    from casebook.ai.graphs.syllabus import day_spans
+
+    assert day_spans([3, 4, 5, 9]) == ["Days 3 to 5", "Day 9"]
+    assert day_spans(list(range(1, 26))) == ["Days 1 to 25"]
+    assert day_spans([]) == []

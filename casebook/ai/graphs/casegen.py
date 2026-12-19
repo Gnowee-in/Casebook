@@ -29,6 +29,34 @@ from casebook.services.rules import current_version, format_rules, rules_for
 BATCH_SIZE = 3
 WIDE_DAY_TYPES = {"case_study", "revision", "assessment", "seminar"}
 
+# Days are written in parallel, so they cannot see each other's choices. A
+# rotating industry per case spreads companies across the subject; without it
+# the model picks the same famous employer for most days.
+INDUSTRIES = [
+    "steel and manufacturing", "IT services", "banking", "FMCG", "retail", "automobiles",
+    "healthcare", "telecom", "hospitality", "e-commerce", "pharmaceuticals", "energy",
+    "aviation", "insurance", "logistics", "media", "cement and construction", "education",
+]
+
+
+def industry_hints(day_n: int, start_idx: int, n: int) -> list[str]:
+    """Industries for the next n cases of a day: different within the day and
+    shifted from day to day."""
+    base = (day_n - 1) * 5 + (start_idx - 1)
+    return [INDUSTRIES[(base + i) % len(INDUSTRIES)] for i in range(n)]
+
+
+def subject_companies(db, subject: Subject, skip_day_id: int) -> list[str]:
+    """Companies already used on the subject's other days, most used first."""
+    rows = db.execute(
+        select(Case.company, func.count())
+        .join(Day, Day.id == Case.day_id)
+        .where(Day.subject_id == subject.id, Day.id != skip_day_id)
+        .group_by(func.lower(Case.company))
+        .order_by(func.count().desc())
+    ).all()
+    return [f"{name} ({count})" for name, count in rows]
+
 
 class CasegenState(TypedDict, total=False):
     job_id: int
@@ -143,13 +171,16 @@ async def write_day(task: DayTask) -> dict[str, Any]:
             need = cases_needed(db, day, per_day)
             existing = [f"{c.company} ({c.industry}): {c.title}" for c in day.cases]
             next_idx = max((c.idx for c in day.cases), default=0) + 1
+            elsewhere = subject_companies(db, day.subject, day.id)
         if need <= 0:
             break
         batch = min(BATCH_SIZE, need)
+        hints = industry_hints(context["day"], next_idx, batch)
         result = await structured(
             CaseBatch,
             CASE_WRITER_SYSTEM.format(questions=questions, marks=marks),
-            _user_prompt(context, rule_text, style, existing, batch, questions, marks),
+            _user_prompt(context, rule_text, style, existing, batch, questions, marks,
+                         elsewhere=elsewhere, industries=hints),
             check=lambda r, n=batch, ex=existing: _check_batch(r, n, questions, marks, ex),
         )
         with session_scope() as db:
@@ -176,7 +207,8 @@ def finish(state: CasegenState) -> dict[str, Any]:
 # Prompt helpers -------------------------------------------------------------------
 
 def _user_prompt(ctx: dict[str, Any], rules: str, style: str, existing: list[str], n: int,
-                 questions: int, marks: int) -> str:
+                 questions: int, marks: int, *, elsewhere: list[str] | None = None,
+                 industries: list[str] | None = None) -> str:
     parts = [
         f"Subject: {ctx['subject']}",
         f"Subject description: {ctx['description'] or '(none)'}",
@@ -191,9 +223,16 @@ def _user_prompt(ctx: dict[str, Any], rules: str, style: str, existing: list[str
         f"Writing rules from the admin:\n{rules}",
         f"Cases already written for this day (use different companies and industries, same difficulty):\n"
         + ("\n".join(existing) or "(none yet)"),
+        "Companies already used on other days of this subject, with how many cases each "
+        "(pick a different company unless none of the others fits the topic):\n"
+        + (", ".join(elsewhere or []) or "(none yet)"),
         f"House style sample (copy the layout and tone, not the content):\n{style}",
-        f"Write {n} new case(s) for Day {ctx['day']}, each with {questions} questions of {marks} marks.",
     ]
+    if industries:
+        listed = "; ".join(f"case {i}: {name}" for i, name in enumerate(industries, start=1))
+        parts.append(f"Preferred industry for each new case ({listed}). Use a company from that industry "
+                     "if one fits the topic well; otherwise pick the closest industry that does.")
+    parts.append(f"Write {n} new case(s) for Day {ctx['day']}, each with {questions} questions of {marks} marks.")
     return "\n\n".join(parts)
 
 

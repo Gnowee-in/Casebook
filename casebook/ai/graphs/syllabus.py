@@ -113,17 +113,32 @@ async def ai_structure(state: SyllabusState) -> dict[str, Any]:
     return {"parsed": {"course_name": result.course_name, "total_hours": None, "ceus": None, "subjects": subjects}}
 
 
+def day_spans(numbers: list[int]) -> list[str]:
+    """[3, 4, 5, 9] -> ["Days 3 to 5", "Day 9"], so a long gap reads as one line."""
+    spans: list[list[int]] = []
+    for n in numbers:
+        if spans and n == spans[-1][1] + 1:
+            spans[-1][1] = n
+        else:
+            spans.append([n, n])
+    return [f"Day {a}" if a == b else f"Days {a} to {b}" for a, b in spans]
+
+
 def days(state: SyllabusState) -> dict[str, Any]:
     parsed = _from_dict(state.get("parsed", {}))
     if not parsed.subjects:
         raise ValueError("No subjects or day-by-day topics were found in this PDF. Check that it is the course "
                          "design document with a table per subject.")
     flags = subject_flags(parsed)
-    gaps = [f"{code} has no topic for Day {f['day_n']}" for code, fl in flags.items() for f in fl if f["kind"] == "missing_day"]
+    gaps, missing_total = [], 0
+    for code, fl in flags.items():
+        missing = sorted(f["day_n"] for f in fl if f["kind"] == "missing_day")
+        missing_total += len(missing)
+        gaps += [f"{code} has no topic for {span}" for span in day_spans(missing)]
     msg = f"{parsed.days_found} of {parsed.days_expected} days found."
     if gaps:
-        msg += " " + "; ".join(gaps) + ". You can add " + ("it" if len(gaps) == 1 else "them") + " later."
-    _ctx(state).detail("days", msg, warnings=len(gaps), step="assessment")
+        msg += " " + "; ".join(gaps) + ". You can add " + ("it" if missing_total == 1 else "them") + " later."
+    _ctx(state).detail("days", msg, warnings=missing_total, step="assessment")
     return {"flags": flags, "warnings": course_warnings(parsed)}
 
 
