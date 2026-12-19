@@ -1,5 +1,8 @@
-"""Demo data: the admin, a few students, the syllabus, the 2.7 casebook and
-some marked answers.
+"""Seed data. By default only the course, the admin and a few student logins:
+everything else (syllabus, cases, rules, answers) comes from using the app.
+
+`run(db, demo=True)` also loads the parsed syllabus, the 2.7 casebook, starter
+rules and marked answers. Only the test suite uses that.
 
 Safe to run more than once: existing rows are left alone.
 """
@@ -155,10 +158,12 @@ def ensure_rules(db: Session) -> None:
     bump_version(db, "Starter rules")
 
 
-def run(db: Session) -> None:
+def run(db: Session, demo: bool = False) -> None:
     course = get_course(db)
     ensure_admin(db)
     ensure_demo_students(db)
+    if not demo:
+        return
     ensure_syllabus(db, course)
     ensure_casebook(db, course)
     ensure_rules(db)

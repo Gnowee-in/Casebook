@@ -21,7 +21,7 @@ uv sync          # install Python packages into .venv
 make setup       # download the Tailwind CLI to bin/ and htmx to static/js/
 make css         # build static/css/app.css
 cp .env.example .env
-make seed        # create the database with demo data
+make seed        # create the admin and student logins
 uv run uvicorn casebook.main:app --reload --port 8000
 ```
 
@@ -44,22 +44,27 @@ OPENAI_API_KEY=sk-...
 OPENAI_MODEL=<a chat model that supports structured JSON output>
 ```
 
-Restart the server after changing them. Without them the app still runs: the
-seed data is fully browsable, AI buttons are disabled with a note, the
-syllabus is read by the built-in parser, and the teacher marks answers by hand.
+Restart the server after changing them. Without them the app still runs: AI
+buttons are disabled with a note, the syllabus is read by the built-in parser,
+and the teacher marks answers by hand.
 
 ## What the seed gives you
 
-- The syllabus from `docs/HRM_2B__310725_2_1.pdf`: 10 subjects and 240 day
-  slots. 2.5 has no topic for Day 16, and 2.3, 2.5 and 2.7 copy their
-  description from the subject before. Both show as flags on the Syllabus page.
-- The 20 casebook cases for 2.7 Strategic Reward and Incentive Management
-  (`docs/Strategic_Reward_and_Incentive_Management_20_Day_.pdf`), one per day,
-  with questions, marking criteria and the expected numbers for calculations.
-  2.7 is approved, and today is 2.7 Day 9.
-- Five starter rules (three for writing, two for marking).
-- Marked answers for days 1 to 9, so the marking queue, results and overview
-  have data. A few are flagged as low confidence.
+Only logins: the admin and five students (`neha.pillai`, `arjun.mehta`,
+`fatima.shaikh`, `rahul.verma`, `priya.nair`, all `@casebook.local` with
+password `student123`). There is no syllabus, case, rule or answer until you
+make one in the app:
+
+1. Sign in as admin and upload the syllabus PDF on the Syllabus page. For a
+   cheap test use `docs/HRM_2B_pages_1-4.pdf` (subject 2.1 only) with 1 case
+   per day.
+2. Review the subject's cases and approve it. Students only see approved
+   subjects up to today's day.
+3. Sign in as a student, pick today's case and upload a typed PDF answer.
+4. Back as admin, confirm the marks under Marking.
+
+The test suite loads a fuller data set (the parsed syllabus, the 2.7 casebook,
+starter rules and marked answers) from `seed/` into its own temporary database.
 
 `make reset-db && make seed` starts again from scratch.
 

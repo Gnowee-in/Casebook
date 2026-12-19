@@ -79,7 +79,7 @@
         <a href="/admin/subjects/{{ r.s.code }}" class="btn btn-sm {{ 'btn-primary' if r.s.status == 'in_review' else 'btn-outline' }}">{{ "Continue" if r.s.status == "in_review" else ("Write cases" if not r.cases else "Start review") }}</a>
       </div>
       {% else %}
-      <p class="border-t border-zinc-200 pt-3 text-sm text-zinc-500">Every subject is approved.</p>
+      <p class="border-t border-zinc-200 pt-3 text-sm text-zinc-500">{{ "Every subject is approved." if subjects else "No subjects yet. Upload the syllabus to start." }}</p>
       {% endfor %}
     </section>
   </div>

@@ -56,7 +56,7 @@ def seeded():
 
     init_db()
     with session_scope() as db:
-        seed.run(db)
+        seed.run(db, demo=True)
     return True
 
 

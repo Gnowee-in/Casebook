@@ -1,4 +1,4 @@
-"""`python -m casebook.seed`: load demo data into the database."""
+"""`python -m casebook.seed`: create the admin and a few student logins."""
 
 import logging
 

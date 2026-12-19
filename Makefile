@@ -25,7 +25,7 @@ help:
 	@echo "setup      download the Tailwind CLI and htmx"
 	@echo "css        build casebook/static/css/app.css once"
 	@echo "css-watch  rebuild CSS on template changes"
-	@echo "seed       create the admin, demo students, syllabus and 2.7 cases"
+	@echo "seed       create the admin and student logins"
 	@echo "test       run the test suite"
 	@echo "reset-db   delete the SQLite databases in data/"
 
