@@ -619,4 +619,42 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Shimmer: a light sweep over content the AI is working on. Add .is-loading
+     while a job runs, or .shimmer-when-busy to an element used as an
+     hx-indicator (htmx adds .htmx-request to it during the request). */
+  .is-loading,
+  .shimmer-when-busy.htmx-request {
+    position: relative;
+    pointer-events: none;
+    user-select: none;
+  }
+  .is-loading > *,
+  .shimmer-when-busy.htmx-request > * {
+    opacity: 0.45;
+    transition: opacity 0.2s;
+  }
+  .is-loading::after,
+  .shimmer-when-busy.htmx-request::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.85) 50%, transparent 75%);
+    background-size: 250% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-loading::after,
+    .shimmer-when-busy.htmx-request::after {
+      animation: none;
+      background: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 125% 0; }
+  to { background-position: -25% 0; }
 }

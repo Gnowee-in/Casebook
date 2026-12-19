@@ -2,7 +2,7 @@
 {% import "components/ui.html" as ui %}
 {% set calc_qs = case.questions | selectattr("qtype", "equalto", "calculation") | list %}
 {% set open_n = case.questions|length - calc_qs|length %}
-<article class="card flex min-w-0 flex-[999_1_520px] flex-col p-0" id="case-{{ case.id }}">
+<article class="card flex min-w-0 flex-[999_1_520px] flex-col p-0 {{ 'is-loading' if busy_case and busy_case == case.id }}" id="case-{{ case.id }}" {% if busy_case and busy_case == case.id %}aria-busy="true"{% endif %}>
   <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 px-4 py-5 md:px-6">
     <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
       <span class="text-[13px] text-zinc-500">Case {{ cases.index(case) + 1 }} of {{ cases|length }} · {{ case.company }}{% if case.industry %} · {{ case.industry }}{% endif %}</span>

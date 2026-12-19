@@ -3,7 +3,7 @@
 {% block title %}Edit case · {{ case.company }}{% endblock %}
 {% block content %}
 {% set back = "/admin/subjects/" ~ subject.code ~ "?day=" ~ day.n ~ "&case=" ~ case.idx %}
-<form id="case-form" hx-post="/admin/cases/{{ case.id }}" hx-target="#main" hx-select="#main" hx-swap="outerHTML" hx-disabled-elt="find button[type=submit]" class="flex flex-col gap-6">
+<form id="case-form" hx-post="/admin/cases/{{ case.id }}" hx-target="#main" hx-select="#main" hx-swap="outerHTML" hx-disabled-elt="find button[type=submit]" class="shimmer-when-busy flex flex-col gap-6 rounded-xl">
 {{ csrf_input }}
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div class="flex min-w-0 flex-col gap-1.5">
@@ -163,7 +163,7 @@
           onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();document.getElementById('chat-send').click()}"></textarea>
         <button type="button" id="chat-send" class="btn btn-primary btn-icon flex-none" aria-label="Send" {{ "disabled" if not ai_enabled }}
           hx-post="/admin/cases/{{ case.id }}/chat" hx-include="#chat-message" hx-target="#main" hx-select="#main" hx-swap="outerHTML"
-          hx-disabled-elt="this, #chat-message" hx-indicator="#chat-wait">{{ icon("send", 16) }}</button>
+          hx-disabled-elt="this, #chat-message" hx-indicator="#chat-wait, #case-form">{{ icon("send", 16) }}</button>
       </div>
       <div id="chat-wait" class="htmx-indicator"><p class="flex items-center gap-2 text-[13px] text-zinc-500">{{ icon("loader", 14) }}Changing the case. This takes a few seconds.</p></div>
       {% if not ai_enabled %}{{ ui.ai_off_note() }}{% endif %}
