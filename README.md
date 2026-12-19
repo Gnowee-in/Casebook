@@ -22,7 +22,7 @@ make setup       # download the Tailwind CLI to bin/ and htmx to static/js/
 make css         # build static/css/app.css
 cp .env.example .env
 make seed        # create the database with demo data
-make dev         # http://localhost:8000
+uv run uvicorn casebook.main:app --reload --port 8000
 ```
 
 Sign in:

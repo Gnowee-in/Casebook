@@ -19,13 +19,12 @@ else
   TW_ARCH := x64
 endif
 
-.PHONY: help setup css css-watch dev seed test reset-db
+.PHONY: help setup css css-watch seed test reset-db
 
 help:
 	@echo "setup      download the Tailwind CLI and htmx"
 	@echo "css        build casebook/static/css/app.css once"
 	@echo "css-watch  rebuild CSS on template changes"
-	@echo "dev        run the app with reload on http://localhost:8000"
 	@echo "seed       create the admin, demo students, syllabus and 2.7 cases"
 	@echo "test       run the test suite"
 	@echo "reset-db   delete the SQLite databases in data/"
@@ -45,9 +44,6 @@ css: $(TAILWIND)
 
 css-watch: $(TAILWIND)
 	$(TAILWIND) -i $(CSS_IN) -o $(CSS_OUT) --watch
-
-dev:
-	uv run uvicorn casebook.main:app --reload --port 8000
 
 seed:
 	uv run python -m casebook.seed
