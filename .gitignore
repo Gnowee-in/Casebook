@@ -25,3 +25,4 @@ casebook/static/css/app.css
 
 # Vendored by `make setup`
 casebook/static/js/htmx.min.js
+casebook/static/js/htmx-ext-preload.js

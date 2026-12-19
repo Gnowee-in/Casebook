@@ -127,6 +127,10 @@ def render(
         "nav_counts": lambda: _nav_counts(user),
     }
     context.update(ctx or {})
+    if is_htmx(request) and status_code in (400, 422):
+        # A boosted form re-rendered with its errors. htmx does not swap 4xx
+        # responses, so send it as 200 or the user would see nothing happen.
+        status_code = 200
     response = templates.TemplateResponse(request, name, context, status_code=status_code)
     events = dict(trigger or {})
     if toast:
@@ -136,12 +140,21 @@ def render(
     return response
 
 
-def redirect(request: Request, url: str, *, toast: str | None = None, toast_kind: str = "success") -> Response:
-    """Redirect that works for plain requests and HTMX requests."""
+def redirect(request: Request, url: str, *, toast: str | None = None, toast_kind: str = "success",
+             full: bool = False) -> Response:
+    """Redirect that works for plain requests and HTMX requests.
+
+    HTMX requests swap the new page into <body> without a reload. `full=True`
+    forces a real page load: needed after sign-in and sign-out, because the
+    CSRF token on <body> changes and a swap keeps the old <body> attributes.
+    """
     if toast:
         flash(request, toast, toast_kind)
     if is_htmx(request):
-        return Response(status_code=200, headers={"HX-Redirect": url})
+        if full:
+            return Response(status_code=200, headers={"HX-Redirect": url})
+        location = {"path": url, "target": "body", "swap": "innerHTML show:window:top"}
+        return Response(status_code=200, headers={"HX-Location": json.dumps(location)})
     return RedirectResponse(url, status_code=303)
 
 

@@ -68,13 +68,13 @@ def login(
             status_code=400,
         )
     login_user(request, db, user)
-    return redirect(request, home_url(user))
+    return redirect(request, home_url(user), full=True)
 
 
 @router.post("/logout", dependencies=[Depends(verify_csrf)])
 def logout(request: Request):
     logout_user(request)
-    return redirect(request, "/login")
+    return redirect(request, "/login", full=True)
 
 
 def _invited(db: Session, token: str) -> User | None:
@@ -111,4 +111,4 @@ def invite_set_password(request: Request, token: str, password: str = Form(""), 
         return render(request, "auth/invite.html", {"invitee": user, "token": token, "error": error}, status_code=400)
     user.password_hash = hash_password(password)
     login_user(request, db, user)
-    return redirect(request, home_url(user), toast=f"Welcome, {user.name.split(' ')[0]}. Your password is set.")
+    return redirect(request, home_url(user), toast=f"Welcome, {user.name.split(' ')[0]}. Your password is set.", full=True)

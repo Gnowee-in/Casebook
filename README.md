@@ -18,7 +18,7 @@ You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync          # install Python packages into .venv
-make setup       # download the Tailwind CLI to bin/ and htmx to static/js/
+make setup       # download the Tailwind CLI to bin/, htmx and its preload extension to static/js/
 make css         # build static/css/app.css
 cp .env.example .env
 make seed        # create the admin and student logins

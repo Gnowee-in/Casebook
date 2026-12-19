@@ -10,9 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
   <script src="{{ url_for('static', path='js/htmx.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/htmx-ext-preload.js') }}" defer></script>
   <script src="{{ url_for('static', path='js/app.js') }}" defer></script>
 </head>
-<body class="min-h-screen bg-white font-sans text-zinc-950 antialiased" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'>
+<body class="min-h-screen bg-white font-sans text-zinc-950 antialiased" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+      hx-boost="true" hx-ext="preload">
   {% block body %}{% endblock %}
   <div id="modal"></div>
   <div id="toasts" class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 md:inset-x-auto md:right-6 md:bottom-6" aria-live="polite">

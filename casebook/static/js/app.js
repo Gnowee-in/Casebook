@@ -24,6 +24,33 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("#toasts [data-autohide]").forEach(hideLater);
   });
+  // Preload links on mousedown (htmx preload extension). Only page links get
+  // it: on a form the extension would fetch every option of every dropdown,
+  // and downloads (hx-boost="false") should not be fetched early.
+  document.addEventListener("htmx:beforeProcessNode", function (e) {
+    var root = e.target;
+    if (!root.querySelectorAll) return;
+    var links = Array.prototype.slice.call(root.querySelectorAll("a[href]"));
+    if (root.matches && root.matches("a[href]")) links.push(root);
+    links.forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (a.hasAttribute("preload") || a.target === "_blank" || a.hasAttribute("download")) return;
+      if (!href || href.charAt(0) !== "/" || a.closest("[hx-boost=false]")) return;
+      a.setAttribute("preload", "mousedown");
+    });
+  });
+
+  // Boosted navigation swaps <body> in place, so flashed toasts arrive with
+  // the new content instead of on a page load.
+  document.addEventListener("htmx:load", function (e) {
+    var root = e.target;
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll("#toasts [data-autohide], [data-autohide].toast").forEach(function (el) {
+      if (el.dataset.autohideSet) return;
+      el.dataset.autohideSet = "1";
+      hideLater(el);
+    });
+  });
 
   document.body.addEventListener("toast", function (e) {
     showToast(e.detail.message, e.detail.kind);

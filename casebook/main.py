@@ -37,6 +37,18 @@ app.add_middleware(
 )
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
+
+@app.middleware("http")
+async def _preload_cache(request: Request, call_next):
+    """The htmx preload extension fetches a page on mousedown and relies on the
+    browser cache to serve it on click. Only those preloaded responses are
+    cacheable, and only for a few seconds, so nothing goes stale."""
+    response = await call_next(request)
+    if request.method == "GET" and request.headers.get("HX-Preloaded") == "true" and response.status_code == 200:
+        response.headers["Cache-Control"] = "private, max-age=5"
+        response.headers["Vary"] = "HX-Request"
+    return response
+
 app.include_router(auth.router)
 app.include_router(jobs.router)
 for module in (overview, syllabus, subjects, cases, rules, marking, students, home, student_cases, results):

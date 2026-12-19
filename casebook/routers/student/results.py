@@ -54,7 +54,7 @@ def result(request: Request, sub_id: int, db: Session = Depends(get_db)):
         raise HTTPException(404, "That result doesn't exist.")
     if sub.status != "confirmed":
         return render(request, "student/result_pending.html", {"sub": sub, "case": sub.case, "day": sub.day})
-    if sub.seen_at is None:
+    if sub.seen_at is None and request.headers.get("HX-Preloaded") != "true":
         sub.seen_at = utcnow()
         db.commit()
     course = current_course(db)

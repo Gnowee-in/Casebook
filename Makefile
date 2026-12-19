@@ -5,6 +5,8 @@ CSS_IN := casebook/static/src/input.css
 CSS_OUT := casebook/static/css/app.css
 HTMX_VERSION := 2.0.4
 HTMX := casebook/static/js/htmx.min.js
+PRELOAD_VERSION := 2.1.2
+PRELOAD := casebook/static/js/htmx-ext-preload.js
 
 UNAME_S := $(shell uname -s)
 UNAME_M := $(shell uname -m)
@@ -22,14 +24,14 @@ endif
 .PHONY: help setup css css-watch seed test reset-db
 
 help:
-	@echo "setup      download the Tailwind CLI and htmx"
+	@echo "setup      download the Tailwind CLI, htmx and its preload extension"
 	@echo "css        build casebook/static/css/app.css once"
 	@echo "css-watch  rebuild CSS on template changes"
 	@echo "seed       create the admin and student logins"
 	@echo "test       run the test suite"
 	@echo "reset-db   delete the SQLite databases in data/"
 
-setup: $(TAILWIND) $(HTMX)
+setup: $(TAILWIND) $(HTMX) $(PRELOAD)
 
 $(TAILWIND):
 	mkdir -p bin
@@ -38,6 +40,9 @@ $(TAILWIND):
 
 $(HTMX):
 	curl -sSLo $(HTMX) https://unpkg.com/htmx.org@$(HTMX_VERSION)/dist/htmx.min.js
+
+$(PRELOAD):
+	curl -sSLo $(PRELOAD) https://unpkg.com/htmx-ext-preload@$(PRELOAD_VERSION)/preload.js
 
 css: $(TAILWIND)
 	$(TAILWIND) -i $(CSS_IN) -o $(CSS_OUT) --minify
