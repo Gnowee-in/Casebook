@@ -158,4 +158,6 @@ def test_quote_found_accepts_joined_and_symbol_slips():
               "reason to meet the target, which raises motivation.")
     assert quote_found("Positive effect: pay gives workers a clear link... has a strong reason to meet the target", answer)
     assert quote_found("Bonus = 85% x 2,000 = 0.85 x 2,000 = \t700.", answer)  # ₹1 lost by the model
+    assert quote_found("Maximum bonus = ₹2,000 per month. Positive effect: pay gives workers a clear link between effort and reward.", answer)
+    assert not quote_found("Maximum bonus = ₹2,000 per month. Workers should be given stock options and longer holidays.", answer)
     assert not quote_found("Workers should be given stock options and longer holidays every year.", answer)

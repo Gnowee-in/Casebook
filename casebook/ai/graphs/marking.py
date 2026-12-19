@@ -52,11 +52,12 @@ def _letters(text: str) -> str:
 
 def quote_found(evidence: str, answer: str) -> bool:
     """True when the quoted evidence comes from the answer. The AI often joins
-    several pieces with "..." and may drop a symbol such as ₹, so each piece is
+    sentences from different places, with or without "...", and may drop a
+    symbol such as ₹, so each sentence or piece is
     compared on letters and digits only, and a piece counts when at least 85%
     of it appears as one run in the answer."""
     hay = _letters(answer)
-    pieces = [_letters(p) for p in re.split(r"\.\.\.|…|\n\s*\n", evidence)]
+    pieces = [_letters(p) for p in re.split(r"\.\.\.|…|\n\s*\n|(?<=[.!?])\s+", evidence)]
     pieces = [p for p in pieces if len(p) >= 12] or [_letters(evidence)]
     for piece in pieces:
         if not piece or piece in hay:
