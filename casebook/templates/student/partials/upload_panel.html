@@ -8,12 +8,13 @@
     <span class="text-sm font-semibold">Submitted at {{ s.submitted_at | datetime }}</span>
     <span class="text-[13px] leading-normal">{% if s.status == "confirmed" %}Your marks are ready.{% else %}The AI marks it first. You’ll see your marks once your teacher confirms them.{% endif %}</span>
   </div>
-  {% set steps = [("Answer received", true), ("Marked by AI", s.status in ("ai_marked", "flagged", "confirmed")), ("Teacher is checking the marks", s.status == "confirmed"), ("Marks and feedback ready", s.status == "confirmed")] %}
+  {% set steps = [("Answer received", true), ("Marked by AI", s.status in ("ai_marked", "flagged", "confirmed")), ("Teacher checks the marks", s.status == "confirmed"), ("Marks and feedback ready", s.status == "confirmed")] %}
   <ol class="flex flex-col gap-3">
     {% for label, done in steps %}
     {% set active = not done and (loop.first or steps[loop.index0 - 1][1]) %}
     <li class="flex items-center gap-3 text-sm">
       {% if done %}<span class="flex size-6 items-center justify-center rounded-full bg-zinc-900 text-zinc-50">{{ icon("check", 14) }}</span><span>{{ label }}</span>
+      {% elif active and loop.index0 == 2 %}<span class="flex size-6 flex-none items-center justify-center rounded-full border-2 border-zinc-300 text-zinc-500">{{ icon("clock", 14) }}</span><span class="flex flex-col"><span class="font-medium">{{ label }}</span><span class="text-[13px] text-zinc-500">Your teacher will check the AI’s marks and add a note. You’ll see them here once they’re done.</span></span>
       {% elif active %}<span class="size-6 animate-spin rounded-full border-2 border-zinc-900 border-r-zinc-200"></span><span class="font-medium">{{ label }}</span>
       {% else %}<span class="size-6 rounded-full border-2 border-zinc-200"></span><span class="text-zinc-500">{{ label }}</span>{% endif %}
     </li>
