@@ -22,7 +22,7 @@
 <div class="alert alert-error" role="alert">{{ icon("alert") }}<div class="flex flex-col gap-1"><span class="font-medium">Check these before confirming</span>{% for e in errors %}<span>{{ e }}</span>{% endfor %}</div></div>
 {% endif %}
 {% if job %}
-<div class="card p-4">{% with compact = true %}{% include "partials/job_progress.html" %}{% endwith %}</div>
+<div class="card p-4" data-job-refresh>{% with compact = true %}{% include "partials/job_progress.html" %}{% endwith %}</div>
 {% elif sub.error %}
 <div class="alert alert-error">{{ icon("alert") }}<span>{{ sub.error }} You can mark it yourself below{% if ai_enabled %} or ask the AI again{% endif %}.</span></div>
 {% elif not sub.per_question %}
@@ -34,7 +34,7 @@
 
 <form id="marks-form" data-marks-form action="/admin/submissions/{{ sub.id }}/confirm" method="post"
       hx-post="/admin/submissions/{{ sub.id }}/confirm" hx-target="#main" hx-select="#main" hx-swap="outerHTML"
-      class="flex flex-wrap items-start gap-5">
+      class="shimmer-when-busy flex flex-wrap items-start gap-5 rounded-xl {{ 'is-loading' if job }}" {% if job %}aria-busy="true"{% endif %}>
   {{ csrf_input }}
   <div class="flex min-w-0 flex-[2_1_560px] flex-col gap-4">
     {% for q in questions %}
@@ -112,7 +112,7 @@
       </div>
       <button class="btn btn-primary h-11">{% if sub.status == "confirmed" %}Save changes{% else %}<span>Confirm <span data-your-total>{{ your_total | marks }}</span>/{{ max_total }} and send</span>{% endif %}</button>
       {% if ai_enabled and sub.status != "confirmed" and not job %}
-      <button type="button" class="btn btn-outline" hx-post="/admin/submissions/{{ sub.id }}/remark" hx-disabled-elt="this">{{ icon("refresh") }}Ask AI to mark again</button>
+      <button type="button" class="btn btn-outline" hx-post="/admin/submissions/{{ sub.id }}/remark" hx-disabled-elt="this" hx-indicator="#marks-form">{{ icon("refresh") }}Ask AI to mark again</button>
       {% endif %}
     </section>
     <section class="card flex flex-col gap-2.5 p-5">

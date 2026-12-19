@@ -161,3 +161,17 @@ def test_quote_found_accepts_joined_and_symbol_slips():
     assert quote_found("Maximum bonus = ₹2,000 per month. Positive effect: pay gives workers a clear link between effort and reward.", answer)
     assert not quote_found("Maximum bonus = ₹2,000 per month. Workers should be given stock options and longer holidays.", answer)
     assert not quote_found("Workers should be given stock options and longer holidays every year.", answer)
+
+
+def test_submission_page_shimmers_and_refreshes_while_marking(admin_client):
+    from casebook.db import session_scope
+    from casebook.models import Job, Submission
+
+    with session_scope() as db:
+        sub = db.scalar(select(Submission).where(Submission.status != "confirmed"))
+        sub_id = sub.id
+        db.add(Job(kind="mark", status="running", payload={"submission_id": sub_id}))
+    r = admin_client.get(f"/admin/submissions/{sub_id}")
+    assert "data-job-refresh" in r.text
+    assert 'id="marks-form"' in r.text and "is-loading" in r.text and 'aria-busy="true"' in r.text
+    assert "Ask AI to mark again" not in r.text
