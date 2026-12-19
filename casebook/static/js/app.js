@@ -209,6 +209,44 @@
     sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") === "true" ? "false" : "true");
   });
 
+  // Drag and drop onto [data-dropzone] (a label wrapping a file input). The
+  // dropped PDF is put into the input and a change event fires, so the file
+  // name label and any hx-trigger="change" form react as if it was browsed.
+  function hasFiles(e) {
+    return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") !== -1;
+  }
+  function isPdf(file) {
+    return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+  }
+  document.addEventListener("dragover", function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); // never let the browser open a dropped file
+    var zone = e.target.closest && e.target.closest("[data-dropzone]");
+    e.dataTransfer.dropEffect = zone ? "copy" : "none";
+    if (zone) zone.dataset.dragover = "";
+  });
+  document.addEventListener("dragleave", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-dropzone]");
+    if (zone && !zone.contains(e.relatedTarget)) delete zone.dataset.dragover;
+  });
+  document.addEventListener("drop", function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    document.querySelectorAll("[data-dropzone][data-dragover]").forEach(function (z) { delete z.dataset.dragover; });
+    var zone = e.target.closest && e.target.closest("[data-dropzone]");
+    var input = zone && zone.querySelector("input[type=file]");
+    if (!input) return;
+    var file = Array.prototype.find.call(e.dataTransfer.files, isPdf);
+    if (!file) {
+      showToast("Drop a PDF file.", "error");
+      return;
+    }
+    var dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
   // Show the picked file name next to a file input.
   document.addEventListener("change", function (e) {
     var input = e.target;

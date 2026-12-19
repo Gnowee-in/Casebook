@@ -36,7 +36,7 @@
 
       {% if state == "empty" %}
       <form hx-post="/student/cases/{{ case.id }}/check" hx-encoding="multipart/form-data" hx-trigger="change" hx-target="#upload-panel" hx-swap="outerHTML" hx-indicator="#checking">
-        <label class="relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-5 text-center hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 [.htmx-request_&]:hidden">
+        <label data-dropzone class="relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-5 text-center hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 [.htmx-request_&]:hidden data-[dragover]:border-zinc-900 data-[dragover]:bg-zinc-100">
           <span class="text-zinc-600">{{ icon("upload", 20) }}</span>
           <span class="text-sm font-medium">Drop your PDF here or <span class="underline underline-offset-3">browse</span></span>
           <span class="text-xs text-zinc-500">Typed PDF · up to {{ settings.max_upload_mb }} MB</span>

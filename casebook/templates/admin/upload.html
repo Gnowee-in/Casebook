@@ -52,7 +52,7 @@
 {% else %}
 <form method="post" action="/admin/syllabus/upload" enctype="multipart/form-data" class="flex flex-col gap-6">
   {{ csrf_input }}
-  <label class="flex cursor-pointer flex-col items-center gap-2.5 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-6 text-center transition-colors hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 md:p-7">
+  <label data-dropzone class="flex cursor-pointer flex-col items-center gap-2.5 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-zinc-50 p-6 text-center transition-colors hover:bg-zinc-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 md:p-7 data-[dragover]:border-zinc-900 data-[dragover]:bg-zinc-100">
     <span class="flex size-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900">{{ icon("upload", 18) }}</span>
     <span class="text-[15px] font-medium">Drop the syllabus PDF here, or <span class="underline underline-offset-3">browse</span></span>
     <span class="text-[13px] text-zinc-500">PDF up to 50 MB · a course design document with day-by-day topics</span>
@@ -87,7 +87,7 @@
       </div>
       <div class="flex flex-col gap-2">
         <span class="label">Style sample <span class="font-normal text-zinc-500">(optional)</span></span>
-        <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 hover:bg-zinc-50">
+        <label data-dropzone class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 hover:bg-zinc-50 data-[dragover]:border-zinc-900 data-[dragover]:bg-zinc-100">
           <span class="flex-none text-zinc-600">{{ icon("file", 16) }}</span>
           <span id="style-name" class="min-w-0 flex-1 truncate text-[13px]" data-empty="{{ cfg.style_sample_name or 'Built in: 2.7 Strategic Reward casebook' }}">{{ cfg.style_sample_name or "Built in: 2.7 Strategic Reward casebook" }}</span>
           <span class="text-[13px] font-medium underline underline-offset-3">Change</span>
