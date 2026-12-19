@@ -133,7 +133,7 @@ async def _replace(case_code_day: int, fake):
 
 
 @pytest.mark.asyncio
-async def test_regenerate_writes_new_case_before_removing_old(seeded, monkeypatch):
+async def test_regenerate_rewrites_the_case_in_place(seeded, monkeypatch):
     from casebook.ai.graphs import casegen
 
     monkeypatch.setattr(casegen, "structured", casegen.structured)  # restored after the test
@@ -145,8 +145,16 @@ async def test_regenerate_writes_new_case_before_removing_old(seeded, monkeypatc
     result, (_, _, old_id, count), cases = await _replace(15, fake)
     assert result["message"] == "Case rewritten."
     assert len(cases) == count  # same number of cases as before
-    assert old_id not in [c[0] for c in cases]
-    assert cases[0][1] == 1 and cases[0][2] == "Company 901"  # new case took the old slot
+    assert cases[0] == (old_id, 1, "Company 901")  # same case, same slot, new content
+
+    from casebook.db import session_scope
+    from casebook.models import Case, CaseRevision
+
+    with session_scope() as db:
+        case = db.get(Case, old_id)
+        assert case.status == "ai_draft" and case.origin == "ai" and len(case.questions) == 4
+        rev = db.scalar(select(CaseRevision).where(CaseRevision.case_id == old_id, CaseRevision.source == "regenerate"))
+        assert rev.after["company"] == "Company 901" and rev.before["company"] != "Company 901"
 
 
 @pytest.mark.asyncio

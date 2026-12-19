@@ -62,7 +62,7 @@ def editor_context(db: Session, case: Case, **extra: Any) -> dict[str, Any]:
     last_rev = db.scalar(select(CaseRevision).where(CaseRevision.case_id == case.id)
                          .order_by(CaseRevision.id.desc()).limit(1))
     changed: dict[int, str] = {}
-    if last_rev:
+    if last_rev and last_rev.source in ("hand", "chat"):  # a full rewrite is not an edit
         for change in diff_cases(last_rev.before, last_rev.after):
             if change["label"].startswith("Q"):
                 n = int(change["label"][1:].split(" ")[0])

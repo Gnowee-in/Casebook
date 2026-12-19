@@ -20,8 +20,8 @@ from casebook.ai.prompts import CASE_WRITER_SYSTEM, DAY_TYPE_GUIDE, style_sample
 from casebook.ai.schemas import CaseBatch
 from casebook.db import session_scope
 from casebook.jobs.worker import JobContext
-from casebook.models import Case, Course, Day, Submission, Subject, utcnow
-from casebook.services.cases import new_case
+from casebook.models import Case, CaseRevision, Course, Day, Submission, Subject, utcnow
+from casebook.services.cases import apply_case_dict, case_to_dict, new_case
 from casebook.services.day_types import label as day_type_label
 from casebook.services.pdf import page_texts
 from casebook.services.rules import current_version, format_rules, rules_for
@@ -65,7 +65,7 @@ class CasegenState(TypedDict, total=False):
     day_ids: list[int]
     only_day_ids: list[int]
     own_progress: bool
-    replace_case_id: int  # write one case to take this one's place; the caller swaps them
+    replace_case_id: int  # rewrite this case in place instead of adding cases
     done: Annotated[list[int], operator.add]
 
 
@@ -201,10 +201,27 @@ async def write_day(task: DayTask) -> dict[str, Any]:
                 for n, q in enumerate(data["questions"], start=1):
                     q["n"] = n
                     q["expected"] = {"values": q["expected"]} if q["expected"] else None
-                db.add(new_case(day, data, idx=next_idx + i, rule_set_version=version))
+                if task.get("replace_case_id"):
+                    _rewrite(db, task["replace_case_id"], data, version)
+                else:
+                    db.add(new_case(day, data, idx=next_idx + i, rule_set_version=version))
         written += batch
         ctx.advance(batch)
     return {"done": [task["day_id"]]}
+
+
+def _rewrite(db, case_id: int, data: dict[str, Any], version: int) -> None:
+    """Put a new AI draft into an existing case. The case keeps its id, place
+    and history; the old text is kept as a revision."""
+    case = db.get(Case, case_id)
+    if case is None:
+        raise ValueError("The case to rewrite no longer exists.")
+    before = case_to_dict(case)
+    apply_case_dict(case, data)
+    case.status, case.origin, case.rule_set_version = "ai_draft", "ai", version
+    db.flush()
+    db.add(CaseRevision(case_id=case.id, source="regenerate", before=before, after=case_to_dict(case),
+                        summary=f"Rewritten by the AI: {before['company']} became {case.company}."))
 
 
 def finish(state: CasegenState) -> dict[str, Any]:

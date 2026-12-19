@@ -68,32 +68,32 @@ async def generate(ctx: JobContext) -> dict:
 
 @handler("regenerate_case")
 async def regenerate_case(ctx: JobContext) -> dict:
-    """Replace one case. The new case is written first, then it takes the old
-    one's place and the old one is removed, so a failed AI call loses nothing."""
-    from sqlalchemy import select
+    """Rewrite one case in place: same case, same place in the day, new
+    content. The old text is kept as a revision. If the AI fails, the case
+    is left as it was."""
+    from sqlalchemy import func, select
 
     from casebook.ai.graphs import casegen
-    from casebook.models import Case, Day
+    from casebook.models import CaseRevision, Day
 
-    day_id, idx, old_id = int(ctx.payload["day_id"]), int(ctx.payload["idx"]), int(ctx.payload["case_id"])
+    day_id, idx, case_id = int(ctx.payload["day_id"]), int(ctx.payload["idx"]), int(ctx.payload["case_id"])
+
+    def rewrites(db) -> int:
+        return db.scalar(select(func.count()).select_from(CaseRevision)
+                         .where(CaseRevision.case_id == case_id, CaseRevision.source == "regenerate")) or 0
+
     with session_scope() as db:
-        before = set(db.scalars(select(Case.id).where(Case.day_id == day_id)))
+        before = rewrites(db)
     await run_graph(
         casegen.build(),
         {"job_id": ctx.job_id, "subject_id": int(ctx.payload["subject_id"]), "mode": "fill",
-         "only_day_ids": [day_id], "own_progress": True, "replace_case_id": old_id},
+         "only_day_ids": [day_id], "own_progress": True, "replace_case_id": case_id},
         f"job-{ctx.job_id}",
     )
     with session_scope() as db:
+        if rewrites(db) == before:
+            raise RuntimeError("The AI didn't write a new version, so the case is unchanged.")
         day = db.get(Day, day_id)
-        new = db.scalars(select(Case).where(Case.day_id == day_id, Case.id.not_in(before)).order_by(Case.id)).first()
-        if new is None:
-            raise RuntimeError("The AI didn't write a new case, so the old one is kept.")
-        old = db.get(Case, old_id)
-        if old is not None:
-            db.delete(old)
-            db.flush()
-        new.idx = idx
         href = f"/admin/subjects/{day.subject.code}?day={day.n}&case={idx}"
     return {"message": "Case rewritten.", "href": href, "link_label": "Show it"}
 
