@@ -22,7 +22,7 @@
     <p class="hint">If two rules clash, the narrower one wins.</p>
   </div>
   <div class="flex flex-wrap items-center justify-end gap-2">
-    {% if rule %}<button type="button" class="btn btn-ghost mr-auto text-red-700 hover:bg-red-50" hx-post="/admin/rules/{{ rule.id }}/delete" hx-confirm="Delete this rule? Cases already written keep their text.">{{ icon("trash", 14) }}Delete</button>{% endif %}
+    {% if rule %}<button type="button" class="btn btn-ghost mr-auto text-red-700 hover:bg-red-50" hx-post="/admin/rules/{{ rule.id }}/delete" hx-confirm="Cases already written keep their text. New cases and marking stop using it." data-confirm-title="Delete this rule?" data-confirm-action="Delete rule" data-confirm-danger>{{ icon("trash", 14) }}Delete</button>{% endif %}
     <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
     <button class="btn btn-primary">{{ "Save" if rule else "Add rule" }}</button>
   </div>

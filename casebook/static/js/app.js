@@ -137,6 +137,44 @@
   document.addEventListener("htmx:load", function (e) { openDialogs(e.target); });
   document.addEventListener("DOMContentLoaded", function () { openDialogs(document); });
 
+  // Confirm dialogs. Replaces the browser's confirm() for every hx-confirm.
+  // The question is the hx-confirm text; optional data-confirm-title,
+  // data-confirm-action (button label) and data-confirm-danger refine it.
+  document.addEventListener("htmx:confirm", function (e) {
+    var question = e.detail.question;
+    if (!question) return; // no hx-confirm: let the request go
+    e.preventDefault();
+    var elt = e.detail.elt;
+    var d = document.createElement("dialog");
+    d.className = "dialog";
+    d.setAttribute("aria-labelledby", "confirm-title");
+    d.innerHTML =
+      '<div class="flex flex-col gap-5 p-6">' +
+      '  <div class="flex flex-col gap-1.5">' +
+      '    <h2 id="confirm-title" class="text-lg font-semibold"></h2>' +
+      '    <p class="text-sm text-zinc-500"></p>' +
+      "  </div>" +
+      '  <div class="flex flex-wrap justify-end gap-2">' +
+      '    <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>' +
+      '    <button type="button" class="btn" data-confirm-ok></button>' +
+      "  </div>" +
+      "</div>";
+    d.querySelector("h2").textContent = elt.dataset.confirmTitle || question;
+    var body = d.querySelector("p");
+    if (elt.dataset.confirmTitle) body.textContent = question; else body.remove();
+    var ok = d.querySelector("[data-confirm-ok]");
+    ok.textContent = elt.dataset.confirmAction || "Continue";
+    ok.classList.add(elt.hasAttribute("data-confirm-danger") ? "btn-destructive" : "btn-primary");
+    ok.addEventListener("click", function () {
+      d.close();
+      e.detail.issueRequest(true); // true: skip the browser confirm
+    });
+    d.addEventListener("close", function () { d.remove(); }, { once: true });
+    document.body.appendChild(d);
+    d.showModal();
+    ok.focus();
+  });
+
   document.addEventListener("click", function (e) {
     var closer = e.target.closest("[data-close-dialog]");
     if (closer) {

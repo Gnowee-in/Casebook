@@ -10,7 +10,7 @@
       <span class="text-xs {{ 'text-blue-700' if case.status == 'edited' else 'text-zinc-500' }}">{{ "From your casebook" if case.origin == "casebook" else ui.STATUS[case.status][0] }} · {{ case.question_mix }}{% if case.updated_at and case.status == "edited" and case.origin == "ai" %} · changed {{ case.updated_at | timeago }}{% endif %}</span>
     </div>
     <div class="flex flex-wrap gap-2" hx-boost="false">
-      <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/cases/{{ case.id }}/regenerate" hx-confirm="Replace this case with a new one? Your edits to it will be lost." {{ "disabled" if not ai_enabled }}>Regenerate case</button>
+      <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/cases/{{ case.id }}/regenerate" hx-confirm="The AI writes a new case for this day in its place. Any edits you made to this one are lost." data-confirm-title="Replace this case?" data-confirm-action="Replace case" data-confirm-danger {{ "disabled" if not ai_enabled }}>Regenerate case</button>
       <a href="/admin/cases/{{ case.id }}" class="btn btn-primary btn-sm">{{ icon("pencil", 14) }}Edit{% if ai_enabled %} with AI{% endif %}</a>
     </div>
   </div>
