@@ -14,16 +14,38 @@ Tailwind CSS v4 (standalone CLI, no Node).
 
 ## Setup
 
-You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+Works on Linux and macOS. You need git, make, curl and
+[uv](https://docs.astral.sh/uv/). uv installs a suitable Python (3.12 or newer)
+itself. To install uv:
 
 ```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Then, from a fresh clone:
+
+```sh
+git clone https://github.com/Gnowee-in/Casebook.git
+cd Casebook
+
 uv sync          # install Python packages into .venv
 make setup       # download the Tailwind CLI to bin/, htmx and its preload extension to static/js/
-make css         # build static/css/app.css
+make css         # build casebook/static/css/app.css
+
 cp .env.example .env
-make seed        # create the admin and student logins
+KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
+sed -i.bak "s/^SECRET_KEY=.*/SECRET_KEY=$KEY/" .env && rm .env.bak
+
+make seed        # create the database and the logins
 uv run uvicorn casebook.main:app --reload --port 8000
 ```
+
+Open http://localhost:8000. To reach it from another machine, add
+`--host 0.0.0.0` and set `BASE_URL` in `.env` to that address.
+
+None of these are in the repo, so every fresh clone needs the steps above: the
+Tailwind CLI, htmx, the built CSS, `.env` and the database (`data/`).
 
 Sign in:
 
@@ -35,6 +57,13 @@ Sign in:
 Four more demo students (arjun.mehta, fatima.shaikh, rahul.verma, priya.nair,
 all `@casebook.local`) use the same password.
 
+These passwords are public. If the server can be reached from the internet,
+set `ADMIN_PASSWORD` in `.env` before `make seed`, and change the student
+passwords.
+
+To check the install, run `uv run pytest`. All tests should pass without an
+OpenAI key.
+
 ## OpenAI
 
 Every AI step reads two values from `.env`:
@@ -43,6 +72,9 @@ Every AI step reads two values from `.env`:
 OPENAI_API_KEY=sk-...
 OPENAI_MODEL=<a chat model that supports structured JSON output>
 ```
+
+`gpt-4.1-mini` is the model the app was tested with. Never commit `.env`; it is
+gitignored.
 
 Restart the server after changing them. Without them the app still runs: AI
 buttons are disabled with a note, the syllabus is read by the built-in parser,
@@ -61,6 +93,9 @@ make one in the app:
 2. Review the subject's cases and approve it. Students only see approved
    subjects up to today's day.
 3. Sign in as a student, pick today's case and upload a typed PDF answer.
+   `docs/test_answer_day1_*.pdf` are sample answers, but each fits only the
+   case it was written for. Cases are written fresh by the AI on every
+   install, so you will usually need to write your own.
 4. Back as admin, confirm the marks under Marking.
 
 The test suite loads a fuller data set (the parsed syllabus, the 2.7 casebook,
