@@ -1,5 +1,6 @@
 {% extends "layouts/app.html" %}
 {% import "components/ui.html" as ui %}
+{% import "components/charts.html" as charts %}
 {% block title %}Overview{% endblock %}
 {% block content %}
 <div class="flex flex-wrap items-end justify-between gap-4">
@@ -38,6 +39,58 @@
     <span class="text-[13px] text-zinc-500">{{ writing_rules }} writing · {{ marking_rules }} marking</span>
   </a>
 </div>
+
+{% if ranking %}
+<div class="flex flex-wrap items-start gap-4">
+  <section class="card flex min-w-0 flex-[2_1_520px] flex-col gap-4 p-5 md:p-6" aria-labelledby="byday-h">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="flex flex-col gap-1">
+        <h2 id="byday-h" class="text-base font-semibold">Class average by day</h2>
+        <p class="text-[13px] text-zinc-500">Confirmed marks out of 20, latest {{ plural(by_day|length, "day") if by_day else "days" }}.</p>
+      </div>
+      {% if by_day and class_avg is not none %}{{ charts.legend([("confirmed", "Day average"), ("ref", "Course average " ~ (class_avg | marks))]) }}{% endif %}
+    </div>
+    {% if by_day %}
+    {% set bars = [] %}
+    {% for d in by_day %}
+    {% set _ = bars.append({"x": "D" ~ d.day.n, "group": d.day.subject.code, "value": d.avg, "pct": d.pct,
+        "title": (d.avg | marks) ~ " / " ~ d.out_of ~ " average",
+        "note": d.day.subject.code ~ " Day " ~ d.day.n ~ " · " ~ plural(d.count, "confirmed answer"),
+        "href": "/admin/marking?tab=confirmed&subject=" ~ d.day.subject.code ~ "&day=" ~ d.day.n}) %}
+    {% endfor %}
+    {{ charts.columns(bars, 20, class_avg, aria="Class average by day") }}
+    <details class="text-sm">
+      <summary class="cursor-pointer text-[13px] text-zinc-500 hover:text-zinc-900">Show as a table</summary>
+      <div class="table-wrap mt-2"><table class="table">
+        <thead><tr><th scope="col">Day</th><th scope="col">Topic</th><th scope="col" class="text-right">Answers</th><th scope="col" class="text-right">Average</th></tr></thead>
+        <tbody>{% for d in by_day | reverse %}<tr><td class="whitespace-nowrap">{{ d.day.subject.code }} · Day {{ d.day.n }}</td><td class="text-zinc-600">{{ d.day.topic }}</td><td class="text-right tabular-nums">{{ d.count }}</td><td class="text-right font-medium tabular-nums">{{ d.avg | marks }} / {{ d.out_of }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% else %}
+    <p class="rounded-lg bg-zinc-50 px-4 py-8 text-center text-sm text-zinc-500">No confirmed marks yet. Confirm answers under <a href="/admin/marking" class="font-medium text-zinc-900 underline underline-offset-3">Marking</a> to see the class trend.</p>
+    {% endif %}
+  </section>
+
+  <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-5 md:p-6" aria-labelledby="students-h">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex flex-col gap-1">
+        <h2 id="students-h" class="text-base font-semibold">Students by average</h2>
+        <p class="text-[13px] text-zinc-500">Confirmed marks out of 20. Open one to see their progress.</p>
+      </div>
+      <a href="/admin/students" class="btn btn-ghost btn-sm flex-none">All</a>
+    </div>
+    {% set rows = [] %}
+    {% for r in ranking[:8] %}
+    {% set _ = rows.append({"label": r.user.name, "sub": r.confirmed ~ " of " ~ r.submitted ~ " confirmed",
+        "pct": r.pct if r.avg is not none else none, "value": r.avg | marks, "empty": "No marks yet",
+        "title": (r.avg | marks) ~ " / 20 average" if r.avg is not none else none,
+        "note": plural(r.confirmed, "confirmed answer"), "href": "/admin/students/" ~ r.user.id}) %}
+    {% endfor %}
+    {{ charts.hbars(rows, "w-32") }}
+    {% if ranking|length > 8 %}<a href="/admin/students" class="text-[13px] text-zinc-500 hover:text-zinc-900">and {{ ranking|length - 8 }} more</a>{% endif %}
+  </section>
+</div>
+{% endif %}
 
 <div class="flex flex-wrap items-start gap-4">
   <div class="flex min-w-0 flex-[2_1_520px] flex-col gap-4">

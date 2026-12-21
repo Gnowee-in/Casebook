@@ -13,6 +13,7 @@ from casebook.auth import hash_password, new_password
 from casebook.db import get_db
 from casebook.models import ROLE_STUDENT, Activity, Submission, User
 from casebook.routers.deps import admin_router
+from casebook.services import progress
 from casebook.services.course import current_course
 from casebook.services.mail import send_invite
 from casebook.services.student import visible_days, visible_subjects
@@ -183,3 +184,21 @@ async def import_students(request: Request, file: UploadFile = File(...), db: Se
     ctx.update(invites=invites, problems=problems, imported=len(added))
     return render(request, "admin/students.html", ctx,
                   toast=f"Added {len(added)} student{'s' if len(added) != 1 else ''}." if added else None)
+
+
+@router.get("/students/{user_id}")
+def student_detail(request: Request, user_id: int, db: Session = Depends(get_db)):
+    student = db.get(User, user_id)
+    if student is None or student.role != ROLE_STUDENT:
+        raise HTTPException(404, "No such student.")
+    scores = progress.student_scores(db, student.id)
+    ranking = progress.class_ranking(db)
+    mine = progress.average(scores)
+    rank = next((i for i, r in enumerate(ranking, start=1) if r.user.id == student.id and r.avg is not None), None)
+    return render(request, "admin/student.html", {
+        "student": student, "scores": scores, "avg": mine, "class_avg": progress.class_average(ranking),
+        "rank": rank, "ranked": sum(1 for r in ranking if r.avg is not None),
+        "waiting": sum(1 for s in scores if not s.confirmed and s.value is not None),
+        "marking": sum(1 for s in scores if s.value is None and not s.confirmed),
+        "criteria": progress.criterion_shares(scores), "open_days": _open_days(db),
+    })

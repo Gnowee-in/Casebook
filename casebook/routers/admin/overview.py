@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from casebook.db import get_db
 from casebook.models import Activity, Day, Rule, Submission, Subject, User
 from casebook.routers.deps import admin_router
+from casebook.services import progress
 from casebook.services.course import current_course, subjects as course_subjects
 from casebook.services.marking import OPEN
 from casebook.web import render
@@ -62,6 +63,7 @@ def overview(request: Request, db: Session = Depends(get_db)):
                           "action": "Open AI rules", "href": "/admin/rules"})
     activity = db.scalars(select(Activity).order_by(Activity.created_at.desc(), Activity.id.desc()).limit(6)).all()
     approved = sum(1 for s in subjects if s.status in ("approved", "live"))
+    ranking = progress.class_ranking(db)
     return render(request, "admin/overview.html", {
         "course": course, "now": datetime.now(), "students": students or 0, "subjects": subjects,
         "approved": approved, "waiting": sum(1 for s in subjects if s.status in ("ready", "in_review")),
@@ -69,5 +71,6 @@ def overview(request: Request, db: Session = Depends(get_db)):
         "writing_rules": sum(1 for r in rules if r.kind == "writing"),
         "marking_rules": sum(1 for r in rules if r.kind == "marking"),
         "today_subs": today_subs, "picks": picks, "review": review[:4], "attention": attention[:5],
-        "activity": activity,
+        "activity": activity, "ranking": ranking, "class_avg": progress.class_average(ranking),
+        "by_day": progress.class_by_day(db),
     })

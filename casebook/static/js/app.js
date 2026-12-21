@@ -45,6 +45,9 @@
   document.addEventListener("htmx:load", function (e) {
     var root = e.target;
     if (!root.querySelectorAll) return;
+    root.querySelectorAll("[data-scroll-end]").forEach(function (el) {
+      el.scrollLeft = el.scrollWidth;
+    });
     root.querySelectorAll("#toasts [data-autohide], [data-autohide].toast").forEach(function (el) {
       if (el.dataset.autohideSet) return;
       el.dataset.autohideSet = "1";

@@ -1,0 +1,103 @@
+{% extends "layouts/app.html" %}
+{% import "components/ui.html" as ui %}
+{% import "components/charts.html" as charts %}
+{% block title %}{{ student.name }} · Students{% endblock %}
+{% block content %}
+<div class="flex flex-col gap-3">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[13px] text-zinc-500">
+    <a href="/admin/students" class="hover:text-zinc-900">Students</a><span>/</span><span class="text-zinc-900">{{ student.name }}</span>
+  </nav>
+  <div class="flex flex-wrap items-center gap-3.5">
+    <span class="flex size-11 flex-none items-center justify-center rounded-full bg-zinc-100 text-sm font-semibold">{{ student.initials }}</span>
+    <div class="flex min-w-0 flex-col gap-0.5">
+      <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ student.name }}</h1>
+      <p class="text-sm text-zinc-500">{{ student.email }} · {{ student.batch }} · {% if student.last_login_at %}last signed in {{ student.last_login_at | timeago }}{% else %}hasn’t signed in yet{% endif %}</p>
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-4">
+  {% set diff = (avg - class_avg) if avg is not none and class_avg is not none else none %}
+  {{ ui.stat("Average", avg | marks if avg is not none else "-", "/ 20" if avg is not none else none,
+             ("from " ~ plural(scores | selectattr("confirmed") | list | length, "confirmed answer")) if avg is not none else "No confirmed marks yet") }}
+  {{ ui.stat("Days submitted", scores|length, "/ " ~ open_days, none, "text-zinc-500", ((scores|length) / open_days * 100) | round(1) if open_days else none) }}
+  {% if diff is not none %}
+  {{ ui.stat("Compared with the class", ("+" if diff > 0 else "") ~ (diff | marks),
+             "marks", ("Above" if diff > 0 else ("Below" if diff < 0 else "Level with")) ~ " the class average of " ~ (class_avg | marks) ~ (" · rank " ~ rank ~ " of " ~ ranked if rank else ""),
+             "text-green-700" if diff > 0 else ("text-red-700" if diff < 0 else "text-zinc-500")) }}
+  {% else %}
+  {{ ui.stat("Compared with the class", "-", none, "Needs confirmed marks") }}
+  {% endif %}
+  {{ ui.stat("Waiting for you", waiting, none, ("AI marked, not confirmed" if waiting else "Nothing to confirm") ~ (" · " ~ marking ~ " being marked" if marking else "")) }}
+</div>
+
+<section class="card flex flex-col gap-4 p-5 md:p-6" aria-labelledby="trend-h">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 id="trend-h" class="text-base font-semibold">Score by day</h2>
+      <p class="text-[13px] text-zinc-500">Each bar is one answer, out of 20, in course order. Hover a bar for the case.</p>
+    </div>
+    {% if scores %}
+    {% set legend = [("confirmed", "Confirmed by you")] %}
+    {% if waiting %}{% set legend = legend + [("pending", "AI mark, not confirmed yet")] %}{% endif %}
+    {% if class_avg is not none %}{% set legend = legend + [("ref", "Class average " ~ (class_avg | marks))] %}{% endif %}
+    {{ charts.legend(legend) }}
+    {% endif %}
+  </div>
+  {% set bars = [] %}
+  {% for s in scores if s.value is not none %}
+  {% set _ = bars.append({
+      "x": "D" ~ s.day.n, "group": s.day.subject.code, "value": s.value, "pct": s.pct, "pending": not s.confirmed,
+      "title": (s.value | marks) ~ " / " ~ s.out_of ~ (" · confirmed" if s.confirmed else " · AI mark"),
+      "note": s.day.subject.code ~ " Day " ~ s.day.n ~ " · " ~ s.sub.case.company,
+      "href": "/admin/submissions/" ~ s.sub.id}) %}
+  {% endfor %}
+  {% if bars %}
+  {{ charts.columns(bars, 20, class_avg, aria="Score by day for " ~ student.name) }}
+  {% else %}
+  <p class="rounded-lg bg-zinc-50 px-4 py-8 text-center text-sm text-zinc-500">{% if scores %}The AI is still marking {{ student.name.split(" ")[0] }}’s first answer.{% else %}{{ student.name.split(" ")[0] }} hasn’t submitted an answer yet.{% endif %}</p>
+  {% endif %}
+</section>
+
+<div class="flex flex-wrap items-start gap-4">
+  <section class="card flex min-w-0 flex-[1_1_320px] flex-col gap-4 p-5 md:p-6" aria-labelledby="crit-h">
+    <div class="flex flex-col gap-1">
+      <h2 id="crit-h" class="text-base font-semibold">Marks earned by criterion</h2>
+      <p class="text-[13px] text-zinc-500">Share of the available marks, over confirmed answers. Low bars show what to work on.</p>
+    </div>
+    {% if criteria %}
+    {% set rows = [] %}
+    {% for c in criteria %}
+    {% set _ = rows.append({"label": c.label, "pct": c.pct, "value": (c.pct | round | int) ~ "%",
+        "title": (c.got | marks) ~ " of " ~ (c.out_of | marks) ~ " marks", "note": c.label ~ " across confirmed answers"}) %}
+    {% endfor %}
+    {{ charts.hbars(rows, "w-28") }}
+    {% else %}
+    <p class="text-sm text-zinc-500">Shows once you confirm a mark for {{ student.name.split(" ")[0] }}.</p>
+    {% endif %}
+  </section>
+
+  <section class="card flex min-w-0 flex-[2_1_480px] flex-col p-0" aria-labelledby="answers-h">
+    <h2 id="answers-h" class="px-5 pt-5 pb-3 text-base font-semibold md:px-6">Answers</h2>
+    {% if scores %}
+    <div class="table-wrap rounded-none border-x-0 border-b-0">
+      <table class="table min-w-[520px]">
+        <thead><tr><th scope="col">Day</th><th scope="col">Case</th><th scope="col">Status</th><th scope="col" class="text-right">Score</th></tr></thead>
+        <tbody>
+          {% for s in scores | reverse %}
+          <tr>
+            <td class="whitespace-nowrap">{{ s.day.subject.code }} · Day {{ s.day.n }}</td>
+            <td class="min-w-0"><a href="/admin/submissions/{{ s.sub.id }}" class="font-medium hover:underline">{{ s.sub.case.company }}</a><span class="block truncate text-[13px] text-zinc-500">{{ s.sub.case.title }}</span></td>
+            <td>{{ ui.status_badge(s.sub.status) }}</td>
+            <td class="text-right font-medium whitespace-nowrap tabular-nums">{{ s.value | marks }}{% if s.value is not none %} <span class="font-normal text-zinc-500">/ {{ s.out_of }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="px-5 pb-5 text-sm text-zinc-500 md:px-6">No answers yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

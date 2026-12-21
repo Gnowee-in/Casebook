@@ -652,6 +652,127 @@
       background: rgba(255, 255, 255, 0.35);
     }
   }
+
+  /* Progress charts (components/charts.html). One hue for confirmed marks,
+     gray for AI marks still waiting for the teacher. */
+  .viz {
+    --viz-confirmed: #257de0;
+    --viz-pending: #a1a1aa;
+    --viz-grid: #e4e4e7;
+    --viz-ref: #71717a;
+  }
+  .viz-axis {
+    font-size: 11px;
+    color: var(--color-zinc-500);
+    font-variant-numeric: tabular-nums;
+  }
+  .viz-grid {
+    height: 1px;
+    background: var(--viz-grid);
+  }
+  .viz-baseline {
+    width: 1px;
+    background: var(--viz-grid);
+  }
+  .viz-bar {
+    display: block;
+    border-radius: 4px 4px 0 0;
+    background: var(--viz-confirmed);
+    transition: filter 0.12s;
+  }
+  .viz-hbar {
+    display: block;
+    height: 12px;
+    flex: none;
+    border-radius: 0 4px 4px 0;
+    background: var(--viz-confirmed);
+    transition: filter 0.12s;
+  }
+  .viz-bar.viz-bar-pending,
+  .viz-hbar.viz-bar-pending,
+  .viz-key.viz-bar-pending {
+    background: var(--viz-pending);
+  }
+  .viz-key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--viz-confirmed);
+  }
+  .viz-ref,
+  .viz-ref-key {
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, var(--viz-ref) 0 6px, transparent 6px 10px);
+  }
+  .viz-ref-key {
+    display: inline-block;
+    width: 16px;
+  }
+  .viz-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-zinc-900);
+    font-variant-numeric: tabular-nums;
+  }
+  .viz-hit {
+    outline: none;
+  }
+  .viz-hit:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-zinc-900);
+    border-radius: 6px;
+  }
+  .viz-hit:hover .viz-bar,
+  .viz-hit:focus-visible .viz-bar,
+  .viz-hit:hover .viz-hbar,
+  .viz-hit:focus-visible .viz-hbar {
+    filter: brightness(1.15);
+  }
+  .viz-tip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    border: 1px solid var(--color-zinc-200);
+    border-radius: 8px;
+    background: #fff;
+    padding: 6px 9px;
+    font-size: 12px;
+    color: var(--color-zinc-500);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.1s;
+  }
+  .viz-tip strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-zinc-900);
+  }
+  .viz-tip-start {
+    left: 0;
+    transform: none;
+  }
+  .viz-tip-end {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .viz-tip-row {
+    top: auto;
+    bottom: calc(100% + 4px);
+    left: 0;
+    transform: none;
+  }
+  .viz-hit:hover .viz-tip,
+  .viz-hit:focus-visible .viz-tip {
+    opacity: 1;
+  }
 }
 
 @keyframes shimmer {

@@ -1,0 +1,115 @@
+{# Progress charts, drawn in HTML and CSS. Import with:
+   {% import "components/charts.html" as charts %}
+   Bars use one hue for confirmed marks and gray for AI marks still waiting
+   for the teacher. Every bar is a link or focusable, with a tooltip on hover
+   and focus; the page always has a table with the same numbers. #}
+
+{# Vertical bars over time.
+   bars: list of dicts with keys
+     x       short label under the bar ("D3")
+     group   label under x, shown only when it changes (subject code)
+     value   number shown in the tooltip
+     pct     bar height, 0 to 100
+     pending true for a gray (not yet confirmed) bar
+     title   first tooltip line (bold value text)
+     note    second tooltip line
+     href    optional link
+   out_of: the top of the scale (20)
+   ref: optional reference value drawn as a dashed line; the legend names it
+   label_last: print the value of the last bar above it #}
+{% macro columns(bars, out_of=20, ref=None, label_last=True, aria="") -%}
+{% set ticks = [out_of, out_of * 3 / 4, out_of / 2, out_of / 4, 0] %}
+<figure class="viz flex flex-col gap-3" {% if aria %}aria-label="{{ aria }}"{% endif %}>
+  <div class="flex gap-2">
+    <div class="viz-axis relative h-60 w-6 flex-none" aria-hidden="true">
+      {% for t in ticks %}<span class="absolute right-0 translate-y-1/2" style="bottom: {{ (t / out_of * 192) | round(1) }}px">{{ t | marks }}</span>{% endfor %}
+    </div>
+    <div class="min-w-0 flex-1 overflow-x-auto" data-scroll-end>
+      <div class="relative h-60 min-w-max">
+        <div class="absolute inset-x-0 bottom-0 h-48" aria-hidden="true">
+          {% for t in ticks %}<span class="viz-grid absolute inset-x-0" style="bottom: {{ (t / out_of * 100) | round(2) }}%"></span>{% endfor %}
+        </div>
+        <ol class="relative flex h-full items-stretch">
+          {% for b in bars %}
+          {% set edge = "viz-tip-start" if loop.index <= 2 else ("viz-tip-end" if loop.revindex <= 2 else "") %}
+          <li class="flex">
+            <{{ "a" if b.href else "span" }} {% if b.href %}href="{{ b.href }}"{% else %}tabindex="0"{% endif %}
+              class="viz-hit relative flex h-full w-9 flex-none items-end justify-center"
+              aria-label="{{ b.x }}{% if b.group %} {{ b.group }}{% endif %}: {{ b.title }}. {{ b.note }}">
+              <span class="relative flex h-48 w-full items-end justify-center">
+                <span class="viz-bar {{ 'viz-bar-pending' if b.pending }} w-6" style="height: {{ [b.pct, 0.6] | max | round(2) }}%"></span>
+                {% if label_last and loop.last %}<span class="viz-value absolute left-1/2 -translate-x-1/2 rounded bg-white/90 px-0.5" style="bottom: calc({{ b.pct | round(2) }}% + 4px)">{{ b.value | marks }}</span>{% endif %}
+              </span>
+              <span class="viz-tip {{ edge }}" aria-hidden="true"><strong>{{ b.title }}</strong><span>{{ b.note }}</span></span>
+            </{{ "a" if b.href else "span" }}>
+          </li>
+          {% endfor %}
+        </ol>
+        {% if ref is not none %}
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-48" aria-hidden="true">
+          <span class="viz-ref absolute inset-x-0" style="bottom: {{ (ref / out_of * 100) | round(2) }}%"></span>
+        </div>
+        {% endif %}
+      </div>
+      <ol class="flex min-w-max pb-2" aria-hidden="true">
+        {% for b in bars %}
+        {% set new_group = loop.first or b.group != loop.previtem.group %}
+        <li class="viz-axis flex w-9 flex-none flex-col items-center pt-1.5 leading-tight">
+          <span>{{ b.x }}</span><span class="text-[11px] text-zinc-400">{{ b.group if new_group else "" }}&nbsp;</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  {{ caller() if caller is defined }}
+</figure>
+{%- endmacro %}
+
+{# Horizontal bars, one row each.
+   rows: list of dicts with keys
+     label   row name
+     sub     smaller text under the name
+     pct     bar length, 0 to 100
+     value   text at the bar's end (one number)
+     empty   text shown instead of a bar when there is no value
+     title, note  tooltip lines
+     href    optional link for the whole row #}
+{% macro hbars(rows, label_width="w-36") -%}
+<ul class="viz flex flex-col gap-1">
+  {% for r in rows %}
+  <li>
+    <{{ "a" if r.href else "div" }} {% if r.href %}href="{{ r.href }}"{% else %}tabindex="0"{% endif %}
+      class="viz-hit -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 {{ 'hover:bg-zinc-50' if r.href }}"
+      aria-label="{{ r.label }}: {{ r.title or r.empty }}{% if r.note %}. {{ r.note }}{% endif %}">
+      <span class="flex {{ label_width }} min-w-0 flex-none flex-col">
+        <span class="truncate text-sm font-medium">{{ r.label }}</span>
+        {% if r.sub %}<span class="truncate text-xs text-zinc-500">{{ r.sub }}</span>{% endif %}
+      </span>
+      <span class="relative flex h-6 min-w-0 flex-1 items-center pr-12">
+        <span class="viz-baseline absolute inset-y-0 left-0" aria-hidden="true"></span>
+        {% if r.pct is not none %}
+        <span class="viz-hbar {{ 'viz-bar-pending' if r.pending }}" style="width: {{ [r.pct, 0.8] | max | round(2) }}%"></span>
+        <span class="viz-value ml-2 whitespace-nowrap">{{ r.value }}</span>
+        {% else %}
+        <span class="ml-2 text-[13px] text-zinc-500">{{ r.empty }}</span>
+        {% endif %}
+        {% if r.title %}<span class="viz-tip viz-tip-row" aria-hidden="true"><strong>{{ r.title }}</strong>{% if r.note %}<span>{{ r.note }}</span>{% endif %}</span>{% endif %}
+      </span>
+    </{{ "a" if r.href else "div" }}>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{# Legend: items are (kind, text) with kind confirmed | pending | ref. #}
+{% macro legend(items) -%}
+<ul class="viz flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-zinc-600">
+  {% for kind, text in items %}
+  <li class="flex items-center gap-1.5">
+    {% if kind == "ref" %}<span class="viz-ref-key" aria-hidden="true"></span>
+    {% else %}<span class="viz-key {{ 'viz-bar-pending' if kind == 'pending' }}" aria-hidden="true"></span>{% endif %}
+    {{ text }}
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
