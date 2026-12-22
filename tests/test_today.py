@@ -23,13 +23,13 @@ def _set_today(day_id):
 def test_admin_moves_students_to_next_day(admin_client, student_client):
     today_id, today_n, next_id, next_n, code = _days()
     try:
-        assert f"day={next_n}" not in student_client.get(f"/student?subject={code}").text
+        assert f"Today’s topic is Day {today_n}" in student_client.get("/student").text
 
         r = admin_client.post("/admin/today", data={"day_id": next_id}, headers={"HX-Request": "true"})
         assert r.status_code == 200 and "HX-Location" in r.headers
 
-        page = student_client.get(f"/student?subject={code}").text
-        assert f"day={next_n}" in page
+        page = student_client.get("/student").text
+        assert f"Today’s topic is Day {next_n}" in page and f"Today’s topic · Day {next_n} of" in page
         assert "Move to" in admin_client.get("/admin").text
     finally:
         _set_today(today_id)

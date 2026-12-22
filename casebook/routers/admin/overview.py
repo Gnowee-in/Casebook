@@ -88,7 +88,7 @@ def overview(request: Request, db: Session = Depends(get_db)):
 
 @router.post("/today")
 def set_today(request: Request, day_id: int = Form(...), back: str = Form("/admin"), db: Session = Depends(get_db)):
-    """Move the class to another day. Students see every day up to this one."""
+    """Move the class to another day. It opens first for students and gets the Today badge."""
     course = current_course(db)
     day = db.get(Day, day_id)
     if day is None or day.subject.course_id != course.id or day.is_gap:

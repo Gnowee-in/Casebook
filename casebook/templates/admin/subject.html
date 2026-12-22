@@ -62,7 +62,7 @@
     {% if day.id == today_id %}
     <span class="badge badge-dark">Students are on this day</span>
     {% else %}
-    <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/today" hx-vals='{"day_id": {{ day.id }}, "back": "{{ url(subject.code, day.n, case.idx if case else None) }}"}' title="Students will see every day up to this one">{{ icon("calendar") }}Make this today</button>
+    <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/today" hx-vals='{"day_id": {{ day.id }}, "back": "{{ url(subject.code, day.n, case.idx if case else None) }}"}' title="Students start on this day when they sign in">{{ icon("calendar") }}Make this today</button>
     {% endif %}
   </div>
   {% endif %}

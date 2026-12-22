@@ -8,23 +8,32 @@ def _day9_case(db):
     return db.scalar(select(Case).join(Day).join(Subject).where(Subject.code == "2.7", Day.n == 9))
 
 
-def test_home_shows_today_and_hides_future(student_client):
+def test_home_starts_on_today_and_lists_shared_days(student_client):
     r = student_client.get("/student")
     assert r.status_code == 200
     assert "Today’s topic is Day 9" in r.text and "Case for this topic" in r.text
     assert "Lincoln Electric" in r.text
-    # Day 10 is in the future and not listed; 2.8 is not open yet.
-    assert "Fringe Benefits" not in r.text and "Labor Legislations" not in r.text
+    # Every shared day is open, later ones too; 2.8 is not shared, so it isn't listed.
+    assert "Fringe Benefits" in r.text and "Labor Legislations" not in r.text
 
 
-def test_future_case_is_hidden(student_client):
+def test_unshared_case_is_hidden(student_client):
+    from datetime import datetime
+
     from casebook.db import session_scope
     from casebook.models import Case, Day, Subject
 
     with session_scope() as db:
         later = db.scalar(select(Case).join(Day).join(Subject).where(Subject.code == "2.7", Day.n == 12))
-        later_id = later.id
-    assert student_client.get(f"/student/cases/{later_id}").status_code == 404
+        later_id, shared = later.id, later.shared_at
+        later.shared_at = None
+    try:
+        assert student_client.get(f"/student/cases/{later_id}").status_code == 404
+    finally:
+        with session_scope() as db:
+            db.get(Case, later_id).shared_at = shared or datetime.now()
+
+    assert student_client.get(f"/student/cases/{later_id}").status_code == 200
 
 
 def test_template_download(student_client):

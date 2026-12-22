@@ -1,4 +1,5 @@
-"""What a student can see: approved subjects up to today's, and days up to today."""
+"""What a student can see: every shared subject, and every day in it that has
+shared cases. Sharing is what opens a day; "today" only picks where students start."""
 
 from dataclasses import dataclass
 
@@ -11,13 +12,9 @@ VISIBLE_STATUSES = ("approved", "live")
 
 
 def visible_subjects(db: Session, course: Course) -> list[Subject]:
-    today = course.current_day
-    if today is None:
-        return []
-    order = today.subject.order
-    subjects = db.scalars(select(Subject).where(Subject.course_id == course.id, Subject.order <= order,
-                                                Subject.status.in_(VISIBLE_STATUSES)).order_by(Subject.order.desc()))
-    return list(subjects)
+    subjects = db.scalars(select(Subject).where(Subject.course_id == course.id,
+                                                Subject.status.in_(VISIBLE_STATUSES)).order_by(Subject.order))
+    return [s for s in subjects if any(shared_cases(d) for d in s.days if not d.is_gap)]
 
 
 def shared_cases(day: Day) -> list[Case]:
@@ -26,15 +23,9 @@ def shared_cases(day: Day) -> list[Case]:
 
 
 def visible_days(subject: Subject, course: Course) -> list[Day]:
-    today = course.current_day
-    if today is None or subject.status not in VISIBLE_STATUSES:
+    if subject.status not in VISIBLE_STATUSES:
         return []
-    days = [d for d in sorted(subject.days, key=lambda d: d.n) if not d.is_gap and shared_cases(d)]
-    if subject.id == today.subject_id:
-        days = [d for d in days if d.n <= today.n]
-    elif subject.order > today.subject.order:
-        return []
-    return days
+    return [d for d in sorted(subject.days, key=lambda d: d.n) if not d.is_gap and shared_cases(d)]
 
 
 def can_see_day(day: Day, course: Course) -> bool:

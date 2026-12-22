@@ -57,7 +57,8 @@ def home(request: Request, subject: str | None = None, day: int | None = None, d
     else:
         cur_day = today if today in days else None
     if cur_day is None and days:
-        cur_day = days[-1]
+        # Start on the first open day with nothing handed in yet.
+        cur_day = next((d for d in days if not subs.get(d.id)), days[0])
 
     day_subs = subs.get(cur_day.id, []) if cur_day else []
     cases = shared_cases(cur_day) if cur_day else []
