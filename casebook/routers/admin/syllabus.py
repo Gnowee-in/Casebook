@@ -17,6 +17,8 @@ from casebook.web import redirect, render
 
 router = admin_router()
 
+MAX_CASES_PER_DAY = 100
+
 def _subject(db: Session, code: str) -> Subject:
     course = current_course(db)
     subject = db.scalar(select(Subject).where(Subject.course_id == course.id, Subject.code == code))
@@ -73,8 +75,8 @@ async def upload(
     course = current_course(db)
     cfg = course_settings(course)
     errors = []
-    if not 1 <= cases_per_day <= 10:
-        errors.append("Cases per day must be between 1 and 10.")
+    if not 1 <= cases_per_day <= MAX_CASES_PER_DAY:
+        errors.append(f"Cases per day must be between 1 and {MAX_CASES_PER_DAY}.")
     if not 1 <= questions_per_case <= 9:
         errors.append("Questions must be between 1 and 9.")
     if not 1 <= marks_per_question <= 50:

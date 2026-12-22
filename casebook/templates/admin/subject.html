@@ -85,12 +85,12 @@
 {% endcall %}
 {% else %}
 <div class="flex flex-wrap items-start gap-5" hx-boost="true" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
-  <section aria-label="Cases for this day" class="hidden min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-0.5 rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 md:flex">
+  <section aria-label="Cases for this day" class="hidden max-h-[80vh] min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-0.5 overflow-y-auto rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 md:flex">
     <span class="px-2.5 pt-2 pb-1.5 text-[13px] font-medium text-zinc-500">{{ plural(cases|length, "case") }} for Day {{ day.n }}</span>
     {% for c in cases %}
     {% set sel = c.id == case.id %}
     <a href="{{ url(subject.code, day.n, c.idx) }}" class="flex gap-2.5 rounded-lg border p-2.5 text-left {{ 'border-zinc-900 bg-white' if sel else 'border-transparent hover:bg-white' }} {{ 'is-loading' if c.id == busy_case }}" {% if sel %}aria-current="true"{% endif %}>
-      <span class="w-[18px] flex-none pt-px font-mono text-xs text-zinc-500">{{ loop.index }}</span>
+      <span class="w-[22px] flex-none pt-px font-mono text-xs text-zinc-500">{{ loop.index }}</span>
       <span class="flex min-w-0 flex-1 flex-col gap-0.5">
         <span class="text-xs text-zinc-500">{{ c.company }}</span>
         <span class="text-sm leading-snug font-medium">{{ c.title }}</span>

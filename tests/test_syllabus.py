@@ -67,3 +67,21 @@ def test_classify_day_types():
     assert classify("Final Mock") == "mock"
     assert classify("Workshop") == "workshop"
     assert classify("") == "gap"
+
+
+def test_cases_per_day_goes_up_to_100(admin_client):
+    from casebook.db import session_scope
+    from casebook.services.course import current_course
+
+    form = {"settings_only": "true", "questions_per_case": "4", "marks_per_question": "5", "apply_rules": "true"}
+    with session_scope() as db:
+        before = dict(current_course(db).settings or {})
+    try:
+        assert admin_client.post("/admin/syllabus/upload", data={**form, "cases_per_day": "100"}).status_code in (200, 303)
+        with session_scope() as db:
+            assert current_course(db).settings["cases_per_day"] == 100
+        r = admin_client.post("/admin/syllabus/upload", data={**form, "cases_per_day": "101"})
+        assert r.status_code == 422 and "between 1 and 100" in r.text
+    finally:
+        with session_scope() as db:
+            current_course(db).settings = before

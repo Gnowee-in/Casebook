@@ -69,11 +69,8 @@
       </div>
       <div class="flex flex-col gap-2">
         <label for="perday" class="label">Cases per day</label>
-        <select id="perday" name="cases_per_day" class="select">
-          {% for n, text in [(10, "10 (maximum)"), (5, "5"), (3, "3")] %}
-          <option value="{{ n }}" {{ "selected" if cfg.cases_per_day == n }}>{{ text }}</option>
-          {% endfor %}
-        </select>
+        <input id="perday" name="cases_per_day" type="number" min="1" max="100" value="{{ cfg.cases_per_day }}" class="input min-w-0" aria-describedby="perday-hint">
+        <span id="perday-hint" class="text-[13px] text-zinc-500">1 to 100. Students pick one case each day, so more cases means more choice.</span>
       </div>
       <div class="flex gap-3">
         <div class="flex flex-1 flex-col gap-2">
@@ -103,7 +100,7 @@
     <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
       <div class="flex flex-col gap-1">
         <h2 class="text-base font-semibold">After reading</h2>
-        <p class="text-[13px] text-zinc-500">Writing 10 cases for 240 days is about 2,400 cases. Start with one subject to check the style, then write the rest from each subject page.</p>
+        <p class="text-[13px] text-zinc-500">Writing many cases for every day takes a long time. Start with a few days of one subject to check the style, then write the rest from each subject page.</p>
       </div>
       <div class="flex flex-col gap-2">
         <label for="write" class="label">Write cases for</label>
