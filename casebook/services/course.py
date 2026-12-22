@@ -103,7 +103,7 @@ def neighbour_days(db: Session, course: Course) -> tuple[Day | None, Day | None]
 def today_warning(day: Day) -> str | None:
     """Why students would see nothing new on this day, if they wouldn't."""
     if day.subject.status not in ("approved", "live"):
-        return f"Students won't see it until you approve {day.subject.code}."
+        return f"Students won't see it until you share {day.subject.code} with them."
     if not day.cases:
         return "This day has no cases yet, so students can't pick one."
     return None

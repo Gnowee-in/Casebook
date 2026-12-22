@@ -35,8 +35,8 @@ def test_results_are_private(student_client):
 def test_overview(admin_client):
     r = admin_client.get("/admin")
     assert r.status_code == 200
-    for text in ("Subjects approved", "Course progress", "Marks to confirm", "Active AI rules", "Today for students",
-                 "Waiting for your review", "Needs attention", "Recent activity"):
+    for text in ("Subjects shared", "Course progress", "Marks to confirm", "Active AI rules", "Today for students",
+                 "Not shared with students yet", "Needs attention", "Recent activity"):
         assert text in r.text
 
 

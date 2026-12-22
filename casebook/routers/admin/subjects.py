@@ -1,5 +1,5 @@
 """Subject review page: pick a subject and day, read every case, write,
-regenerate and approve."""
+regenerate and share with students."""
 
 from collections import Counter
 from urllib.parse import urlencode
@@ -189,10 +189,10 @@ def approve(request: Request, code: str, db: Session = Depends(get_db)):
     s = _subject(db, code)
     summary = subject_summary(db, s)
     if summary["cases"] == 0:
-        raise HTTPException(409, "Write cases for this subject before approving it.")
+        raise HTTPException(409, "Write cases for this subject before sharing it.")
     s.status = "approved"
     s.approved_at = utcnow()
-    db.add(Activity(actor="Admin", text=f"Approved {s.label} ({summary['days']} days)", kind="approve",
+    db.add(Activity(actor="Admin", text=f"Shared {s.label} with students ({summary['days']} days)", kind="approve",
                     link=subject_url(s.code)))
     db.commit()
-    return redirect(request, subject_url(s.code), toast=f"{s.code} approved. Students see each day when the class reaches it.")
+    return redirect(request, subject_url(s.code), toast=f"{s.code} shared with students. They see each day when the class reaches it.")

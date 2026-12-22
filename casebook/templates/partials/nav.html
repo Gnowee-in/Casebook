@@ -26,7 +26,7 @@
     <span class="hidden px-2.5 pb-1.5 text-xs font-medium text-zinc-500 md:block">Course</span>
     {% call item("overview", "/admin", "Overview", "overview", active) %}{% endcall %}
     {% call item("syllabus", "/admin/syllabus", "Syllabus", "book", active) %}{% endcall %}
-    {% call item("subjects", "/admin/subjects", "Subjects", "list-checks", active) %}{% if counts.review %}<span class="text-xs text-zinc-500">{{ counts.review }} to review</span>{% endif %}{% endcall %}
+    {% call item("subjects", "/admin/subjects", "Subjects", "list-checks", active) %}{% if counts.review %}<span class="text-xs text-zinc-500">{{ counts.review }} not shared</span>{% endif %}{% endcall %}
   </div>
   <div class="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5">
     <span class="hidden px-2.5 pb-1.5 text-xs font-medium text-zinc-500 md:block">Quality</span>

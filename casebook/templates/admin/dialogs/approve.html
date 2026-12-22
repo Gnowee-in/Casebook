@@ -1,5 +1,5 @@
 {% import "components/ui.html" as ui %}
-{% call ui.dialog("Approve " ~ subject.title ~ "?", "All " ~ summary.days ~ " days are approved together.") %}
+{% call ui.dialog("Share " ~ subject.title ~ " with students?", "All " ~ summary.days ~ " days are shared together.") %}
 <div class="grid grid-cols-3 gap-3">
   {% for label, value in [("Days", summary.days), ("Cases", "{:,}".format(summary.cases)), ("Edited by you", summary.edited)] %}
   <div class="flex flex-col gap-0.5 rounded-lg border border-zinc-200 px-3 py-2.5"><span class="text-xs text-zinc-500">{{ label }}</span><span class="text-lg font-semibold">{{ value }}</span></div>
@@ -7,10 +7,10 @@
 </div>
 {% if summary.special %}<p class="text-sm"><span class="text-zinc-500">Includes</span> {{ summary.special }} day{{ "s" if "," in summary.special or not summary.special.startswith("1 ") }}</p>{% endif %}
 {% if summary.drafts %}<p class="text-sm text-zinc-600">{{ "{:,}".format(summary.drafts) }} AI drafts haven’t been opened or edited. That’s fine if you’ve checked a sample.</p>{% endif %}
-<div class="alert alert-info">{{ icon("info") }}<span>Students see a day’s cases when the class reaches that day. You can still edit a case after approving.</span></div>
+<div class="alert alert-info">{{ icon("info") }}<span>Students see a day’s cases when the class reaches that day. You can still edit a case after sharing.</span></div>
 <form hx-post="/admin/subjects/{{ subject.code }}/approve" class="flex justify-end gap-2">
   {{ csrf_input }}
   <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
-  <button class="btn btn-primary">Approve {{ summary.days }} days</button>
+  <button class="btn btn-primary">{{ icon("send") }}Share {{ summary.days }} days</button>
 </form>
 {% endcall %}

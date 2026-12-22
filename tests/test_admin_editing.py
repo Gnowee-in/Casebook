@@ -98,7 +98,7 @@ def test_approve_subject(admin_client):
 
     with session_scope() as db:
         db.scalar(select(Subject).where(Subject.code == "2.7")).status = "in_review"
-    assert "Approve Strategic Reward" in admin_client.get("/admin/subjects/2.7/approve").text
+    assert "Share Strategic Reward" in admin_client.get("/admin/subjects/2.7/approve").text
     admin_client.post("/admin/subjects/2.7/approve")
     with session_scope() as db:
         assert db.scalar(select(Subject).where(Subject.code == "2.7")).status == "approved"

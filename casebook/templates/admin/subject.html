@@ -18,7 +18,7 @@
     {% if has_cases %}
     <button type="button" class="btn btn-outline" hx-get="/admin/subjects/{{ subject.code }}/regenerate" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("refresh") }}Regenerate subject</button>
     {% if subject.status != "approved" %}
-    <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal">{{ icon("check") }}Approve all {{ summary.days }} days</button>
+    <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal">{{ icon("send") }}Share with students</button>
     {% endif %}
     {% else %}
     <button type="button" class="btn btn-primary" hx-post="/admin/subjects/{{ subject.code }}/generate" hx-vals='{"mode": "fill"}' {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for {{ summary.days }} days</button>

@@ -11,15 +11,15 @@
   </div>
   <div class="flex flex-wrap gap-2">
     <a href="/admin/syllabus/upload" class="btn btn-outline">{{ icon("upload") }}Upload syllabus</a>
-    {% if waiting %}<a href="/admin/subjects" class="btn btn-primary">Review next subject{{ icon("arrow-right") }}</a>{% endif %}
+    {% if waiting %}<a href="/admin/subjects" class="btn btn-primary">Check next subject{{ icon("arrow-right") }}</a>{% endif %}
   </div>
 </div>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
   <div class="card flex flex-col gap-2 p-5">
-    <span class="text-[13px] font-medium text-zinc-500">Subjects approved</span>
+    <span class="text-[13px] font-medium text-zinc-500">Subjects shared</span>
     <span class="text-[30px] font-semibold tracking-tight">{{ approved }} <span class="text-base font-medium text-zinc-500">/ {{ subjects|length }}</span></span>
-    <span class="text-[13px] text-zinc-500">{% if waiting %}{{ waiting }} waiting for your review{% else %}Nothing waiting{% endif %}</span>
+    <span class="text-[13px] text-zinc-500">{% if waiting %}{{ waiting }} not shared yet{% else %}Nothing waiting{% endif %}</span>
   </div>
   <div class="card flex flex-col gap-2 p-5">
     <span class="text-[13px] font-medium text-zinc-500">Course progress</span>
@@ -136,8 +136,8 @@
     {% endif %}
 
     <section class="card flex flex-col p-5 md:p-6">
-      <h2 class="mb-1 text-base font-semibold">Waiting for your review</h2>
-      <p class="mb-2 text-sm text-zinc-500">Students see nothing from a subject until you approve all of it.</p>
+      <h2 class="mb-1 text-base font-semibold">Not shared with students yet</h2>
+      <p class="mb-2 text-sm text-zinc-500">Check the cases, then share the subject. Students see nothing from it until you do.</p>
       {% for r in review %}
       <div class="flex flex-wrap items-center gap-3 border-t border-zinc-200 py-3">
         <span class="w-9 font-mono text-[13px] text-zinc-500">{{ r.s.code }}</span>
@@ -146,10 +146,10 @@
           <span class="text-[13px] text-zinc-500">{{ r.days }} days · {{ "{:,}".format(r.cases) }} cases · {{ r.note }}</span>
         </div>
         {{ ui.status_badge(r.s.status) }}
-        <a href="/admin/subjects/{{ r.s.code }}" class="btn btn-sm {{ 'btn-primary' if r.s.status == 'in_review' else 'btn-outline' }}">{{ "Continue" if r.s.status == "in_review" else ("Write cases" if not r.cases else "Start review") }}</a>
+        <a href="/admin/subjects/{{ r.s.code }}" class="btn btn-sm {{ 'btn-primary' if r.s.status == 'in_review' else 'btn-outline' }}">{{ "Continue" if r.s.status == "in_review" else ("Write cases" if not r.cases else "Check cases") }}</a>
       </div>
       {% else %}
-      <p class="border-t border-zinc-200 pt-3 text-sm text-zinc-500">{{ "Every subject is approved." if subjects else "No subjects yet. Upload the syllabus to start." }}</p>
+      <p class="border-t border-zinc-200 pt-3 text-sm text-zinc-500">{{ "Every subject is shared with students." if subjects else "No subjects yet. Upload the syllabus to start." }}</p>
       {% endfor %}
     </section>
   </div>
