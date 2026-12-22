@@ -16,12 +16,13 @@
   </div>
   <div class="flex flex-wrap gap-2">
     {% if has_cases %}
+    <button type="button" class="btn btn-outline" hx-get="/admin/write?subject={{ subject.code }}{% if not day.is_gap %}&day={{ day.n }}{% endif %}" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("plus") }}Write more cases</button>
     <button type="button" class="btn btn-outline" hx-get="/admin/subjects/{{ subject.code }}/regenerate" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("refresh") }}Regenerate subject</button>
     {% if subject.status != "approved" %}
     <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal">{{ icon("send") }}Share with students</button>
     {% endif %}
     {% else %}
-    <button type="button" class="btn btn-primary" hx-post="/admin/subjects/{{ subject.code }}/generate" hx-vals='{"mode": "fill"}' {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for {{ summary.days }} days</button>
+    <button type="button" class="btn btn-primary" hx-get="/admin/write?subject={{ subject.code }}" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases</button>
     {% endif %}
   </div>
 </div>
@@ -81,7 +82,7 @@
 {% endcall %}
 {% elif not cases %}
 {% call ui.empty("No cases for Day " ~ day.n ~ " yet", day.topic, "file-text") %}
-<button type="button" class="btn btn-primary" hx-post="/admin/subjects/{{ subject.code }}/generate" hx-vals='{"mode": "fill", "day": {{ day.n }}}' {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for this day</button>
+<button type="button" class="btn btn-primary" hx-get="/admin/write?subject={{ subject.code }}&day={{ day.n }}" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases for this day</button>
 {% endcall %}
 {% else %}
 <div class="flex flex-wrap items-start gap-5" hx-boost="true" hx-target="#main" hx-select="#main" hx-swap="outerHTML">

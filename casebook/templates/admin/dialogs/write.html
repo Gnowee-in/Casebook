@@ -1,0 +1,50 @@
+{% import "components/ui.html" as ui %}
+{% call ui.dialog("Write cases", "Choose a subject and the days to write. Fewer days finish sooner.") %}
+<form hx-post="/admin/subjects/{{ subject.code }}/generate" class="flex flex-col gap-4">
+  {{ csrf_input }}
+  <input type="hidden" name="mode" value="fill">
+  <div class="flex flex-col gap-4" hx-get="/admin/write" hx-include="closest form" hx-trigger="change[target.name!='subject']"
+       hx-target="#write-summary" hx-select="#write-summary" hx-swap="outerHTML">
+  <div class="flex flex-col gap-2">
+    <label for="w-subject" class="label">Subject</label>
+    <select id="w-subject" name="subject" class="select" hx-get="/admin/write" hx-target="#modal" hx-select="unset" hx-swap="innerHTML" hx-include="this" hx-trigger="change">
+      {% for x in subjects %}<option value="{{ x.code }}" {{ "selected" if x.id == subject.id }}>{{ x.code }} {{ x.title }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <div class="flex min-w-0 flex-[1_1_200px] flex-col gap-2">
+      <label for="w-from" class="label">From</label>
+      <select id="w-from" name="day_from" class="select">
+        {% for d in days %}<option value="{{ d.n }}" {{ "selected" if d.n == day_from }}>Day {{ d.n }} · {{ d.topic }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="flex min-w-0 flex-[1_1_200px] flex-col gap-2">
+      <label for="w-to" class="label">To</label>
+      <select id="w-to" name="day_to" class="select">
+        {% for d in days %}<option value="{{ d.n }}" {{ "selected" if d.n == day_to }}>Day {{ d.n }} · {{ d.topic }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="w-per" class="label">Cases per day</label>
+    <input id="w-per" name="per_day" type="number" min="1" max="{{ max_per_day }}" value="{{ per_day }}" class="input w-32" required>
+    <span class="text-[13px] text-zinc-500">1 to {{ max_per_day }}. Days that already have cases are topped up to this number.</span>
+  </div>
+  </div>
+  <div id="write-summary" class="flex flex-col gap-4">
+  <p class="rounded-lg bg-zinc-50 px-3 py-2.5 text-sm" aria-live="polite">
+    {% if new_cases %}
+    About <strong>{{ "{:,}".format(new_cases) }} new {{ "case" if new_cases == 1 else "cases" }}</strong> for {{ plural(chosen, "day") }}{% if full %}. {{ plural(full, "day") }} already {{ "has" if full == 1 else "have" }} enough{% endif %}.
+    {% else %}
+    {{ "This day already has" if chosen == 1 else "These days already have" }} {{ per_day }} or more cases. Raise the number to write more.
+    {% endif %}
+  </p>
+  {% if busy %}<div class="alert alert-info">{{ icon("info") }}<span>Cases are already being written for {{ subject.code }}. Wait for that to finish.</span></div>{% endif %}
+  {% if not ai_enabled %}{{ ui.ai_off_note() }}{% endif %}
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+    <button class="btn btn-primary" {{ "disabled" if busy or not ai_enabled or not new_cases }}>{{ icon("sparkle") }}Write cases</button>
+  </div>
+  </div>
+</form>
+{% endcall %}

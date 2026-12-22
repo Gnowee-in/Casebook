@@ -52,6 +52,7 @@ async def generate(ctx: JobContext) -> dict:
             "subject_id": subject_id,
             "mode": mode,
             "only_day_ids": ctx.payload.get("day_ids") or [],
+            "per_day": int(ctx.payload.get("per_day") or 0),
             "own_progress": True,
         },
         f"job-{ctx.job_id}",

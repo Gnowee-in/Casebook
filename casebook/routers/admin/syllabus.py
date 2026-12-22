@@ -67,7 +67,7 @@ async def upload(
     questions_per_case: int = Form(4),
     marks_per_question: int = Form(5),
     apply_rules: bool = Form(False),
-    write_cases: str = Form("first"),
+    write_cases: str = Form("pick"),
     clear_style: bool = Form(False),
     settings_only: bool = Form(False),
     db: Session = Depends(get_db),
@@ -81,8 +81,8 @@ async def upload(
         errors.append("Questions must be between 1 and 9.")
     if not 1 <= marks_per_question <= 50:
         errors.append("Marks each must be between 1 and 50.")
-    if write_cases not in ("first", "all", "none"):
-        write_cases = "first"
+    if write_cases not in ("pick", "first", "all", "none"):
+        write_cases = "pick"
 
     has_file = file is not None and file.filename and not settings_only
     saved = None

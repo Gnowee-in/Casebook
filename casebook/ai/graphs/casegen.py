@@ -66,6 +66,7 @@ class CasegenState(TypedDict, total=False):
     only_day_ids: list[int]
     own_progress: bool
     replace_case_id: int  # rewrite this case in place instead of adding cases
+    per_day: int  # fill each day up to this many cases instead of the course setting
     done: Annotated[list[int], operator.add]
 
 
@@ -73,6 +74,7 @@ class DayTask(TypedDict, total=False):
     job_id: int
     day_id: int
     replace_case_id: int
+    per_day: int
 
 
 # Settings ----------------------------------------------------------------------
@@ -110,7 +112,7 @@ def plan(state: CasegenState) -> dict[str, Any]:
     mode = state.get("mode", "fill")
     with session_scope() as db:
         subject = db.get(Subject, state["subject_id"])
-        per_day = int(course_settings(db)["cases_per_day"])
+        per_day = int(state.get("per_day") or course_settings(db)["cases_per_day"])
         days = [d for d in subject.days if not d.is_gap and d.topic]
         if state.get("only_day_ids"):
             days = [d for d in days if d.id in set(state["only_day_ids"])]
@@ -140,6 +142,8 @@ def fan_out(state: CasegenState) -> list[Send] | str:
     if not state.get("day_ids"):
         return "finish"
     extra = {"replace_case_id": state["replace_case_id"]} if state.get("replace_case_id") else {}
+    if state.get("per_day"):
+        extra["per_day"] = state["per_day"]
     return [Send("write_day", {"job_id": state["job_id"], "day_id": d, **extra}) for d in state["day_ids"]]
 
 
@@ -149,7 +153,7 @@ async def write_day(task: DayTask) -> dict[str, Any]:
         day = db.get(Day, task["day_id"])
         subject = day.subject
         cfg = course_settings(db)
-        per_day = int(cfg["cases_per_day"])
+        per_day = int(task.get("per_day") or cfg["cases_per_day"])
         questions = int(cfg["questions_per_case"])
         marks = int(cfg["marks_per_question"])
         rules = rules_for(db, "writing", subject.code, day.day_type) if cfg.get("apply_rules", True) else []

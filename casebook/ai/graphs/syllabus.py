@@ -43,7 +43,7 @@ class SyllabusState(TypedDict, total=False):
     job_id: int
     path: str
     filename: str
-    write_cases: str  # all | first | none
+    write_cases: str  # pick | all | first | none
     rows: list[list[str]]
     text: str
     parsed: dict[str, Any]
@@ -149,6 +149,10 @@ async def cases(state: SyllabusState) -> dict[str, Any]:
     ctx = _ctx(state)
     choice = state.get("write_cases", "first")
     ids = state.get("subject_ids", [])
+    if choice == "pick" and ids and settings.ai_enabled:
+        ctx.detail("cases", "Choose a subject and the days to write.", step="ready")
+        ctx.detail("ready", "Use Choose days to write below, or Write cases on any subject page.")
+        return {}
     if choice == "none" or not ids or not settings.ai_enabled:
         reason = "AI is off, so no cases were written." if not settings.ai_enabled and choice != "none" else "Not written yet."
         ctx.detail("cases", reason + " Use Write cases on each subject page.", step="ready")

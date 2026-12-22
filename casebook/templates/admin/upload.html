@@ -26,7 +26,7 @@
 </div>
 
 <div class="flex flex-wrap items-start gap-4">
-  <div class="min-w-0 flex-[2_1_460px]">
+  <div class="min-w-0 flex-[2_1_460px]" {% if job.is_active %}data-job-refresh{% endif %}>
     {% include "partials/job_progress.html" %}
   </div>
   <section class="card flex min-w-0 flex-[1_1_300px] flex-col gap-3 p-6">
@@ -39,14 +39,19 @@
       <dt class="text-zinc-500">Questions</dt><dd>{{ cfg.questions_per_case }} × {{ cfg.marks_per_question }} marks</dd>
       <dt class="text-zinc-500">Style sample</dt><dd class="truncate">{{ cfg.style_sample_name or "2.7 casebook (built in)" }}</dd>
       <dt class="text-zinc-500">Saved rules</dt><dd>{{ "Applied" if cfg.apply_rules else "Not applied" }}</dd>
-      <dt class="text-zinc-500">Write cases for</dt><dd>{{ {"first": "First subject", "all": "All subjects", "none": "Not now"}[job.payload.get("write_cases", "first")] }}</dd>
+      <dt class="text-zinc-500">Write cases for</dt><dd>{{ {"pick": "Days you choose", "first": "First subject", "all": "All subjects", "none": "Not now"}.get(job.payload.get("write_cases"), "First subject") }}</dd>
     </dl>
   </section>
 </div>
 
 <div class="flex flex-wrap justify-end gap-2">
   {% if job.is_active %}<a href="/admin" class="btn btn-outline">Run in background</a>{% endif %}
+  {% if job.status == "done" and job.payload.get("write_cases") == "pick" %}
+  <a href="/admin/syllabus" class="btn btn-outline">See what was found</a>
+  <button type="button" class="btn btn-primary" hx-get="/admin/write" hx-target="#modal" {{ "disabled" if not ai_enabled }}>{{ icon("sparkle") }}Choose days to write</button>
+  {% else %}
   <a href="/admin/syllabus" class="btn btn-primary">See what was found</a>
+  {% endif %}
 </div>
 
 {% else %}
@@ -105,8 +110,9 @@
       <div class="flex flex-col gap-2">
         <label for="write" class="label">Write cases for</label>
         <select id="write" name="write_cases" class="select" {{ "disabled" if not ai_enabled }}>
-          <option value="first" selected>The first subject only</option>
-          <option value="all">All subjects</option>
+          <option value="pick" selected>Days I choose after reading (fastest)</option>
+          <option value="first">The whole first subject</option>
+          <option value="all">All subjects (slow)</option>
           <option value="none">Not now</option>
         </select>
         {% if not ai_enabled %}{{ ui.ai_off_note() }}<input type="hidden" name="write_cases" value="none">{% endif %}

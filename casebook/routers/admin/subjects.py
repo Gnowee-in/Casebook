@@ -132,25 +132,72 @@ def _no_ai(request: Request):
     return toast_response("AI is off. Add OPENAI_API_KEY and OPENAI_MODEL to .env and restart.")
 
 
+MAX_PER_DAY = 100
+
+
+def _writable_days(s: Subject) -> list:
+    return [d for d in sorted(s.days, key=lambda d: d.n) if not d.is_gap and d.topic]
+
+
+@router.get("/write")
+def write_dialog(request: Request, subject: str | None = None, day: int | None = None, day_from: int | None = None,
+                 day_to: int | None = None, per_day: int | None = None, db: Session = Depends(get_db)):
+    """Pick a subject, a range of days and how many cases to write."""
+    course = current_course(db)
+    subjects = [x for x in course_subjects(db, course) if _writable_days(x)]
+    if not subjects:
+        raise HTTPException(404, "There are no days to write cases for yet. Upload the syllabus first.")
+    s = next((x for x in subjects if x.code == subject), None) or subjects[0]
+    days = _writable_days(s)
+    start = next((d for d in days if d.n == day), None) if day else None
+    if start is None:
+        start = next((d for d in days if not d.cases), days[0])
+    i = days.index(start)
+    end = start if day else days[min(i + 4, len(days) - 1)]
+    lo, hi = sorted((day_from or start.n, day_to or (day_from or end.n)))
+    per_day = max(1, min(MAX_PER_DAY, per_day or int(course_settings(course)["cases_per_day"])))
+    chosen = [d for d in days if lo <= d.n <= hi]
+    return render(request, "admin/dialogs/write.html", {
+        "subjects": subjects, "subject": s, "days": days, "day_from": lo, "day_to": hi,
+        "per_day": per_day, "max_per_day": MAX_PER_DAY, "busy": active_job_for(db, s.id) is not None,
+        "chosen": len(chosen), "new_cases": sum(max(0, per_day - len(d.cases)) for d in chosen),
+        "full": sum(1 for d in chosen if len(d.cases) >= per_day),
+    })
+
+
 @router.post("/subjects/{code}/generate")
 def generate(request: Request, code: str, mode: str = Form("fill"), day: int | None = Form(None),
-             db: Session = Depends(get_db)):
+             day_from: int | None = Form(None), day_to: int | None = Form(None),
+             per_day: int | None = Form(None), db: Session = Depends(get_db)):
     if not settings.ai_enabled:
         return _no_ai(request)
     s = _subject(db, code)
     if active_job_for(db, s.id):
-        return redirect(request, subject_url(s.code, day), toast="Cases are already being written for this subject.")
+        return redirect(request, subject_url(s.code, day or day_from), toast="Cases are already being written for this subject.")
     if mode not in ("fill", "ai_drafts", "all"):
         mode = "fill"
-    day_ids = [d.id for d in s.days if d.n == day] if day else []
-    label = f"{s.code} Day {day}" if day else s.label
-    job = enqueue(db, "generate", {"subject_id": s.id, "mode": mode, "day_ids": day_ids},
-                  message=f"Starting {label}")
-    job.progress = {**job.progress, "title": "Rewriting cases" if mode != "fill" else "Writing cases"}
+    if per_day is not None and not 1 <= per_day <= MAX_PER_DAY:
+        return toast_response(f"Cases per day must be between 1 and {MAX_PER_DAY}.")
+    if day is not None:
+        day_from = day_to = day
+    if day_from is not None:
+        lo, hi = sorted((day_from, day_to if day_to is not None else day_from))
+        day_ids = [d.id for d in s.days if lo <= d.n <= hi and not d.is_gap]
+        if not day_ids:
+            return toast_response("Those days have no topics to write cases for.")
+        label = f"{s.code} Day {lo}" if lo == hi else f"{s.code} Days {lo} to {hi}"
+        first_day = lo
+    else:
+        day_ids, label, first_day = [], s.label, None
+    payload = {"subject_id": s.id, "mode": mode, "day_ids": day_ids}
+    if per_day:
+        payload["per_day"] = per_day
+    job = enqueue(db, "generate", payload, message=f"Starting {label}")
+    job.progress = {**job.progress, "title": "Rewriting cases" if mode != "fill" else f"Writing cases for {label}"}
     if mode != "fill" and s.status == "approved":
         s.status = "in_review"
     db.commit()
-    return redirect(request, subject_url(s.code, day), toast="Started. You can leave this page.")
+    return redirect(request, subject_url(s.code, first_day), toast="Started. You can leave this page.")
 
 
 @router.post("/cases/{case_id}/regenerate")
