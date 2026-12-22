@@ -79,3 +79,31 @@ def syllabus_rows(db: Session, course: Course) -> list[SubjectRow]:
             current_day_n=current.n if current and current.subject_id == s.id else None,
         ))
     return rows
+
+
+# Moving "today" -------------------------------------------------------------------
+
+def class_days(db: Session, course: Course) -> list[Day]:
+    """Every day that has a topic, in course order. Gap days are skipped."""
+    return list(db.scalars(select(Day).join(Subject).where(Subject.course_id == course.id, Day.is_gap.is_(False))
+                           .order_by(Day.seq)))
+
+
+def neighbour_days(db: Session, course: Course) -> tuple[Day | None, Day | None]:
+    """The class days just before and just after today."""
+    today = course.current_day
+    if today is None:
+        return None, None
+    days = class_days(db, course)
+    before = next((d for d in reversed(days) if d.seq < today.seq), None)
+    after = next((d for d in days if d.seq > today.seq), None)
+    return before, after
+
+
+def today_warning(day: Day) -> str | None:
+    """Why students would see nothing new on this day, if they wouldn't."""
+    if day.subject.status not in ("approved", "live"):
+        return f"Students won't see it until you approve {day.subject.code}."
+    if not day.cases:
+        return "This day has no cases yet, so students can't pick one."
+    return None

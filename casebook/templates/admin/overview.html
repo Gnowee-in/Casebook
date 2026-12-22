@@ -114,7 +114,24 @@
         {% for label, n in picks %}<div class="flex justify-between gap-3 text-sm"><span class="min-w-0 truncate">{{ label }}</span><span class="text-zinc-500">{{ n }}</span></div>{% endfor %}
       </div>
       {% endif %}
-      <a href="/admin/marking?subject={{ today.subject.code }}&day={{ today.n }}" class="btn btn-outline btn-sm self-start">Open marking queue</a>
+      {% if today_note %}<p class="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-[13px] text-amber-900">{{ icon("alert") }}<span>{{ today_note }}</span></p>{% endif %}
+      <div class="flex flex-wrap items-center gap-2 border-t border-zinc-200 pt-4">
+        <a href="/admin/marking?subject={{ today.subject.code }}&day={{ today.n }}" class="btn btn-outline btn-sm">Open marking queue</a>
+        <span class="flex-1"></span>
+        {% if day_before %}
+        <form hx-post="/admin/today">
+          <input type="hidden" name="day_id" value="{{ day_before.id }}">
+          <button class="btn btn-ghost btn-sm" title="Back to {{ day_before.subject.code }} Day {{ day_before.n }}">Previous day</button>
+        </form>
+        {% endif %}
+        {% if day_after %}
+        <form hx-post="/admin/today">
+          <input type="hidden" name="day_id" value="{{ day_after.id }}">
+          <button class="btn btn-primary btn-sm">Move to {{ day_after.subject.code }} Day {{ day_after.n }}</button>
+        </form>
+        {% endif %}
+      </div>
+      <p class="text-[13px] text-zinc-500">Students can open every day up to today. To jump to any day, open it on the subject page and choose "Make this today".</p>
     </section>
     {% endif %}
 

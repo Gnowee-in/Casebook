@@ -54,6 +54,15 @@
   <span class="flex-[1_1_220px] pb-2.5 text-[13px] text-zinc-500">
     {% if day.is_gap %}Missing topic{% else %}{{ day_type_label(day.day_type) }} day · {{ plural(cases|length, "case") }}{% if cases|length > 1 %}, same difficulty{% endif %} · {{ cfg.questions_per_case }} questions × {{ cfg.marks_per_question }} marks{% endif %}
   </span>
+  {% if not day.is_gap %}
+  <div class="pb-1">
+    {% if day.id == today_id %}
+    <span class="badge badge-dark">Students are on this day</span>
+    {% else %}
+    <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/today" hx-vals='{"day_id": {{ day.id }}, "back": "{{ url(subject.code, day.n, case.idx if case else None) }}"}' title="Students will see every day up to this one">{{ icon("calendar") }}Make this today</button>
+    {% endif %}
+  </div>
+  {% endif %}
 
   {% if cases|length > 1 %}
   <div class="flex w-full flex-col gap-2 md:hidden">

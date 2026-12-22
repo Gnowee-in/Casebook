@@ -3,7 +3,7 @@
 from collections import Counter
 from datetime import datetime
 
-from fastapi import Depends, Request
+from fastapi import Depends, Form, HTTPException, Request
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -11,9 +11,9 @@ from casebook.db import get_db
 from casebook.models import Activity, Day, Rule, Submission, Subject, User
 from casebook.routers.deps import admin_router
 from casebook.services import progress
-from casebook.services.course import current_course, subjects as course_subjects
+from casebook.services.course import current_course, neighbour_days, today_warning, subjects as course_subjects
 from casebook.services.marking import OPEN
-from casebook.web import render
+from casebook.web import redirect, render
 
 router = admin_router()
 
@@ -64,6 +64,7 @@ def overview(request: Request, db: Session = Depends(get_db)):
     activity = db.scalars(select(Activity).order_by(Activity.created_at.desc(), Activity.id.desc()).limit(6)).all()
     approved = sum(1 for s in subjects if s.status in ("approved", "live"))
     ranking = progress.class_ranking(db)
+    day_before, day_after = neighbour_days(db, course)
     return render(request, "admin/overview.html", {
         "course": course, "now": datetime.now(), "students": students or 0, "subjects": subjects,
         "approved": approved, "waiting": sum(1 for s in subjects if s.status in ("ready", "in_review")),
@@ -73,4 +74,25 @@ def overview(request: Request, db: Session = Depends(get_db)):
         "today_subs": today_subs, "picks": picks, "review": review[:4], "attention": attention[:5],
         "activity": activity, "ranking": ranking, "class_avg": progress.class_average(ranking),
         "by_day": progress.class_by_day(db),
+        "day_before": day_before, "day_after": day_after,
+        "today_note": today_warning(today) if today else None,
     })
+
+
+@router.post("/today")
+def set_today(request: Request, day_id: int = Form(...), back: str = Form("/admin"), db: Session = Depends(get_db)):
+    """Move the class to another day. Students see every day up to this one."""
+    course = current_course(db)
+    day = db.get(Day, day_id)
+    if day is None or day.subject.course_id != course.id or day.is_gap:
+        raise HTTPException(404, "That day isn't in the course.")
+    course.current_day_id = day.id
+    label = f"{day.subject.code} Day {day.n}"
+    db.add(Activity(actor="Admin", text=f"Moved students to {label}", kind="info",
+                    link=f"/admin/subjects/{day.subject.code}?day={day.n}"))
+    db.commit()
+    note = today_warning(day)
+    message = f"Students are now on {label}." + (f" {note}" if note else "")
+    if not back.startswith("/admin"):
+        back = "/admin"
+    return redirect(request, back, toast=message, toast_kind="warning" if note else "success")

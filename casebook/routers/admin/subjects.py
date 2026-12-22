@@ -113,6 +113,7 @@ def subject_page(request: Request, code: str, day: int | None = None, case: int 
         "case": cur_case,
         "edited_days": edited_days,
         "current_day": current_day,
+        "today_id": course.current_day_id,
         "summary": summary,
         "cfg": cfg,
         "marking_rules": marking_rules,
