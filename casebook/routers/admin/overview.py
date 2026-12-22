@@ -55,6 +55,13 @@ def overview(request: Request, db: Session = Depends(get_db)):
         review.append({"s": s, "days": days, "cases": len(cases), "note": note})
 
     attention = []
+    for s in subjects:
+        if s.status not in ("approved", "live"):
+            continue
+        new = sum(1 for d in s.days for c in d.cases if c.shared_at is None)
+        if new:
+            attention.append({"tone": "amber", "text": f"{new} new {'case' if new == 1 else 'cases'} in {s.code} not shared with students yet.",
+                              "action": "Open", "href": f"/admin/subjects/{s.code}"})
     if flagged:
         attention.append({"tone": "red", "text": f"{flagged} answer{'s' if flagged != 1 else ''} flagged: the AI wasn’t confident.",
                           "action": "Review", "href": "/admin/marking?tab=flagged"})

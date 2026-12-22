@@ -50,3 +50,23 @@ def init_db() -> None:
     from casebook import models  # noqa: F401  (register tables)
 
     models.Base.metadata.create_all(engine)
+    _add_case_sharing()
+
+
+def _add_case_sharing() -> None:
+    """Databases made before cases were shared one by one get the column.
+    Cases already in a shared subject when it was shared stay shared; cases
+    written after that wait for the admin."""
+    from sqlalchemy import inspect, text
+
+    if "shared_at" in {c["name"] for c in inspect(engine).get_columns("cases")}:
+        return
+    with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE cases ADD COLUMN shared_at DATETIME"))
+        conn.execute(text(
+            "UPDATE cases SET shared_at = (SELECT s.approved_at FROM days d JOIN subjects s ON s.id = d.subject_id "
+            "WHERE d.id = cases.day_id) "
+            "WHERE day_id IN (SELECT d.id FROM days d JOIN subjects s ON s.id = d.subject_id "
+            "WHERE s.status IN ('approved', 'live') AND s.approved_at IS NOT NULL "
+            "AND (cases.created_at <= s.approved_at OR cases.origin = 'casebook'))"
+        ))

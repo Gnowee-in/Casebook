@@ -43,6 +43,10 @@ def active_job_for(db: Session, subject_id: int) -> Job | None:
     return next((j for j in jobs if int(j.payload.get("subject_id", 0)) == subject_id), None)
 
 
+def s_is_shared(subject: Subject) -> bool:
+    return subject.status in ("approved", "live")
+
+
 def subject_summary(db: Session, subject: Subject) -> dict:
     cases = [c for d in subject.days for c in d.cases]
     edited = sum(1 for c in cases if c.status == "edited" and c.origin == "ai")
@@ -57,6 +61,8 @@ def subject_summary(db: Session, subject: Subject) -> dict:
         "cases": len(cases),
         "edited": edited,
         "drafts": sum(1 for c in cases if c.status == "ai_draft"),
+        "unshared": sum(1 for c in cases if c.shared_at is None),
+        "shared": s_is_shared(subject),
         "rules_used": rules_used,
         "special": ", ".join(f"{n} {WIDE_TYPES[t]}" for t, n in special.items()),
         "max_version": max(versions) if versions else 0,
@@ -194,8 +200,6 @@ def generate(request: Request, code: str, mode: str = Form("fill"), day: int | N
         payload["per_day"] = per_day
     job = enqueue(db, "generate", payload, message=f"Starting {label}")
     job.progress = {**job.progress, "title": "Rewriting cases" if mode != "fill" else f"Writing cases for {label}"}
-    if mode != "fill" and s.status == "approved":
-        s.status = "in_review"
     db.commit()
     return redirect(request, subject_url(s.code, first_day), toast="Started. You can leave this page.")
 
@@ -237,9 +241,18 @@ def approve(request: Request, code: str, db: Session = Depends(get_db)):
     summary = subject_summary(db, s)
     if summary["cases"] == 0:
         raise HTTPException(409, "Write cases for this subject before sharing it.")
-    s.status = "approved"
-    s.approved_at = utcnow()
-    db.add(Activity(actor="Admin", text=f"Shared {s.label} with students ({summary['days']} days)", kind="approve",
-                    link=subject_url(s.code)))
+    now = utcnow()
+    new = [c for d in s.days for c in d.cases if c.shared_at is None]
+    for c in new:
+        c.shared_at = now
+    if summary["shared"]:
+        text = f"Shared {len(new)} new {'case' if len(new) == 1 else 'cases'} in {s.label} with students"
+        toast = f"{len(new)} new {'case' if len(new) == 1 else 'cases'} shared with students."
+    else:
+        s.status = "approved"
+        s.approved_at = now
+        text = f"Shared {s.label} with students ({summary['days']} days)"
+        toast = f"{s.code} shared with students. They see each day when the class reaches it."
+    db.add(Activity(actor="Admin", text=text, kind="approve", link=subject_url(s.code)))
     db.commit()
-    return redirect(request, subject_url(s.code), toast=f"{s.code} shared with students. They see each day when the class reaches it.")
+    return redirect(request, request.headers.get("HX-Current-URL") or subject_url(s.code), toast=toast)

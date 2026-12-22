@@ -20,11 +20,16 @@ def visible_subjects(db: Session, course: Course) -> list[Subject]:
     return list(subjects)
 
 
+def shared_cases(day: Day) -> list[Case]:
+    """The cases of a day that the admin has shared with students."""
+    return sorted((c for c in day.cases if c.shared_at is not None), key=lambda c: c.idx)
+
+
 def visible_days(subject: Subject, course: Course) -> list[Day]:
     today = course.current_day
     if today is None or subject.status not in VISIBLE_STATUSES:
         return []
-    days = [d for d in sorted(subject.days, key=lambda d: d.n) if not d.is_gap and d.cases]
+    days = [d for d in sorted(subject.days, key=lambda d: d.n) if not d.is_gap and shared_cases(d)]
     if subject.id == today.subject_id:
         days = [d for d in days if d.n <= today.n]
     elif subject.order > today.subject.order:
@@ -37,7 +42,7 @@ def can_see_day(day: Day, course: Course) -> bool:
 
 
 def can_see_case(case: Case, course: Course) -> bool:
-    return can_see_day(case.day, course)
+    return case.shared_at is not None and can_see_day(case.day, course)
 
 
 def submissions_by_day(db: Session, student: User, day_ids: list[int] | None = None) -> dict[int, Submission]:

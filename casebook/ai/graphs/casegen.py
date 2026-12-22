@@ -223,6 +223,7 @@ def _rewrite(db, case_id: int, data: dict[str, Any], version: int) -> None:
     before = case_to_dict(case)
     apply_case_dict(case, data)
     case.status, case.origin, case.rule_set_version = "ai_draft", "ai", version
+    case.shared_at = None  # new text: the admin shares it again
     db.flush()
     db.add(CaseRevision(case_id=case.id, source="regenerate", before=before, after=case_to_dict(case),
                         summary=f"Rewritten by the AI: {before['company']} became {case.company}."))

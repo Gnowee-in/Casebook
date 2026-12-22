@@ -161,6 +161,8 @@ class Case(Base):
     difficulty: Mapped[str] = mapped_column(String(16), default="standard")
     origin: Mapped[str] = mapped_column(String(16), default="ai")  # ai | casebook
     rule_set_version: Mapped[int] = mapped_column(default=0)
+    # Students only see a case once the admin shares it. New AI cases start unshared.
+    shared_at: Mapped[datetime | None] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
 

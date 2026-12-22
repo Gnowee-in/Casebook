@@ -123,7 +123,9 @@ def ensure_casebook(db: Session, course: Course) -> None:
             continue
         for other in day.cases:
             other.idx += 1
-        db.add(new_case(day, cd, idx=1, origin="casebook", status="edited"))
+        case = new_case(day, cd, idx=1, origin="casebook", status="edited")
+        case.shared_at = utcnow()
+        db.add(case)
         added += 1
     if added:
         subject.status = "approved"

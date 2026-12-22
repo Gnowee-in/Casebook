@@ -1,4 +1,14 @@
 {% import "components/ui.html" as ui %}
+{% if summary.shared %}
+{% call ui.dialog("Share " ~ summary.unshared ~ " new " ~ ("case" if summary.unshared == 1 else "cases") ~ " with students?", "Cases you shared before stay as they are.") %}
+<p class="text-sm text-zinc-600">These were written or rewritten after you shared {{ subject.code }}. Students see them when the class reaches their day.</p>
+<form hx-post="/admin/subjects/{{ subject.code }}/approve" class="flex justify-end gap-2">
+  {{ csrf_input }}
+  <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+  <button class="btn btn-primary">{{ icon("send") }}Share {{ summary.unshared }} {{ "case" if summary.unshared == 1 else "cases" }}</button>
+</form>
+{% endcall %}
+{% else %}
 {% call ui.dialog("Share " ~ subject.title ~ " with students?", "All " ~ summary.days ~ " days are shared together.") %}
 <div class="grid grid-cols-3 gap-3">
   {% for label, value in [("Days", summary.days), ("Cases", "{:,}".format(summary.cases)), ("Edited by you", summary.edited)] %}
@@ -7,10 +17,11 @@
 </div>
 {% if summary.special %}<p class="text-sm"><span class="text-zinc-500">Includes</span> {{ summary.special }} day{{ "s" if "," in summary.special or not summary.special.startswith("1 ") }}</p>{% endif %}
 {% if summary.drafts %}<p class="text-sm text-zinc-600">{{ "{:,}".format(summary.drafts) }} AI drafts haven’t been opened or edited. That’s fine if you’ve checked a sample.</p>{% endif %}
-<div class="alert alert-info">{{ icon("info") }}<span>Students see a day’s cases when the class reaches that day. You can still edit a case after sharing.</span></div>
+<div class="alert alert-info">{{ icon("info") }}<span>Students see a day’s cases when the class reaches that day. Cases you write later stay hidden until you share them too.</span></div>
 <form hx-post="/admin/subjects/{{ subject.code }}/approve" class="flex justify-end gap-2">
   {{ csrf_input }}
   <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
   <button class="btn btn-primary">{{ icon("send") }}Share {{ summary.days }} days</button>
 </form>
 {% endcall %}
+{% endif %}

@@ -18,8 +18,10 @@
     {% if has_cases %}
     <button type="button" class="btn btn-outline" hx-get="/admin/write?subject={{ subject.code }}{% if not day.is_gap %}&day={{ day.n }}{% endif %}" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("plus") }}Write more cases</button>
     <button type="button" class="btn btn-outline" hx-get="/admin/subjects/{{ subject.code }}/regenerate" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("refresh") }}Regenerate subject</button>
-    {% if subject.status != "approved" %}
+    {% if not summary.shared %}
     <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal">{{ icon("send") }}Share with students</button>
+    {% elif summary.unshared %}
+    <button type="button" class="btn btn-primary" hx-get="/admin/subjects/{{ subject.code }}/approve" hx-target="#modal" {{ "disabled" if job }}>{{ icon("send") }}Share {{ summary.unshared }} new {{ "case" if summary.unshared == 1 else "cases" }}</button>
     {% endif %}
     {% else %}
     <button type="button" class="btn btn-primary" hx-get="/admin/write?subject={{ subject.code }}" hx-target="#modal" {{ "disabled" if not ai_enabled or job }}>{{ icon("sparkle") }}Write cases</button>
@@ -96,6 +98,7 @@
         <span class="text-xs text-zinc-500">{{ c.company }}</span>
         <span class="text-sm leading-snug font-medium">{{ c.title }}</span>
         <span class="text-xs {{ 'text-blue-700' if c.status == 'edited' else 'text-zinc-500' }}">{{ "From your casebook" if c.origin == "casebook" else ui.STATUS[c.status][0] }} · {{ c.question_mix }}</span>
+        {% if summary.shared and c.shared_at is none %}<span class="text-xs font-medium text-amber-700">Not shared yet</span>{% endif %}
       </span>
     </a>
     {% endfor %}

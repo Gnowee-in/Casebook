@@ -11,7 +11,7 @@ from casebook.models import User
 from casebook.routers.deps import student_router
 from casebook.services.course import current_course
 from casebook.services.day_types import label as day_type_label
-from casebook.services.student import subject_progress, submissions_by_day, visible_days, visible_subjects
+from casebook.services.student import shared_cases, subject_progress, submissions_by_day, visible_days, visible_subjects
 from casebook.web import render
 
 router = student_router()
@@ -60,7 +60,7 @@ def home(request: Request, subject: str | None = None, day: int | None = None, d
         cur_day = days[-1]
 
     sub = subs.get(cur_day.id) if cur_day else None
-    cases = sorted(cur_day.cases, key=lambda c: c.idx) if cur_day else []
+    cases = shared_cases(cur_day) if cur_day else []
     options = [{
         "href": f"/student?subject={cur_subject.code}&day={d.n}",
         "label": d.topic,

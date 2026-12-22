@@ -8,6 +8,7 @@
       <span class="text-[13px] text-zinc-500">Case {{ cases.index(case) + 1 }} of {{ cases|length }} · {{ case.company }}{% if case.industry %} · {{ case.industry }}{% endif %}</span>
       <h2 class="text-xl font-semibold tracking-tight">{{ case.title }}</h2>
       <span class="text-xs {{ 'text-blue-700' if case.status == 'edited' else 'text-zinc-500' }}">{{ "From your casebook" if case.origin == "casebook" else ui.STATUS[case.status][0] }} · {{ case.question_mix }}{% if case.updated_at and case.status == "edited" and case.origin == "ai" %} · changed {{ case.updated_at | timeago }}{% endif %}</span>
+      {% if subject.status in ("approved", "live") and case.shared_at is none %}<span class="text-xs font-medium text-amber-700">Not shared with students yet</span>{% endif %}
     </div>
     <div class="flex flex-wrap gap-2" hx-target="body" hx-select="unset">
       <button type="button" class="btn btn-outline btn-sm" hx-post="/admin/cases/{{ case.id }}/regenerate" hx-confirm="The AI writes a new case for this day in its place. Any edits you made to this one are lost." data-confirm-title="Replace this case?" data-confirm-action="Replace case" data-confirm-danger {{ "disabled" if not ai_enabled }}>Regenerate case</button>
