@@ -12,14 +12,8 @@
     <h1 class="text-[24px] font-semibold tracking-tight md:text-[28px]">{{ case.title }}</h1>
     <p class="text-sm text-zinc-500">{{ case.company }} · Day {{ day.n }} · {{ day.topic }}</p>
   </div>
-  {% if not sub %}
-  <a href="/student?subject={{ subject.code }}&day={{ day.n }}" class="btn btn-outline">{{ icon("arrow-left") }}Choose a different case</a>
-  {% endif %}
+  <a href="/student?subject={{ subject.code }}&day={{ day.n }}" class="btn btn-outline">{{ icon("arrow-left") }}All Day {{ day.n }} cases</a>
 </div>
-
-{% if sub and sub.case_id != case.id %}
-<div class="alert alert-info">{{ icon("lock") }}<span>You answered Day {{ day.n }} with {{ sub.case.company }}, so this case is closed.</span><a class="ml-auto font-medium underline underline-offset-3" href="/student/cases/{{ sub.case_id }}">Open your case</a></div>
-{% endif %}
 
 <div class="flex flex-wrap items-start gap-6">
   <article class="flex min-w-0 flex-[2_1_520px] flex-col gap-6">
@@ -60,7 +54,7 @@
   </article>
 
   <aside class="card flex min-w-0 flex-[1_1_320px] flex-col gap-5 p-5 md:p-6 lg:sticky lg:top-6">
-    <h2 class="text-lg font-semibold">{{ "Your answer" if sub and sub.case_id == case.id else "Submit your answer" }}</h2>
+    <h2 class="text-lg font-semibold">{{ "Your answer" if sub else "Submit your answer" }}</h2>
     {% if not sub %}
     <div class="flex gap-3">
       <span class="flex size-6 flex-none items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-zinc-50">1</span>
@@ -71,9 +65,7 @@
       </div>
     </div>
     {% endif %}
-    {% if not sub or sub.case_id == case.id %}
     {% include "student/partials/upload_panel.html" %}
-    {% endif %}
   </aside>
 </div>
 {% endblock %}

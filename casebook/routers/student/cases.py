@@ -36,7 +36,7 @@ def _case(db: Session, request: Request, case_id: int) -> Case:
 
 
 def _my_submission(db: Session, user: User, case: Case) -> Submission | None:
-    return db.scalar(select(Submission).where(Submission.student_id == user.id, Submission.day_id == case.day_id))
+    return db.scalar(select(Submission).where(Submission.student_id == user.id, Submission.case_id == case.id))
 
 
 def headings_text(n: int) -> str:
@@ -55,7 +55,7 @@ def case_page(request: Request, case_id: int, db: Session = Depends(get_db)):
     sub = _my_submission(db, user, case)
     return render(request, "student/case.html", {
         "case": case, "day": case.day, "subject": case.day.subject, "sub": sub, "qn": len(case.questions),
-        "state": "submitted" if sub and sub.case_id == case.id else "empty", "human_size": human_size,
+        "state": "submitted" if sub else "empty", "human_size": human_size,
         "day_type_label": day_type_label,
     })
 
@@ -73,7 +73,7 @@ def template(request: Request, case_id: int, db: Session = Depends(get_db)):
 def panel(request: Request, case_id: int, db: Session = Depends(get_db)):
     case = _case(db, request, case_id)
     sub = _my_submission(db, request.state.user, case)
-    if sub and sub.case_id == case.id:
+    if sub:
         return _panel(request, case, "submitted", sub=sub)
     return _panel(request, case, "empty")
 

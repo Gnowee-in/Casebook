@@ -51,6 +51,7 @@ def init_db() -> None:
 
     models.Base.metadata.create_all(engine)
     _add_case_sharing()
+    _submissions_per_case()
 
 
 def _add_case_sharing() -> None:
@@ -70,3 +71,38 @@ def _add_case_sharing() -> None:
             "WHERE s.status IN ('approved', 'live') AND s.approved_at IS NOT NULL "
             "AND (cases.created_at <= s.approved_at OR cases.origin = 'casebook'))"
         ))
+
+
+def _submissions_per_case() -> None:
+    """Databases made when a student could answer one case per day allow one
+    answer per case instead. SQLite can't drop a constraint, so the table is
+    rebuilt with foreign keys off (dropping it would otherwise null the links
+    from activity)."""
+    raw = engine.raw_connection()
+    try:
+        cur = raw.cursor()
+        row = cur.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='submissions'").fetchone()
+        if not row or "UNIQUE (student_id, day_id)" not in row[0]:
+            return
+        indexes = [r[0] for r in cur.execute(
+            "SELECT sql FROM sqlite_master WHERE type='index' AND tbl_name='submissions' AND sql IS NOT NULL")]
+        new = (row[0].replace("CREATE TABLE submissions", "CREATE TABLE submissions_new", 1)
+               .replace("UNIQUE (student_id, day_id)", "UNIQUE (student_id, case_id)"))
+        raw.commit()
+        cur.execute("PRAGMA foreign_keys=OFF")
+        try:
+            cur.execute("BEGIN")
+            cur.execute(new)
+            cur.execute("INSERT INTO submissions_new SELECT * FROM submissions")
+            cur.execute("DROP TABLE submissions")
+            cur.execute("ALTER TABLE submissions_new RENAME TO submissions")
+            for sql in indexes:
+                cur.execute(sql)
+            cur.execute("COMMIT")
+        except Exception:
+            cur.execute("ROLLBACK")
+            raise
+        finally:
+            cur.execute("PRAGMA foreign_keys=ON")
+    finally:
+        raw.close()

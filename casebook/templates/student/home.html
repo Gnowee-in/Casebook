@@ -56,47 +56,31 @@
     <div class="flex flex-wrap gap-2">
       <span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium">{{ day_type_label(day.day_type) }} day</span>
       {% if cases %}<span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium">{{ cases[0].questions|length }} questions · {{ cases[0].total_marks }} marks</span>{% endif %}
-      {% if sub and sub.status == "confirmed" %}<span class="rounded-full bg-green-500/15 px-2.5 py-0.5 text-xs font-medium text-green-300">Marked · {{ sub.final_total | marks }} / {{ sub.max_total }}</span>
-      {% elif sub %}<span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">Submitted · being marked</span>
+      {% if answered %}<span class="rounded-full bg-green-500/15 px-2.5 py-0.5 text-xs font-medium text-green-300">{{ answered|length }} of {{ cases|length }} answered</span>
       {% else %}<span class="rounded-full bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-900">Not started</span>{% endif %}
     </div>
   </div>
 
-  {% if not sub %}
   <div class="flex flex-col gap-5">
     <div class="flex flex-col gap-0.5">
-      <h2 class="text-lg font-semibold">Choose your case</h2>
-      <p class="text-sm text-zinc-500">{% if cases|length > 1 %}All {{ cases|length }} are the same difficulty. {% endif %}You can switch until you submit.</p>
+      <h2 class="text-lg font-semibold">{{ "Cases for this topic" if cases|length > 1 else "Case for this topic" }}</h2>
+      <p class="text-sm text-zinc-500">{% if cases|length > 1 %}Your teacher shared {{ cases|length }} cases. Answer each one, in any order.{% else %}Open the case, then upload your answer.{% endif %}</p>
     </div>
     <div class="grid gap-3 lg:grid-cols-2">
       {% for c in cases %}
       {% set calc = c.questions | selectattr("qtype", "equalto", "calculation") | list %}
-      <a href="/student/cases/{{ c.id }}" class="card flex flex-col gap-1.5 p-4 transition-colors hover:border-zinc-400 md:p-5">
-        <span class="flex justify-between gap-2"><span class="text-[13px] text-zinc-500">{{ c.company }}</span>{% if calc %}<span class="text-xs font-medium text-blue-700">Has a calculation</span>{% endif %}</span>
+      {% set mine = answered.get(c.id) %}
+      <a href="{{ '/student/results/%d' % mine.id if mine and mine.status == 'confirmed' else '/student/cases/%d' % c.id }}" class="card flex flex-col gap-1.5 p-4 transition-colors hover:border-zinc-400 md:p-5">
+        <span class="flex justify-between gap-2"><span class="text-[13px] text-zinc-500">{{ c.company }}</span>
+          {% if mine and mine.status == "confirmed" %}<span class="badge badge-green flex-none">{{ mine.final_total | marks }} / {{ mine.max_total }}</span>
+          {% elif mine %}<span class="badge badge-amber flex-none">Submitted · being marked</span>
+          {% elif calc %}<span class="text-xs font-medium text-blue-700">Has a calculation</span>{% endif %}</span>
         <span class="text-[15px] leading-snug font-semibold">{{ c.title }}</span>
         {% if c.hook %}<span class="text-[13px] leading-normal text-zinc-600">{{ c.hook }}</span>{% endif %}
       </a>
       {% endfor %}
     </div>
   </div>
-  {% else %}
-  <div class="card flex flex-col gap-4 p-5 md:p-6">
-    <div class="flex flex-wrap items-start gap-3.5">
-      <span class="flex size-10 flex-none items-center justify-center rounded-full {{ 'bg-green-50 text-green-700' if sub.status == 'confirmed' else 'bg-amber-50 text-amber-700' }}">{{ icon("check" if sub.status == "confirmed" else "clock", 18) }}</span>
-      <div class="flex flex-[1_1_260px] flex-col gap-1">
-        <span class="text-base font-semibold">{{ "You’ve finished this topic" if sub.status == "confirmed" else "Your answer is in" }}</span>
-        <span class="text-sm text-zinc-600">{{ sub.case.company }} · {{ sub.case.title }}</span>
-      </div>
-      {% if sub.status == "confirmed" %}<span class="text-[28px] font-semibold tracking-tight">{{ sub.final_total | marks }}<span class="text-[15px] font-medium text-zinc-500"> / {{ sub.max_total }}</span></span>{% endif %}
-    </div>
-    <p class="text-sm leading-relaxed text-zinc-600">You can do one case per topic, so the other cases for this day are closed. {% if sub.status == "confirmed" %}Your marks were confirmed by your teacher.{% else %}You’ll see your marks once your teacher confirms them.{% endif %}</p>
-    {% if sub.status == "confirmed" %}
-    <a href="/student/results/{{ sub.id }}" class="btn btn-primary self-start">See marks and feedback</a>
-    {% else %}
-    <a href="/student/cases/{{ sub.case_id }}" class="btn btn-outline self-start">See your submission</a>
-    {% endif %}
-  </div>
-  {% endif %}
 </div>
 {% endif %}
 {% endif %}

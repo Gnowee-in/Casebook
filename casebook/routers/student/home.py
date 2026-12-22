@@ -25,11 +25,11 @@ def greeting(now: datetime) -> str:
     return "Good evening"
 
 
-def day_chip(day, today, sub) -> tuple[str, str] | None:
-    if sub is not None:
-        if sub.status == "confirmed" and sub.final_total is not None:
-            return (f"{sub.final_total:g} / {sub.max_total}", "badge-green")
-        return ("Marking", "badge-amber")
+def day_chip(day, today, subs: list) -> tuple[str, str] | None:
+    if subs:
+        if any(s.status != "confirmed" for s in subs):
+            return ("Marking", "badge-amber")
+        return (f"{len(subs)} done", "badge-green")
     if today is not None and day.id == today.id:
         return ("Today", "badge-dark")
     return None
@@ -59,13 +59,13 @@ def home(request: Request, subject: str | None = None, day: int | None = None, d
     if cur_day is None and days:
         cur_day = days[-1]
 
-    sub = subs.get(cur_day.id) if cur_day else None
+    day_subs = subs.get(cur_day.id, []) if cur_day else []
     cases = shared_cases(cur_day) if cur_day else []
     options = [{
         "href": f"/student?subject={cur_subject.code}&day={d.n}",
         "label": d.topic,
         "n": d.n,
-        "chip": day_chip(d, today, subs.get(d.id)),
+        "chip": day_chip(d, today, subs.get(d.id, [])),
         "selected": cur_day is not None and d.id == cur_day.id,
     } for d in days]
     return render(request, "student/home.html", {
@@ -75,9 +75,9 @@ def home(request: Request, subject: str | None = None, day: int | None = None, d
         "day": cur_day,
         "options": options,
         "cases": cases,
-        "sub": sub,
+        "answered": {s.case_id: s for s in day_subs},
         "progress": subject_progress(cur_subject, subs),
         "is_today": today is not None and cur_day is not None and cur_day.id == today.id,
         "day_type_label": day_type_label,
-        "chip": day_chip(cur_day, today, sub) if cur_day else None,
+        "chip": day_chip(cur_day, today, day_subs) if cur_day else None,
     })

@@ -31,7 +31,8 @@ def results(request: Request, subject: str | None = None, db: Session = Depends(
         today = course.current_day
         cur = next((s for s in subjects if today and s.id == today.subject_id and s.id in with_work), None)
         cur = cur or next((s for s in subjects if s.id in with_work), None) or (subjects[0] if subjects else None)
-    rows = sorted([s for s in mine if cur and s.day.subject_id == cur.id], key=lambda s: s.day.n, reverse=True)
+    rows = sorted([s for s in mine if cur and s.day.subject_id == cur.id],
+                  key=lambda s: (s.day.n, s.submitted_at), reverse=True)
     total_days = len([d for d in cur.days if not d.is_gap]) if cur else 0
     open_days = visible_days(cur, course) if cur else []
     done_ids = {s.day_id for s in rows}
@@ -41,7 +42,7 @@ def results(request: Request, subject: str | None = None, db: Session = Depends(
         "subjects": subjects, "subject": cur, "rows": rows, "total_days": total_days,
         "subject_avg": _average(rows), "course_avg": _average(list(mine)),
         "max_total": rows[0].max_total if rows else 20,
-        "left": total_days - len(rows), "today_open": today is not None and any(d.id == today.id for d in not_done_open),
+        "done_days": len(done_ids), "left": total_days - len(done_ids), "today_open": today is not None and any(d.id == today.id for d in not_done_open),
         "today": today,
     })
 

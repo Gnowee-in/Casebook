@@ -45,11 +45,15 @@ def can_see_case(case: Case, course: Course) -> bool:
     return case.shared_at is not None and can_see_day(case.day, course)
 
 
-def submissions_by_day(db: Session, student: User, day_ids: list[int] | None = None) -> dict[int, Submission]:
-    q = select(Submission).where(Submission.student_id == student.id)
+def submissions_by_day(db: Session, student: User, day_ids: list[int] | None = None) -> dict[int, list[Submission]]:
+    """A student's answers grouped by day. A day can have several: one per case."""
+    q = select(Submission).where(Submission.student_id == student.id).order_by(Submission.submitted_at)
     if day_ids is not None:
         q = q.where(Submission.day_id.in_(day_ids))
-    return {s.day_id: s for s in db.scalars(q)}
+    out: dict[int, list[Submission]] = {}
+    for s in db.scalars(q):
+        out.setdefault(s.day_id, []).append(s)
+    return out
 
 
 @dataclass
@@ -60,10 +64,11 @@ class Progress:
     max_marks: int
 
 
-def subject_progress(subject: Subject, subs: dict[int, Submission]) -> Progress:
+def subject_progress(subject: Subject, subs: dict[int, list[Submission]]) -> Progress:
+    """Topics with at least one answer, and the average of every confirmed answer."""
     days = [d for d in subject.days if not d.is_gap]
-    mine = [subs[d.id] for d in days if d.id in subs]
-    confirmed = [s for s in mine if s.status == "confirmed" and s.final_total is not None]
+    done = [d for d in days if subs.get(d.id)]
+    confirmed = [s for d in done for s in subs[d.id] if s.status == "confirmed" and s.final_total is not None]
     avg = sum(s.final_total for s in confirmed) / len(confirmed) if confirmed else None
     max_marks = confirmed[0].max_total if confirmed else 20
-    return Progress(done=len(mine), total=len(days), average=avg, max_marks=max_marks)
+    return Progress(done=len(done), total=len(days), average=avg, max_marks=max_marks)

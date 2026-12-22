@@ -281,7 +281,7 @@ class RuleSetVersion(Base):
 
 class Submission(Base):
     __tablename__ = "submissions"
-    __table_args__ = (UniqueConstraint("student_id", "day_id"),)
+    __table_args__ = (UniqueConstraint("student_id", "case_id"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     student_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)

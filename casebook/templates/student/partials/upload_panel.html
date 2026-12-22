@@ -24,10 +24,10 @@
     {% if s.status == "confirmed" %}<a href="/student/results/{{ s.id }}" class="btn btn-primary">See marks and feedback</a>{% endif %}
     <a href="/student/submissions/{{ s.id }}/pdf" class="btn btn-outline" hx-boost="false">{{ icon("file") }}{{ s.pdf_name }}</a>
   </div>
-  <p class="text-xs text-zinc-500">Day {{ case.day.n }} is locked to this case.</p>
+  <a href="/student?subject={{ case.day.subject.code }}&day={{ case.day.n }}" class="text-[13px] font-medium underline-offset-3 hover:underline">Answer another Day {{ case.day.n }} case</a>
 
   {% elif state == "locked" %}
-  <div class="alert alert-info">{{ icon("lock") }}<span>You’ve already submitted an answer for Day {{ case.day.n }}.</span></div>
+  <div class="alert alert-info">{{ icon("lock") }}<span>You’ve already submitted an answer for this case.</span></div>
   <a href="/student/cases/{{ case.id }}" class="btn btn-outline">Refresh</a>
 
   {% else %}
@@ -98,6 +98,6 @@
   {% else %}
   <button type="button" class="btn h-11 cursor-not-allowed bg-zinc-100 text-zinc-400" disabled>Submit answer</button>
   {% endif %}
-  <p class="text-xs leading-normal text-zinc-500">Once you submit, Day {{ case.day.n }} is locked to this case.</p>
+  <p class="text-xs leading-normal text-zinc-500">Once you submit, you can’t change your answer to this case.</p>
   {% endif %}
 </div>

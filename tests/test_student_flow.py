@@ -11,7 +11,7 @@ def _day9_case(db):
 def test_home_shows_today_and_hides_future(student_client):
     r = student_client.get("/student")
     assert r.status_code == 200
-    assert "Today’s topic is Day 9" in r.text and "Choose your case" in r.text
+    assert "Today’s topic is Day 9" in r.text and "Case for this topic" in r.text
     assert "Lincoln Electric" in r.text
     # Day 10 is in the future and not listed; 2.8 is not open yet.
     assert "Fringe Benefits" not in r.text and "Labor Legislations" not in r.text
@@ -36,9 +36,9 @@ def test_template_download(student_client):
     assert r.status_code == 200 and r.content[:2] == b"PK"
 
 
-def test_upload_states_and_submit_locks_day(student_client, tmp_path):
+def test_upload_states_and_submit_one_answer_per_case(student_client, tmp_path):
     from casebook.db import session_scope
-    from casebook.models import Submission
+    from casebook.models import Case, Submission
 
     with session_scope() as db:
         case_id = _day9_case(db).id
@@ -70,8 +70,17 @@ def test_upload_states_and_submit_locks_day(student_client, tmp_path):
         sub = db.scalar(select(Submission).where(Submission.case_id == case_id, Submission.student_id == neha.id))
         assert sub.status == "submitted" and sub.pages == 1 and "8,900" in sub.extracted_text
 
-    # The day is now locked.
+    # This case takes one answer, but the other cases of the day stay open.
     r = student_client.post(f"/student/cases/{case_id}/check", files={"file": ("again.pdf", good.read_bytes(), "application/pdf")})
     assert "already submitted" in r.text
-    home = student_client.get("/student").text
-    assert "Your answer is in" in home and "Choose your case" not in home
+    with session_scope() as db:
+        case = db.get(Case, case_id)
+        others = [c.id for c in case.day.cases if c.id != case_id and c.shared_at is not None]
+        day_n, code = case.day.n, case.day.subject.code
+    home = student_client.get(f"/student?subject={code}&day={day_n}").text
+    assert "being marked" in home
+    for other in others:
+        assert f'href="/student/cases/{other}"' in home
+    if others:
+        r = student_client.post(f"/student/cases/{others[0]}/check", files={"file": ("other.pdf", good.read_bytes(), "application/pdf")})
+        assert "Typed text found" in r.text
